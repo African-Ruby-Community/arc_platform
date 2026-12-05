@@ -1,8 +1,8 @@
 # Africa Ruby Community (ARC) Platform
 
 [![Arc Platform CI Workflow](https://github.com/African-Ruby-Community/arc_platform/actions/workflows/ci.yml/badge.svg)](https://github.com/African-Ruby-Community/arc_platform/actions/workflows/ci.yml)
-![Ruby](https://img.shields.io/badge/Ruby-3.4.7-red?logo=ruby)
-![Rails](https://img.shields.io/badge/Rails-8.1.0-blue?logo=rubyonrails)
+![Ruby](https://img.shields.io/badge/Ruby-3.4.13-red?logo=ruby)
+![Rails](https://img.shields.io/badge/Rails-8.1.4.1-blue?logo=rubyonrails)
 
 ## Introduction
 The Africa Ruby Community (ARC) Platform is a project aimed at creating a hub for Ruby language enthusiasts in Africa. This platform facilitates connection, knowledge sharing, collaboration on projects, and staying updated with the latest Ruby community developments. Whether you're a seasoned developer or a beginner, this platform offers tailored resources for different countries and cities, merchandise, meetup information, and details about online workshops and webinars.
@@ -16,7 +16,7 @@ The Africa Ruby Community (ARC) Platform is a project aimed at creating a hub fo
 
 ## Tech Stack
 
-* Ruby 3.4.7
+* Ruby 3.4.13 (`.ruby-version` / `.tool-versions` is the source of truth for the Ruby version)
 * Rails 8.1
 * PostgreSQL
 * Tailwind CSS (`tailwindcss-rails`)
@@ -98,10 +98,10 @@ asdf plugin add nodejs
 Install Ruby and set the default version by running the following commands:
 
 ```sh
-asdf install ruby 3.4.7
+asdf install ruby 3.4.13
 
 # Set the default Ruby version
-asdf global ruby 3.4.7
+asdf global ruby 3.4.13
 
 # Update to the latest Rubygems version
 gem update --system
@@ -119,7 +119,7 @@ Confirm the default Ruby version matches the version you just installed.
 which ruby
 #=> /Users/username/.asdf/shims/ruby
 ruby -v
-#=> 3.4.7
+#=> 3.4.13
 ```
 
 #### Installing Node.js and Yarn
@@ -140,7 +140,7 @@ node -v
 To switch to a different Ruby or Node version for this project:
 
 ```sh
-asdf local ruby <ruby version>      # e.g. 3.4.7
+asdf local ruby <ruby version>      # e.g. 3.4.13
 asdf local nodejs <nodejs version>  # e.g. 22.23.2
 ```
 
