@@ -49,6 +49,7 @@ sw:
       withdraw: "Ondoa"
       withdraw_confirm: "Ondoa pendekezo hili? Hatua hii haiwezi kutenduliwa."
       locked: "Mwito wa mapendekezo umefungwa, kwa hivyo pendekezo hili haliwezi kubadilishwa tena."
+      decision_note: "Ujumbe kutoka kwa waandaaji"
     statuses:
       submitted: "Limetumwa"
       under_review: "Linakaguliwa"
@@ -66,6 +67,42 @@ sw:
     deliveries:
       in_person: "Ana kwa ana"
       online: "Mtandaoni"
+  proposal_reviews:
+    event_link:
+      one: "Mapendekezo (%{count})"
+      other: "Mapendekezo (%{count})"
+    index:
+      title: "Mapendekezo ya %{event}"
+      heading: "Mapendekezo ya mada"
+      all:
+        one: "Yote (%{count})"
+        other: "Yote (%{count})"
+      all_formats: "Aina zote"
+      oldest: "Ya zamani kwanza"
+      newest: "Mapya kwanza"
+      sort: "Panga"
+      apply: "Tumia"
+      speaker: "Mzungumzaji"
+      submitted: "Lilitumwa"
+      status: "Hali"
+      none: "Hakuna mapendekezo yanayolingana na vichujio hivi."
+    show:
+      chapter: "Sura: %{chapter}"
+      decision: "Uamuzi"
+      note: "Ujumbe kwa mzungumzaji"
+      note_hint: "Si lazima. Utajumuishwa kwenye barua pepe na kuonyeshwa kwenye pendekezo lake."
+      mark_under_review: "Weka linakaguliwa"
+      accept: "Kubali"
+      reject: "Kataa"
+      last_decision: "Uamuzi wa mwisho: %{date}"
+      withdrawn: "Mzungumzaji ameondoa pendekezo hili."
+    flash:
+      decided: "Pendekezo limewekwa \"%{status}\". Mzungumzaji ametumiwa barua pepe."
+      invalid: "Chagua uamuzi."
+      withdrawn: "Pendekezo hili limeondolewa na haliwezi kukaguliwa."
+  conferences:
+    index:
+      speakers: "Wazungumzaji: %{names}"
   talk_proposal_mailer:
     submitted:
       subject: "Tumepokea pendekezo lako la mada kwa %{event}"
@@ -74,6 +111,13 @@ sw:
       body: "Asante kwa kupendekeza \"%{title}\" kwa %{event}."
       next_steps: "Unaweza kulihariri au kuliondoa hadi mwito wa mapendekezo ufungwe tarehe %{date}. Tutakutumia barua pepe waandaaji watakapoamua."
       view: "Tazama pendekezo lako"
+    status_changed:
+      subject: "%{title}: %{status}"
+      note: "Ujumbe kutoka kwa waandaaji:"
+      body:
+        under_review: "Pendekezo lako \"%{title}\" kwa %{event} sasa linakaguliwa na waandaaji."
+        accepted: "Habari njema! Pendekezo lako \"%{title}\" kwa %{event} limekubaliwa. Sasa unaonekana kama mzungumzaji kwenye ukurasa wa tukio."
+        rejected: "Asante kwa kupendekeza \"%{title}\" kwa %{event}. Waandaaji hawakuweza kulijumuisha wakati huu."
   activerecord:
     models:
       talk_proposal: "Pendekezo la mada"

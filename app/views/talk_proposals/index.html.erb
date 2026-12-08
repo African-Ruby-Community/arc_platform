@@ -13,6 +13,9 @@
             <p class="text-sm text-gray-500">
               <%= proposal.event.title %> · <%= t("talk_proposals.formats.#{proposal.format}") %>
             </p>
+            <% if proposal.decision_note.present? && TalkProposal::DECISIONS.include?(proposal.status) %>
+              <p class="text-sm text-gray-600 mt-1"><%= truncate(proposal.decision_note, length: 140) %></p>
+            <% end %>
           </div>
           <%= proposal_status_badge(proposal) %>
         </li>

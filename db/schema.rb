@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_150100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_160000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -350,14 +350,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_150100) do
     t.datetime "created_at", null: false
     t.bigint "event_id", null: false
     t.string "name"
+    t.bigint "talk_proposal_id"
     t.datetime "updated_at", null: false
+    t.bigint "user_id"
     t.index ["event_id"], name: "index_speakers_on_event_id"
+    t.index ["talk_proposal_id"], name: "index_speakers_on_talk_proposal_id", unique: true
+    t.index ["user_id"], name: "index_speakers_on_user_id"
   end
 
   create_table "talk_proposals", force: :cascade do |t|
     t.text "abstract", null: false
     t.datetime "created_at", null: false
     t.datetime "decided_at"
+    t.text "decision_note"
     t.string "delivery", null: false
     t.text "details"
     t.bigint "event_id", null: false
@@ -433,6 +438,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_150100) do
   add_foreign_key "project_contributors", "users"
   add_foreign_key "projects", "chapters"
   add_foreign_key "speakers", "events", on_delete: :cascade
+  add_foreign_key "speakers", "talk_proposals", on_delete: :nullify
+  add_foreign_key "speakers", "users", on_delete: :nullify
   add_foreign_key "talk_proposals", "events"
   add_foreign_key "talk_proposals", "users"
   add_foreign_key "users_chapters", "chapters"

@@ -23,4 +23,17 @@ class TalkProposalMailerTest < ActionMailer::TestCase
 
     assert_not TalkProposalMailer.deliver_safely(delivery)
   end
+
+  test 'status change email includes the decision and note' do
+    speaker = create_test_user(email: 'decided@example.com', name: 'Amani')
+    proposal = create_proposal(event: open_cfp_event, user: speaker, title: 'Kamal deploys')
+    proposal.update!(status: 'accepted', decision_note: 'Loved it')
+
+    mail = TalkProposalMailer.with(proposal: proposal).status_changed
+
+    assert_equal ['decided@example.com'], mail.to
+    assert_match I18n.t('talk_proposals.statuses.accepted'), mail.subject
+    assert_match 'Loved it', mail.text_part.body.to_s
+    assert_match 'Kamal deploys', mail.html_part.body.to_s
+  end
 end

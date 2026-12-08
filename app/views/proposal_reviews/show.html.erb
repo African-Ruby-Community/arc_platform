@@ -1,0 +1,87 @@
+<% content_for :title, @proposal.title %>
+<% speaker = @proposal.user %>
+<% main_chapter = speaker.main_chapter || speaker.chapters.first %>
+
+<div class="max-w-4xl mx-auto px-4 py-12 sm:px-6">
+  <p class="text-sm text-gray-500 mb-1">
+    <%= link_to @event.title, event_path(@event), class: 'link' %> ·
+    <%= link_to t('proposal_reviews.index.heading'), event_reviews_path(@event), class: 'link' %>
+  </p>
+
+  <div class="flex flex-wrap items-center gap-3 mb-6">
+    <h1 class="text-3xl font-extrabold"><%= @proposal.title %></h1>
+    <%= proposal_status_badge(@proposal) %>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2 space-y-6">
+      <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+        <div>
+          <dt class="text-gray-500"><%= t('talk_proposals.form.format') %></dt>
+          <dd class="font-semibold"><%= t("talk_proposals.formats.#{@proposal.format}") %></dd>
+        </div>
+        <div>
+          <dt class="text-gray-500"><%= t('talk_proposals.form.level') %></dt>
+          <dd class="font-semibold"><%= t("talk_proposals.levels.#{@proposal.level}") %></dd>
+        </div>
+        <div>
+          <dt class="text-gray-500"><%= t('talk_proposals.form.delivery') %></dt>
+          <dd class="font-semibold"><%= t("talk_proposals.deliveries.#{@proposal.delivery}") %></dd>
+        </div>
+      </dl>
+
+      <section>
+        <h2 class="text-lg font-bold mb-2"><%= t('talk_proposals.form.abstract') %></h2>
+        <div class="prose max-w-none text-gray-700"><%= simple_format(@proposal.abstract) %></div>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold mb-2"><%= t('talk_proposals.form.details') %></h2>
+        <% if @proposal.details.present? %>
+          <div class="prose max-w-none text-gray-700"><%= simple_format(@proposal.details) %></div>
+        <% else %>
+          <p class="text-gray-400">—</p>
+        <% end %>
+      </section>
+    </div>
+
+    <aside class="space-y-6">
+      <section class="rounded-xl border border-gray-200 p-4 space-y-2" id="speaker">
+        <h2 class="font-bold"><%= speaker.name %></h2>
+        <% if speaker.github_username.present? %>
+          <%= link_to "@#{speaker.github_username}", "https://github.com/#{speaker.github_username}",
+                      target: '_blank', rel: 'noopener', class: 'link text-sm' %>
+        <% end %>
+        <% if main_chapter %>
+          <p class="text-sm text-gray-500"><%= t('proposal_reviews.show.chapter', chapter: main_chapter.name) %></p>
+        <% end %>
+        <div class="text-sm text-gray-700"><%= simple_format(@proposal.speaker_bio) %></div>
+      </section>
+
+      <% if @proposal.reviewable? %>
+        <section class="rounded-xl border border-gray-200 p-4" id="decision">
+          <h2 class="font-bold mb-3"><%= t('proposal_reviews.show.decision') %></h2>
+          <%= form_with scope: :review, url: event_review_path(@event, @proposal), method: :patch, class: 'space-y-3' do |form| %>
+            <%= form.label :decision_note, t('proposal_reviews.show.note'), class: 'label text-sm' %>
+            <p class="text-xs text-gray-500"><%= t('proposal_reviews.show.note_hint') %></p>
+            <%= form.text_area :decision_note, value: @proposal.decision_note, rows: 4,
+                                               maxlength: TalkProposal::NOTE_MAX, class: 'textarea textarea-bordered w-full' %>
+            <div class="flex flex-col gap-2">
+              <%= form.button t('proposal_reviews.show.mark_under_review'), name: 'review[decision]', value: 'under_review',
+                                                                            class: 'btn btn-outline btn-sm' %>
+              <%= form.button t('proposal_reviews.show.accept'), name: 'review[decision]', value: 'accepted',
+                                                                 class: 'btn btn-success btn-sm' %>
+              <%= form.button t('proposal_reviews.show.reject'), name: 'review[decision]', value: 'rejected',
+                                                                 class: 'btn btn-error btn-sm' %>
+            </div>
+          <% end %>
+          <% if @proposal.decided_at %>
+            <p class="text-xs text-gray-500 mt-3"><%= t('proposal_reviews.show.last_decision', date: cfp_time(@proposal.decided_at)) %></p>
+          <% end %>
+        </section>
+      <% else %>
+        <p class="text-sm text-gray-500"><%= t('proposal_reviews.show.withdrawn') %></p>
+      <% end %>
+    </aside>
+  </div>
+</div>

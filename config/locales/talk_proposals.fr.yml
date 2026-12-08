@@ -49,6 +49,7 @@ fr:
       withdraw: "Retirer"
       withdraw_confirm: "Retirer cette proposition ? Cette action est définitive."
       locked: "L'appel à propositions est clos : cette proposition ne peut plus être modifiée."
+      decision_note: "Message des organisateurs"
     statuses:
       submitted: "Envoyée"
       under_review: "En cours d'examen"
@@ -66,6 +67,42 @@ fr:
     deliveries:
       in_person: "En présentiel"
       online: "En ligne"
+  proposal_reviews:
+    event_link:
+      one: "Propositions (%{count})"
+      other: "Propositions (%{count})"
+    index:
+      title: "Propositions pour %{event}"
+      heading: "Propositions de talks"
+      all:
+        one: "Toutes (%{count})"
+        other: "Toutes (%{count})"
+      all_formats: "Tous les formats"
+      oldest: "Plus anciennes d'abord"
+      newest: "Plus récentes d'abord"
+      sort: "Trier"
+      apply: "Appliquer"
+      speaker: "Intervenant"
+      submitted: "Envoyée le"
+      status: "Statut"
+      none: "Aucune proposition ne correspond à ces filtres."
+    show:
+      chapter: "Chapitre : %{chapter}"
+      decision: "Décision"
+      note: "Message à l'intervenant"
+      note_hint: "Facultatif. Inclus dans l'email et affiché sur sa proposition."
+      mark_under_review: "Marquer en cours d'examen"
+      accept: "Accepter"
+      reject: "Refuser"
+      last_decision: "Dernière décision : %{date}"
+      withdrawn: "L'intervenant a retiré cette proposition."
+    flash:
+      decided: "Proposition marquée « %{status} ». L'intervenant a reçu un email."
+      invalid: "Choisissez une décision."
+      withdrawn: "Cette proposition a été retirée et ne peut pas être examinée."
+  conferences:
+    index:
+      speakers: "Intervenants : %{names}"
   talk_proposal_mailer:
     submitted:
       subject: "Nous avons reçu votre proposition de talk pour %{event}"
@@ -74,6 +111,13 @@ fr:
       body: "Merci d'avoir proposé « %{title} » pour %{event}."
       next_steps: "Vous pouvez la modifier ou la retirer jusqu'à la clôture de l'appel le %{date}. Nous vous écrirons quand les organisateurs auront décidé."
       view: "Voir votre proposition"
+    status_changed:
+      subject: "%{title} : %{status}"
+      note: "Message des organisateurs :"
+      body:
+        under_review: "Votre proposition « %{title} » pour %{event} est en cours d'examen par les organisateurs."
+        accepted: "Bonne nouvelle ! Votre proposition « %{title} » pour %{event} a été acceptée. Vous apparaissez maintenant comme intervenant sur la page de l'événement."
+        rejected: "Merci d'avoir proposé « %{title} » pour %{event}. Les organisateurs n'ont pas pu la retenir cette fois-ci."
   activerecord:
     models:
       talk_proposal: "Proposition de talk"

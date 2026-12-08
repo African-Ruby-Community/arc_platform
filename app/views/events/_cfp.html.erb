@@ -13,3 +13,12 @@
     <% end %>
   </div>
 <% end %>
+
+<%# Reviewers' link to the proposals of this event %>
+<% if user_signed_in? && can?(:review, TalkProposal.new(event: event)) %>
+  <% proposal_count = event.talk_proposals.active.count %>
+  <% if proposal_count.positive? || event.cfp_opens_at.present? %>
+    <%= link_to t('proposal_reviews.event_link', count: proposal_count), event_reviews_path(event),
+                class: 'btn btn-outline btn-block mt-3', id: 'review-proposals' %>
+  <% end %>
+<% end %>

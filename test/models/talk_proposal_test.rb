@@ -62,4 +62,30 @@ class TalkProposalTest < ActiveSupport::TestCase
 
     assert_equal 'New bio', TalkProposal.last_bio_for(@user)
   end
+
+  # --- Reviews ---
+
+  test 'decide! keeps the event speaker in step with the decision' do
+    proposal = create_proposal(event: @event, user: @user)
+
+    proposal.decide!('accepted', note: 'Welcome')
+    assert_equal 'Welcome', proposal.decision_note
+    assert_equal [proposal.speaker], @event.speakers.to_a
+
+    proposal.decide!('under_review')
+    assert_nil proposal.reload.speaker
+    assert_empty @event.speakers.reload
+  end
+
+  test 'withdrawing an accepted proposal removes its speaker' do
+    proposal = create_proposal(event: @event, user: @user)
+    proposal.decide!('accepted')
+
+    assert_difference('Speaker.count', -1) { proposal.withdraw! }
+  end
+
+  test 'decide! rejects unknown decisions' do
+    proposal = create_proposal(event: @event, user: @user)
+    assert_raises(ArgumentError) { proposal.decide!('withdrawn') }
+  end
 end

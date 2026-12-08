@@ -11,6 +11,13 @@
     <%= proposal_status_badge(@proposal) %>
   </div>
 
+  <% if @proposal.decision_note.present? && TalkProposal::DECISIONS.include?(@proposal.status) %>
+    <div class="rounded-xl border border-gray-200 bg-gray-50 p-4 mb-8" id="decision-note">
+      <p class="font-semibold mb-1"><%= t('talk_proposals.show.decision_note') %></p>
+      <div class="text-gray-700"><%= simple_format(@proposal.decision_note) %></div>
+    </div>
+  <% end %>
+
   <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-sm">
     <div>
       <dt class="text-gray-500"><%= t('talk_proposals.form.format') %></dt>

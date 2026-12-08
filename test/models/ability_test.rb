@@ -83,7 +83,7 @@ class AbilityTest < ActiveSupport::TestCase
 
     assert Ability.new(other).cannot?(:read, proposal)
     assert Ability.new(other).cannot?(:update, proposal)
-    assert Ability.new(users(:chapter_admin)).cannot?(:read, proposal), 'reviewers come in the review-side issue'
+    assert Ability.new(users(:member)).cannot?(:read, proposal), 'plain chapter members are not reviewers'
   end
 
   test 'speakers cannot edit after the CFP closes or once withdrawn' do
@@ -97,5 +97,19 @@ class AbilityTest < ActiveSupport::TestCase
 
     proposal.withdraw!
     assert Ability.new(speaker).cannot?(:withdraw, proposal)
+  end
+
+  test 'chapter admins review proposals for their chapters only' do
+    speaker = create_test_user(email: 'reviewed@example.com')
+    mine = create_proposal(event: open_cfp_event(chapter: chapters(:one)), user: speaker)
+    other = create_proposal(event: open_cfp_event(chapter: chapters(:two)), user: speaker)
+    ability = Ability.new(users(:chapter_admin))
+
+    assert ability.can?(:review, mine)
+    assert ability.can?(:read, mine)
+    assert ability.cannot?(:review, other)
+    assert ability.cannot?(:read, other)
+    assert_equal [mine], TalkProposal.accessible_by(ability, :review).to_a
+    assert Ability.new(users(:organization_admin)).can?(:review, other)
   end
 end

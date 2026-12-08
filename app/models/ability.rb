@@ -55,8 +55,14 @@ class Ability
 
   # Any signed-in user can submit to an open CFP, no chapter needed. Speakers see
   # only their own proposals, and can edit or withdraw them while still
-  # submitted and the CFP is open. Reviewers are added in the review-side issue.
+  # submitted and the CFP is open.
+  #
+  # Reviewers: admins of the event's chapter (meetups, workshops and the host
+  # chapter of a conference). Organization admins review everything via :manage.
   def talk_proposal_abilities(user)
+    administered_chapter_ids = user.administered_chapter_ids
+    can %i[read review], TalkProposal, event: { chapter_id: administered_chapter_ids } if administered_chapter_ids.any?
+
     can :create, TalkProposal do |proposal|
       proposal.user_id == user.id && proposal.event&.cfp_open?
     end
