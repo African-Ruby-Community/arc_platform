@@ -4,6 +4,7 @@ class Event < ApplicationRecord
   # Associations
   belongs_to :chapter
   has_many :speakers, dependent: :destroy
+  has_many :talk_proposals, dependent: :destroy
   has_one_attached :image
 
   accepts_nested_attributes_for :speakers, allow_destroy: true, reject_if: :all_blank
@@ -21,6 +22,7 @@ class Event < ApplicationRecord
   validates :payment_status, inclusion: { in: %w[free paid] }
   validates :slug, presence: true, uniqueness: true
   validate :end_datetime_after_start_datetime
+  validate :cfp_window_is_valid
 
   # Scopes
   scope :published, -> { where(status: 'published') }
@@ -35,6 +37,12 @@ class Event < ApplicationRecord
   # Override to_param to use slug in URLs
   def to_param
     slug
+  end
+
+  # The call for proposals is open: published, both dates set, and now within the window
+  def cfp_open?(at = Time.current)
+    status == 'published' && cfp_opens_at.present? && cfp_closes_at.present? &&
+      at.between?(cfp_opens_at, cfp_closes_at)
   end
 
   # Check if event has coordinates for map display
@@ -57,6 +65,18 @@ class Event < ApplicationRecord
     end
 
     self.slug = candidate_slug
+  end
+
+  def cfp_window_is_valid
+    return if cfp_opens_at.blank? && cfp_closes_at.blank?
+
+    if cfp_opens_at.blank? || cfp_closes_at.blank?
+      errors.add(:cfp_closes_at, :cfp_both_dates)
+      return
+    end
+
+    errors.add(:cfp_closes_at, :cfp_after_opens) if cfp_closes_at <= cfp_opens_at
+    errors.add(:cfp_closes_at, :cfp_before_event) if start_datetime.present? && cfp_closes_at > start_datetime
   end
 
   def end_datetime_after_start_datetime

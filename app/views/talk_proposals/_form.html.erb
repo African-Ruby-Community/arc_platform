@@ -1,0 +1,59 @@
+<%= form_with(model: proposal, url: url, class: 'space-y-5') do |form| %>
+  <% if proposal.errors.any? %>
+    <div class="alert alert-error" role="alert">
+      <ul class="list-disc list-inside">
+        <% proposal.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-control">
+    <%= form.label :title, t('talk_proposals.form.title'), class: 'label font-semibold' %>
+    <%= form.text_field :title, maxlength: TalkProposal::TITLE_MAX, required: true, class: 'input input-bordered w-full' %>
+  </div>
+
+  <div class="form-control">
+    <%= form.label :abstract, t('talk_proposals.form.abstract'), class: 'label font-semibold' %>
+    <p class="text-xs text-gray-500 mb-1"><%= t('talk_proposals.form.abstract_hint') %></p>
+    <%= form.text_area :abstract, rows: 6, maxlength: TalkProposal::ABSTRACT_MAX, required: true,
+                                  class: 'textarea textarea-bordered w-full' %>
+  </div>
+
+  <div class="form-control">
+    <%= form.label :details, t('talk_proposals.form.details'), class: 'label font-semibold' %>
+    <p class="text-xs text-gray-500 mb-1"><%= t('talk_proposals.form.details_hint') %></p>
+    <%= form.text_area :details, rows: 5, maxlength: TalkProposal::DETAILS_MAX, class: 'textarea textarea-bordered w-full' %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="form-control">
+      <%= form.label :format, t('talk_proposals.form.format'), class: 'label font-semibold' %>
+      <%= form.select :format, proposal_option_list(:formats, TalkProposal::FORMATS), { include_blank: true },
+                      required: true, class: 'select select-bordered w-full' %>
+    </div>
+    <div class="form-control">
+      <%= form.label :level, t('talk_proposals.form.level'), class: 'label font-semibold' %>
+      <%= form.select :level, proposal_option_list(:levels, TalkProposal::LEVELS), { include_blank: true },
+                      required: true, class: 'select select-bordered w-full' %>
+    </div>
+    <div class="form-control">
+      <%= form.label :delivery, t('talk_proposals.form.delivery'), class: 'label font-semibold' %>
+      <%= form.select :delivery, proposal_option_list(:deliveries, TalkProposal::DELIVERIES), { include_blank: true },
+                      required: true, class: 'select select-bordered w-full' %>
+    </div>
+  </div>
+
+  <div class="form-control">
+    <%= form.label :speaker_bio, t('talk_proposals.form.speaker_bio'), class: 'label font-semibold' %>
+    <p class="text-xs text-gray-500 mb-1"><%= t('talk_proposals.form.speaker_bio_hint') %></p>
+    <%= form.text_area :speaker_bio, rows: 4, maxlength: TalkProposal::BIO_MAX, required: true,
+                                     class: 'textarea textarea-bordered w-full' %>
+  </div>
+
+  <div class="flex justify-end gap-3 pt-2">
+    <%= link_to t('talk_proposals.form.cancel'), cancel_path, class: 'btn btn-ghost' %>
+    <%= form.submit submit_label, class: 'btn btn-primary' %>
+  </div>
+<% end %>

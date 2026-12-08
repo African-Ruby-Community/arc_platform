@@ -59,4 +59,43 @@ class AbilityTest < ActiveSupport::TestCase
     assert ability.can?(:update, @chapter_two_draft)
     assert ability.can?(:destroy, @chapter_one_event)
   end
+
+  # --- Talk proposals ---
+
+  test 'any signed-in user can submit to an open CFP, without a chapter' do
+    user = create_test_user(email: 'nochapter@example.com')
+    ability = Ability.new(user)
+    event = open_cfp_event
+
+    assert ability.can?(:create, TalkProposal.new(event: event, user: user))
+    assert ability.cannot?(:create, TalkProposal.new(event: events(:published_upcoming), user: user)), 'no CFP'
+    assert Ability.new(nil).cannot?(:create, TalkProposal.new(event: event))
+  end
+
+  test 'speakers only read, edit and withdraw their own proposals' do
+    speaker = create_test_user(email: 'own@example.com')
+    other = create_test_user(email: 'other-speaker@example.com')
+    proposal = create_proposal(event: open_cfp_event, user: speaker)
+
+    assert Ability.new(speaker).can?(:read, proposal)
+    assert Ability.new(speaker).can?(:update, proposal)
+    assert Ability.new(speaker).can?(:withdraw, proposal)
+
+    assert Ability.new(other).cannot?(:read, proposal)
+    assert Ability.new(other).cannot?(:update, proposal)
+    assert Ability.new(users(:chapter_admin)).cannot?(:read, proposal), 'reviewers come in the review-side issue'
+  end
+
+  test 'speakers cannot edit after the CFP closes or once withdrawn' do
+    speaker = create_test_user(email: 'late@example.com')
+    proposal = create_proposal(event: open_cfp_event, user: speaker)
+
+    travel_to(proposal.event.cfp_closes_at + 1.minute) do
+      assert Ability.new(speaker).cannot?(:update, proposal)
+      assert Ability.new(speaker).can?(:read, proposal)
+    end
+
+    proposal.withdraw!
+    assert Ability.new(speaker).cannot?(:withdraw, proposal)
+  end
 end

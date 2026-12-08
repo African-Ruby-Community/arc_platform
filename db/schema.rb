@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_140100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_150100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -75,6 +75,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_140100) do
   end
 
   create_table "events", force: :cascade do |t|
+    t.datetime "cfp_closes_at"
+    t.text "cfp_description"
+    t.datetime "cfp_opens_at"
     t.bigint "chapter_id", null: false
     t.datetime "created_at", null: false
     t.text "description", null: false
@@ -351,6 +354,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_140100) do
     t.index ["event_id"], name: "index_speakers_on_event_id"
   end
 
+  create_table "talk_proposals", force: :cascade do |t|
+    t.text "abstract", null: false
+    t.datetime "created_at", null: false
+    t.datetime "decided_at"
+    t.string "delivery", null: false
+    t.text "details"
+    t.bigint "event_id", null: false
+    t.string "format", null: false
+    t.string "level", null: false
+    t.text "speaker_bio", null: false
+    t.string "status", default: "submitted", null: false
+    t.datetime "submitted_at"
+    t.string "title", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["event_id", "status"], name: "index_talk_proposals_on_event_id_and_status"
+    t.index ["user_id"], name: "index_talk_proposals_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "confirmation_sent_at"
     t.string "confirmation_token"
@@ -411,6 +433,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_140100) do
   add_foreign_key "project_contributors", "users"
   add_foreign_key "projects", "chapters"
   add_foreign_key "speakers", "events", on_delete: :cascade
+  add_foreign_key "talk_proposals", "events"
+  add_foreign_key "talk_proposals", "users"
   add_foreign_key "users_chapters", "chapters"
   add_foreign_key "users_chapters", "users"
 end

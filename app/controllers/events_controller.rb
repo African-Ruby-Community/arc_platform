@@ -101,6 +101,7 @@ class EventsController < ApplicationController
       event: [:title, :description, :start_datetime, :end_datetime,
               :status, :event_type, :location_name,
               :payment_status, :price_cents, :chapter_id, :image,
+              :cfp_opens_at, :cfp_closes_at, :cfp_description,
               { speakers_attributes: %i[id name bio photo _destroy] }]
     )
   end

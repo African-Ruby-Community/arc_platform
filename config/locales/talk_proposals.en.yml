@@ -1,0 +1,103 @@
+en:
+  navigation:
+    my_talks: "My talks"
+  events:
+    form:
+      cfp_section: "Call for proposals"
+      cfp_hint: "Optional. Set both dates to let anyone with an account submit talks. The call must close before the event starts."
+      cfp_opens_at: "Opens at"
+      cfp_closes_at: "Closes at"
+      cfp_description: "Guidance for speakers"
+      cfp_description_placeholder: "Topics you're looking for, talk formats, travel support..."
+  talk_proposals:
+    cfp:
+      open: "Call for proposals is open"
+      closes: "Submissions close %{date}."
+      open_until: "Call for proposals open until %{date}"
+      submit: "Submit a talk"
+      sign_in_to_submit: "Sign in or sign up to submit a talk"
+    flash:
+      submitted: "Thanks! Your proposal was submitted. We sent you a confirmation email."
+      updated: "Your proposal was updated."
+      withdrawn: "Your proposal was withdrawn."
+      cfp_closed: "The call for proposals for this event is closed."
+    form:
+      title: "Talk title"
+      abstract: "Abstract"
+      abstract_hint: "Shown publicly if your talk is accepted."
+      details: "Notes for reviewers"
+      details_hint: "Optional and private: outline, why this talk, anything reviewers should know."
+      format: "Format"
+      level: "Level"
+      delivery: "Delivery"
+      speaker_bio: "Speaker bio"
+      speaker_bio_hint: "A few lines about you. Shown publicly if your talk is accepted."
+      cancel: "Cancel"
+    new:
+      title: "Submit a talk"
+      submit: "Submit proposal"
+    edit:
+      title: "Edit your proposal"
+      submit: "Save changes"
+    index:
+      title: "My talks"
+      subtitle: "Talks you've proposed for meetups and conferences."
+      none: "You haven't proposed a talk yet."
+      browse_events: "Browse events with an open call for proposals"
+    show:
+      edit: "Edit"
+      withdraw: "Withdraw"
+      withdraw_confirm: "Withdraw this proposal? This can't be undone."
+      locked: "The call for proposals has closed, so this proposal can no longer be changed."
+    statuses:
+      submitted: "Submitted"
+      under_review: "Under review"
+      accepted: "Accepted"
+      rejected: "Not accepted"
+      withdrawn: "Withdrawn"
+    formats:
+      lightning: "Lightning talk (5–10 min)"
+      talk: "Talk (20–40 min)"
+      workshop: "Workshop"
+    levels:
+      beginner: "Beginner"
+      intermediate: "Intermediate"
+      advanced: "Advanced"
+    deliveries:
+      in_person: "In person"
+      online: "Online"
+  talk_proposal_mailer:
+    submitted:
+      subject: "We received your talk proposal for %{event}"
+      heading: "Proposal received"
+      greeting: "Hi %{name},"
+      body: "Thanks for proposing \"%{title}\" for %{event}."
+      next_steps: "You can edit or withdraw it until the call for proposals closes on %{date}. We'll email you when the organizers decide."
+      view: "View your proposal"
+  activerecord:
+    models:
+      talk_proposal: "Talk proposal"
+    attributes:
+      talk_proposal:
+        title: "Title"
+        abstract: "Abstract"
+        details: "Notes for reviewers"
+        format: "Format"
+        level: "Level"
+        delivery: "Delivery"
+        speaker_bio: "Speaker bio"
+      event:
+        cfp_opens_at: "CFP opening"
+        cfp_closes_at: "CFP closing"
+    errors:
+      models:
+        talk_proposal:
+          attributes:
+            base:
+              cfp_closed: "The call for proposals for this event is closed"
+        event:
+          attributes:
+            cfp_closes_at:
+              cfp_both_dates: "needs both an opening and a closing date"
+              cfp_after_opens: "must be after the opening date"
+              cfp_before_event: "must be before the event starts"

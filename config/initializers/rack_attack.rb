@@ -52,6 +52,15 @@ class Rack::Attack
     end
   end
 
+  ### Talk proposal spam ###
+  # Per signed-in user (Warden runs before Rack::Attack), falling back to IP
+  throttle('talk_proposals/user', limit: 10, period: 1.hour) do |req|
+    if req.post? && req.path.match?(%r{\A/events/[^/]+/talk_proposals\z})
+      user_id = req.env['warden']&.user(:user)&.id
+      user_id ? "user:#{user_id}" : req.ip
+    end
+  end
+
   ### Custom Blocklist ###
   # Block suspicious requests for '/etc/password' or wordpress specific paths.
   blocklist('fail2ban pentesters') do |req|
