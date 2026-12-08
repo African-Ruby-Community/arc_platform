@@ -237,15 +237,15 @@ class ChapterTest < ActiveSupport::TestCase
   end
 
   test 'member_count returns the number of users associated with the chapter' do
-    # The fixture already has one user associated with chapter one
+    # Fixtures associate two users with chapter one (a member and a chapter admin)
     initial_count = @chapter.member_count
-    assert_equal 1, initial_count
+    assert_equal 2, initial_count
 
     # Add another user
     user = create_test_user(email: 'newuser@example.com')
     UsersChapter.create!(user: user, chapter: @chapter)
 
-    assert_equal 2, @chapter.member_count
+    assert_equal initial_count + 1, @chapter.member_count
   end
 
   test 'destroying chapter should destroy associated events' do

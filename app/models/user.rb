@@ -48,6 +48,8 @@ class User < ApplicationRecord
   # Associations
   has_many :users_chapters, dependent: :nullify
   has_many :chapters, through: :users_chapters
+  has_many :admin_memberships, -> { role_admin }, class_name: 'UsersChapter', inverse_of: :user, dependent: nil
+  has_many :administered_chapters, through: :admin_memberships, source: :chapter
   has_many :project_contributors, dependent: :destroy
   has_many :contributed_projects, through: :project_contributors, source: :project
 
