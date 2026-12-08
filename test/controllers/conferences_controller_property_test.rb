@@ -34,13 +34,13 @@ class ConferencesControllerPropertyTest < ActionDispatch::IntegrationTest
       created_conferences = []
       created_non_conferences = []
 
-      rand(5..15).times do
+      rand(5..15).times do |index|
         event_type = event_types.sample
         status = statuses.sample
         start_time = rand(1..30).days.from_now
 
         event = Event.create!(
-          title: "Test Event #{iteration}-#{rand(10_000)}",
+          title: "Test Event #{iteration}-#{index}-#{SecureRandom.hex(4)}",
           description: "Test Description #{rand(10_000)}",
           start_datetime: start_time,
           end_datetime: start_time + rand(1..8).hours,
