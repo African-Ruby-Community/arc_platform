@@ -1,0 +1,103 @@
+fr:
+  navigation:
+    my_talks: "Mes talks"
+  events:
+    form:
+      cfp_section: "Appel à propositions"
+      cfp_hint: "Facultatif. Renseignez les deux dates pour permettre à toute personne ayant un compte de proposer un talk. L'appel doit se terminer avant le début de l'événement."
+      cfp_opens_at: "Ouverture"
+      cfp_closes_at: "Clôture"
+      cfp_description: "Conseils pour les intervenants"
+      cfp_description_placeholder: "Sujets recherchés, formats, prise en charge du voyage..."
+  talk_proposals:
+    cfp:
+      open: "L'appel à propositions est ouvert"
+      closes: "Les soumissions ferment le %{date}."
+      open_until: "Appel à propositions ouvert jusqu'au %{date}"
+      submit: "Proposer un talk"
+      sign_in_to_submit: "Connectez-vous ou inscrivez-vous pour proposer un talk"
+    flash:
+      submitted: "Merci ! Votre proposition a été envoyée. Nous vous avons envoyé un email de confirmation."
+      updated: "Votre proposition a été mise à jour."
+      withdrawn: "Votre proposition a été retirée."
+      cfp_closed: "L'appel à propositions pour cet événement est fermé."
+    form:
+      title: "Titre du talk"
+      abstract: "Résumé"
+      abstract_hint: "Affiché publiquement si votre talk est accepté."
+      details: "Notes pour les relecteurs"
+      details_hint: "Facultatif et privé : plan, pourquoi ce talk, tout ce que les relecteurs doivent savoir."
+      format: "Format"
+      level: "Niveau"
+      delivery: "Modalité"
+      speaker_bio: "Biographie"
+      speaker_bio_hint: "Quelques lignes sur vous. Affichées publiquement si votre talk est accepté."
+      cancel: "Annuler"
+    new:
+      title: "Proposer un talk"
+      submit: "Envoyer la proposition"
+    edit:
+      title: "Modifier votre proposition"
+      submit: "Enregistrer"
+    index:
+      title: "Mes talks"
+      subtitle: "Les talks que vous avez proposés pour des meetups et conférences."
+      none: "Vous n'avez encore proposé aucun talk."
+      browse_events: "Voir les événements avec un appel à propositions ouvert"
+    show:
+      edit: "Modifier"
+      withdraw: "Retirer"
+      withdraw_confirm: "Retirer cette proposition ? Cette action est définitive."
+      locked: "L'appel à propositions est clos : cette proposition ne peut plus être modifiée."
+    statuses:
+      submitted: "Envoyée"
+      under_review: "En cours d'examen"
+      accepted: "Acceptée"
+      rejected: "Non retenue"
+      withdrawn: "Retirée"
+    formats:
+      lightning: "Lightning talk (5–10 min)"
+      talk: "Talk (20–40 min)"
+      workshop: "Atelier"
+    levels:
+      beginner: "Débutant"
+      intermediate: "Intermédiaire"
+      advanced: "Avancé"
+    deliveries:
+      in_person: "En présentiel"
+      online: "En ligne"
+  talk_proposal_mailer:
+    submitted:
+      subject: "Nous avons reçu votre proposition de talk pour %{event}"
+      heading: "Proposition reçue"
+      greeting: "Bonjour %{name},"
+      body: "Merci d'avoir proposé « %{title} » pour %{event}."
+      next_steps: "Vous pouvez la modifier ou la retirer jusqu'à la clôture de l'appel le %{date}. Nous vous écrirons quand les organisateurs auront décidé."
+      view: "Voir votre proposition"
+  activerecord:
+    models:
+      talk_proposal: "Proposition de talk"
+    attributes:
+      talk_proposal:
+        title: "Titre"
+        abstract: "Résumé"
+        details: "Notes pour les relecteurs"
+        format: "Format"
+        level: "Niveau"
+        delivery: "Modalité"
+        speaker_bio: "Biographie"
+      event:
+        cfp_opens_at: "Ouverture de l'appel"
+        cfp_closes_at: "Clôture de l'appel"
+    errors:
+      models:
+        talk_proposal:
+          attributes:
+            base:
+              cfp_closed: "L'appel à propositions pour cet événement est fermé"
+        event:
+          attributes:
+            cfp_closes_at:
+              cfp_both_dates: "nécessite une date d'ouverture et une date de clôture"
+              cfp_after_opens: "doit être après la date d'ouverture"
+              cfp_before_event: "doit être avant le début de l'événement"

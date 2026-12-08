@@ -8,7 +8,13 @@ Rails.application.routes.draw do
   resources :chapters, only: %i[index show]
   resources :countries, only: %i[index show]
   resources :learning_materials, only: %i[index]
-  resources :events
+  resources :events do
+    resources :talk_proposals, only: %i[new create]
+  end
+  # "My talks": the speaker's own proposals
+  resources :talk_proposals, only: %i[index show edit update] do
+    member { patch :withdraw }
+  end
   resources :conferences, only: %i[index]
   devise_for :users, controllers: {
     registrations: 'users/registrations', # Override devise registration controller

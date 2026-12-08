@@ -43,7 +43,8 @@ module Users
 
       if @user.previously_new_record? && @user.users_chapters.none?
         sign_in @user, event: :authentication
-        redirect_to memberships_path(welcome: 1)
+        # Came here to do something (e.g. submit a talk): go back there instead
+        redirect_to stored_location_for(:user) || memberships_path(welcome: 1)
       else
         sign_in_and_redirect @user, event: :authentication
       end

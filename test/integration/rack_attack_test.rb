@@ -46,4 +46,18 @@ class RackAttackTest < ActionDispatch::IntegrationTest
     assert_response :too_many_requests
     assert_match I18n.t('rate_limit.title', locale: :fr), response.body
   end
+
+  test 'talk proposal submissions are throttled per user' do
+    event = open_cfp_event
+    speaker = create_test_user(email: 'prolific@example.com')
+    sign_in speaker
+
+    10.times do |i|
+      post event_talk_proposals_path(event), params: { talk_proposal: proposal_attributes(title: "Talk #{i}") }
+      assert_not_equal 429, response.status
+    end
+
+    post event_talk_proposals_path(event), params: { talk_proposal: proposal_attributes(title: 'One too many') }
+    assert_response :too_many_requests
+  end
 end

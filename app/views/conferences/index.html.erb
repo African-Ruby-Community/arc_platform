@@ -22,6 +22,9 @@
         - <%= @featured_conference.end_datetime.strftime('%I:%M %p') %>
         <%= @featured_conference.start_datetime.strftime('%Z') %>
       </p>
+      <% if @featured_conference.cfp_open? %>
+        <p class="mb-4 font-semibold"><%= t('talk_proposals.cfp.open_until', date: cfp_time(@featured_conference.cfp_closes_at)) %></p>
+      <% end %>
       <%= link_to t('conferences.index.view_details'), event_path(@featured_conference), class: 'btn btn-sm md:btn-md bg-white text-red-700 hover:bg-gray-100' %>
     </div>
   <% else %>
@@ -55,6 +58,9 @@
                   <p class="text-gray-700"><strong><%= conf.start_datetime.strftime('%B %d, %Y') %></strong></p>
                   <p class="text-gray-700"><%= conf.location_name || t('events.show.location_tba') %></p>
                 </div>
+                <% if conf.cfp_open? %>
+                  <p class="text-xs font-semibold text-red-700 mt-1"><%= t('talk_proposals.cfp.open_until', date: cfp_time(conf.cfp_closes_at)) %></p>
+                <% end %>
                 <div class="mt-2">
                   <span class="badge badge-ghost capitalize w-fit text-xs md:text-sm text-gray-700">
                     <%= conf.payment_status == 'free' ? t('conferences.index.free') : t('conferences.index.paid') %>

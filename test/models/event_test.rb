@@ -270,4 +270,38 @@ class EventTest < ActiveSupport::TestCase
       event.destroy
     end
   end
+
+  # --- Call for proposals ---
+
+  test 'cfp_open? only for published events inside the window' do
+    event = open_cfp_event
+
+    assert event.cfp_open?
+    assert_not event.cfp_open?(event.cfp_opens_at - 1.minute)
+    assert_not event.cfp_open?(event.cfp_closes_at + 1.minute)
+
+    event.status = 'draft'
+    assert_not event.cfp_open?
+  end
+
+  test 'cfp_open? is false without both dates' do
+    assert_not events(:published_upcoming).cfp_open?
+  end
+
+  test 'cfp window must have both dates, close after opening and before the event' do
+    event = events(:published_upcoming)
+
+    event.cfp_opens_at = 1.day.ago
+    assert_not event.valid?
+
+    event.cfp_closes_at = 2.days.ago
+    assert_not event.valid?
+    assert event.errors[:cfp_closes_at].any?
+
+    event.cfp_closes_at = event.start_datetime + 1.hour
+    assert_not event.valid?
+
+    event.cfp_closes_at = event.start_datetime - 1.day
+    assert event.valid?, event.errors.full_messages.to_sentence
+  end
 end

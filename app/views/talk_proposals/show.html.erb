@@ -1,0 +1,56 @@
+<% content_for :title, @proposal.title %>
+
+<div class="max-w-3xl mx-auto px-4 py-12 sm:px-6">
+  <p class="text-sm text-gray-500 mb-1">
+    <%= link_to t('talk_proposals.index.title'), talk_proposals_path, class: 'link' %> ·
+    <%= link_to @proposal.event.title, event_path(@proposal.event), class: 'link' %>
+  </p>
+
+  <div class="flex flex-wrap items-center gap-3 mb-6">
+    <h1 class="text-3xl font-extrabold"><%= @proposal.title %></h1>
+    <%= proposal_status_badge(@proposal) %>
+  </div>
+
+  <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-sm">
+    <div>
+      <dt class="text-gray-500"><%= t('talk_proposals.form.format') %></dt>
+      <dd class="font-semibold"><%= t("talk_proposals.formats.#{@proposal.format}") %></dd>
+    </div>
+    <div>
+      <dt class="text-gray-500"><%= t('talk_proposals.form.level') %></dt>
+      <dd class="font-semibold"><%= t("talk_proposals.levels.#{@proposal.level}") %></dd>
+    </div>
+    <div>
+      <dt class="text-gray-500"><%= t('talk_proposals.form.delivery') %></dt>
+      <dd class="font-semibold"><%= t("talk_proposals.deliveries.#{@proposal.delivery}") %></dd>
+    </div>
+  </dl>
+
+  <section class="mb-6">
+    <h2 class="text-lg font-bold mb-2"><%= t('talk_proposals.form.abstract') %></h2>
+    <div class="prose max-w-none text-gray-700"><%= simple_format(@proposal.abstract) %></div>
+  </section>
+
+  <% if @proposal.details.present? %>
+    <section class="mb-6">
+      <h2 class="text-lg font-bold mb-2"><%= t('talk_proposals.form.details') %></h2>
+      <div class="prose max-w-none text-gray-700"><%= simple_format(@proposal.details) %></div>
+    </section>
+  <% end %>
+
+  <section class="mb-8">
+    <h2 class="text-lg font-bold mb-2"><%= t('talk_proposals.form.speaker_bio') %></h2>
+    <div class="prose max-w-none text-gray-700"><%= simple_format(@proposal.speaker_bio) %></div>
+  </section>
+
+  <% if can?(:update, @proposal) %>
+    <div class="flex flex-wrap gap-3">
+      <%= link_to t('talk_proposals.show.edit'), edit_talk_proposal_path(@proposal), class: 'btn btn-outline' %>
+      <%= button_to t('talk_proposals.show.withdraw'), withdraw_talk_proposal_path(@proposal), method: :patch,
+                    class: 'btn btn-ghost text-red-600',
+                    form: { data: { turbo_confirm: t('talk_proposals.show.withdraw_confirm') } } %>
+    </div>
+  <% elsif @proposal.submitted? %>
+    <p class="text-sm text-gray-500"><%= t('talk_proposals.show.locked') %></p>
+  <% end %>
+</div>

@@ -1,0 +1,25 @@
+<% content_for :title, t('talk_proposals.index.title') %>
+
+<div class="max-w-4xl mx-auto px-4 py-12 sm:px-6">
+  <h1 class="text-3xl font-extrabold mb-2"><%= t('talk_proposals.index.title') %></h1>
+  <p class="text-gray-600 mb-8"><%= t('talk_proposals.index.subtitle') %></p>
+
+  <% if @proposals.any? %>
+    <ul class="divide-y divide-gray-100 rounded-xl border border-gray-200">
+      <% @proposals.each do |proposal| %>
+        <li class="flex flex-wrap items-center justify-between gap-3 p-4" id="<%= dom_id(proposal) %>">
+          <div>
+            <%= link_to proposal.title, talk_proposal_path(proposal), class: 'font-semibold hover:underline' %>
+            <p class="text-sm text-gray-500">
+              <%= proposal.event.title %> · <%= t("talk_proposals.formats.#{proposal.format}") %>
+            </p>
+          </div>
+          <%= proposal_status_badge(proposal) %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-gray-500"><%= t('talk_proposals.index.none') %></p>
+    <p class="mt-2"><%= link_to t('talk_proposals.index.browse_events'), events_path, class: 'link link-primary' %></p>
+  <% end %>
+</div>

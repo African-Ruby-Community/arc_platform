@@ -74,6 +74,27 @@
     <%= form.file_field :image, class: "file-input file-input-bordered w-full" %>
   </div>
 
+  <!-- Call for proposals -->
+  <div class="border-t border-gray-200 pt-6 mt-6">
+    <h3 class="text-lg font-semibold mb-1"><%= t('events.form.cfp_section') %></h3>
+    <p class="text-sm text-gray-500 mb-4"><%= t('events.form.cfp_hint') %></p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="form-control">
+        <%= form.label :cfp_opens_at, t('events.form.cfp_opens_at'), class: "label" %>
+        <%= form.datetime_local_field :cfp_opens_at, class: "input input-bordered w-full" %>
+      </div>
+      <div class="form-control">
+        <%= form.label :cfp_closes_at, t('events.form.cfp_closes_at'), class: "label" %>
+        <%= form.datetime_local_field :cfp_closes_at, class: "input input-bordered w-full" %>
+      </div>
+    </div>
+    <div class="form-control mt-4">
+      <%= form.label :cfp_description, t('events.form.cfp_description'), class: "label" %>
+      <%= form.text_area :cfp_description, rows: 3, class: "textarea textarea-bordered w-full",
+                                           placeholder: t('events.form.cfp_description_placeholder') %>
+    </div>
+  </div>
+
   <!-- Speakers Section -->
   <div class="border-t border-gray-200 pt-6 mt-6">
     <h3 class="text-lg font-semibold mb-4"><%= t('events.form.speakers_section') %></h3>

@@ -62,3 +62,31 @@ end
 
 # Global mailer host so we don’t repeat in every test
 ActionMailer::Base.default_url_options[:host] = 'localhost:3000'
+
+# Helpers for talk proposal tests
+module TalkProposalTestHelpers
+  def open_cfp_event(**attrs)
+    Event.create!({
+      title: "CFP Event #{SecureRandom.hex(3)}", description: 'An event with an open CFP',
+      start_datetime: 1.month.from_now, end_datetime: 1.month.from_now + 3.hours,
+      status: 'published', event_type: 'meetup', chapter: chapters(:one),
+      cfp_opens_at: 1.day.ago, cfp_closes_at: 1.week.from_now
+    }.merge(attrs))
+  end
+
+  def proposal_attributes(**attrs)
+    { title: 'Ractors in production', abstract: 'What we learned running Ractors.',
+      details: 'Outline: ...', format: 'talk', level: 'intermediate',
+      speaker_bio: 'Rubyist from Nairobi.', delivery: 'online' }.merge(attrs)
+  end
+
+  def create_proposal(event:, user:, **attrs)
+    TalkProposal.create!(proposal_attributes(**attrs).merge(event: event, user: user))
+  end
+end
+
+module ActiveSupport
+  class TestCase
+    include TalkProposalTestHelpers
+  end
+end

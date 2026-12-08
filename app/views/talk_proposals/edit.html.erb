@@ -1,0 +1,9 @@
+<% content_for :title, t('talk_proposals.edit.title') %>
+
+<div class="max-w-3xl mx-auto px-4 py-12 sm:px-6">
+  <p class="text-sm text-gray-500 mb-1"><%= link_to @proposal.event.title, event_path(@proposal.event), class: 'link' %></p>
+  <h1 class="text-3xl font-extrabold mb-6"><%= t('talk_proposals.edit.title') %></h1>
+
+  <%= render 'form', proposal: @proposal, url: talk_proposal_path(@proposal),
+                     submit_label: t('talk_proposals.edit.submit'), cancel_path: talk_proposal_path(@proposal) %>
+</div>

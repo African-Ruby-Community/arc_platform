@@ -1,0 +1,103 @@
+sw:
+  navigation:
+    my_talks: "Mada zangu"
+  events:
+    form:
+      cfp_section: "Mwito wa mapendekezo"
+      cfp_hint: "Si lazima. Weka tarehe zote mbili ili mtu yeyote mwenye akaunti apendekeze mada. Mwito lazima ufungwe kabla tukio halijaanza."
+      cfp_opens_at: "Unafunguliwa"
+      cfp_closes_at: "Unafungwa"
+      cfp_description: "Mwongozo kwa wazungumzaji"
+      cfp_description_placeholder: "Mada mnazotafuta, aina za mazungumzo, msaada wa usafiri..."
+  talk_proposals:
+    cfp:
+      open: "Mwito wa mapendekezo uko wazi"
+      closes: "Mapendekezo yanafungwa %{date}."
+      open_until: "Mwito wa mapendekezo uko wazi hadi %{date}"
+      submit: "Pendekeza mada"
+      sign_in_to_submit: "Ingia au jisajili ili kupendekeza mada"
+    flash:
+      submitted: "Asante! Pendekezo lako limetumwa. Tumekutumia barua pepe ya uthibitisho."
+      updated: "Pendekezo lako limesasishwa."
+      withdrawn: "Pendekezo lako limeondolewa."
+      cfp_closed: "Mwito wa mapendekezo kwa tukio hili umefungwa."
+    form:
+      title: "Kichwa cha mada"
+      abstract: "Muhtasari"
+      abstract_hint: "Utaonyeshwa hadharani mada yako ikikubaliwa."
+      details: "Maelezo kwa wakaguzi"
+      details_hint: "Si lazima na ni siri: muundo, kwa nini mada hii, chochote wakaguzi wanapaswa kujua."
+      format: "Aina"
+      level: "Kiwango"
+      delivery: "Jinsi ya kuwasilisha"
+      speaker_bio: "Wasifu wa mzungumzaji"
+      speaker_bio_hint: "Mistari michache kukuhusu. Itaonyeshwa hadharani mada yako ikikubaliwa."
+      cancel: "Ghairi"
+    new:
+      title: "Pendekeza mada"
+      submit: "Tuma pendekezo"
+    edit:
+      title: "Hariri pendekezo lako"
+      submit: "Hifadhi mabadiliko"
+    index:
+      title: "Mada zangu"
+      subtitle: "Mada ulizopendekeza kwa mikutano na makongamano."
+      none: "Bado hujapendekeza mada yoyote."
+      browse_events: "Tazama matukio yenye mwito wa mapendekezo ulio wazi"
+    show:
+      edit: "Hariri"
+      withdraw: "Ondoa"
+      withdraw_confirm: "Ondoa pendekezo hili? Hatua hii haiwezi kutenduliwa."
+      locked: "Mwito wa mapendekezo umefungwa, kwa hivyo pendekezo hili haliwezi kubadilishwa tena."
+    statuses:
+      submitted: "Limetumwa"
+      under_review: "Linakaguliwa"
+      accepted: "Limekubaliwa"
+      rejected: "Halikukubaliwa"
+      withdrawn: "Limeondolewa"
+    formats:
+      lightning: "Mazungumzo mafupi (dakika 5–10)"
+      talk: "Mazungumzo (dakika 20–40)"
+      workshop: "Warsha"
+    levels:
+      beginner: "Mwanzo"
+      intermediate: "Kati"
+      advanced: "Juu"
+    deliveries:
+      in_person: "Ana kwa ana"
+      online: "Mtandaoni"
+  talk_proposal_mailer:
+    submitted:
+      subject: "Tumepokea pendekezo lako la mada kwa %{event}"
+      heading: "Pendekezo limepokelewa"
+      greeting: "Habari %{name},"
+      body: "Asante kwa kupendekeza \"%{title}\" kwa %{event}."
+      next_steps: "Unaweza kulihariri au kuliondoa hadi mwito wa mapendekezo ufungwe tarehe %{date}. Tutakutumia barua pepe waandaaji watakapoamua."
+      view: "Tazama pendekezo lako"
+  activerecord:
+    models:
+      talk_proposal: "Pendekezo la mada"
+    attributes:
+      talk_proposal:
+        title: "Kichwa"
+        abstract: "Muhtasari"
+        details: "Maelezo kwa wakaguzi"
+        format: "Aina"
+        level: "Kiwango"
+        delivery: "Jinsi ya kuwasilisha"
+        speaker_bio: "Wasifu wa mzungumzaji"
+      event:
+        cfp_opens_at: "Kufunguliwa kwa mwito"
+        cfp_closes_at: "Kufungwa kwa mwito"
+    errors:
+      models:
+        talk_proposal:
+          attributes:
+            base:
+              cfp_closed: "Mwito wa mapendekezo kwa tukio hili umefungwa"
+        event:
+          attributes:
+            cfp_closes_at:
+              cfp_both_dates: "inahitaji tarehe ya kufunguliwa na ya kufungwa"
+              cfp_after_opens: "lazima iwe baada ya tarehe ya kufunguliwa"
+              cfp_before_event: "lazima iwe kabla tukio halijaanza"

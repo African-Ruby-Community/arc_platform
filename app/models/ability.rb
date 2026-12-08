@@ -36,6 +36,8 @@ class Ability
 
     return unless user.persisted?
 
+    talk_proposal_abilities(user)
+
     if user.organization_admin?
       can :manage, :all # Organization admin can manage everything
       return
@@ -47,5 +49,20 @@ class Ability
     return if administered_chapter_ids.empty?
 
     can %i[create read update destroy], Event, chapter_id: administered_chapter_ids
+  end
+
+  private
+
+  # Any signed-in user can submit to an open CFP, no chapter needed. Speakers see
+  # only their own proposals, and can edit or withdraw them while still
+  # submitted and the CFP is open. Reviewers are added in the review-side issue.
+  def talk_proposal_abilities(user)
+    can :create, TalkProposal do |proposal|
+      proposal.user_id == user.id && proposal.event&.cfp_open?
+    end
+    can :read, TalkProposal, user_id: user.id
+    can %i[update withdraw], TalkProposal do |proposal|
+      proposal.user_id == user.id && proposal.editable?
+    end
   end
 end
