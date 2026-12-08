@@ -20,7 +20,9 @@ class ProjectsTest < ApplicationSystemTestCase
   test 'should search projects' do
     visit projects_url
     fill_in 'query', with: @project.name
-    click_on '🔍'
+    click_on 'Search'
+
     assert_text @project.name
+    assert_no_text projects(:two).name
   end
 end

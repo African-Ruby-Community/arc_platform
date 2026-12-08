@@ -2,42 +2,24 @@
 
 require 'application_system_test_case'
 
+# Countries are managed in /admin; the public pages need a signed-in user.
 class CountriesTest < ApplicationSystemTestCase
   setup do
     @country = countries(:one)
+    sign_in users(:member)
   end
 
   test 'visiting the index' do
     visit countries_url
+
     assert_selector 'h1', text: 'Countries'
+    assert_text @country.name
   end
 
-  test 'should create country' do
+  test 'guests are sent to sign in' do
+    sign_out :user
     visit countries_url
-    click_on 'New country'
 
-    fill_in 'Name', with: @country.name
-    click_on 'Create Country'
-
-    assert_text 'Country was successfully created'
-    click_on 'Back'
-  end
-
-  test 'should update Country' do
-    visit country_url(@country)
-    click_on 'Edit this country', match: :first
-
-    fill_in 'Name', with: @country.name
-    click_on 'Update Country'
-
-    assert_text 'Country was successfully updated'
-    click_on 'Back'
-  end
-
-  test 'should destroy Country' do
-    visit country_url(@country)
-    click_on 'Destroy this country', match: :first
-
-    assert_text 'Country was successfully destroyed'
+    assert_current_path new_user_session_path
   end
 end

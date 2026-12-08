@@ -92,5 +92,4 @@ group :test do
   gem 'mocha'
   gem 'selenium-webdriver'
   gem 'simplecov', require: false # Code coverage analysis tool for ruby
-  gem 'webdrivers'
 end
