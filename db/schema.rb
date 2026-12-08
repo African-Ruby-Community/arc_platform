@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -78,11 +78,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_160000) do
     t.datetime "cfp_closes_at"
     t.text "cfp_description"
     t.datetime "cfp_opens_at"
-    t.bigint "chapter_id", null: false
+    t.bigint "chapter_id"
     t.datetime "created_at", null: false
     t.text "description", null: false
     t.datetime "end_datetime", null: false
     t.string "event_type", null: false
+    t.boolean "international", default: false, null: false
     t.decimal "latitude", precision: 10, scale: 8
     t.string "location_name"
     t.decimal "longitude", precision: 11, scale: 8
@@ -91,11 +92,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_160000) do
     t.string "slug"
     t.datetime "start_datetime", null: false
     t.string "status", default: "draft", null: false
+    t.string "ticket_url"
     t.string "timezone", default: "UTC"
     t.string "title", null: false
     t.datetime "updated_at", null: false
     t.index ["chapter_id"], name: "index_events_on_chapter_id"
     t.index ["event_type"], name: "index_events_on_event_type"
+    t.index ["international"], name: "index_events_on_international"
     t.index ["slug"], name: "index_events_on_slug", unique: true
     t.index ["start_datetime"], name: "index_events_on_start_datetime"
     t.index ["status"], name: "index_events_on_status"
@@ -378,6 +381,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_160000) do
     t.index ["user_id"], name: "index_talk_proposals_on_user_id"
   end
 
+  create_table "ticket_tiers", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "currency", default: "USD", null: false
+    t.text "description"
+    t.bigint "event_id", null: false
+    t.string "name", null: false
+    t.integer "position", default: 0, null: false
+    t.integer "price_cents", default: 0, null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_id"], name: "index_ticket_tiers_on_event_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.datetime "confirmation_sent_at"
     t.string "confirmation_token"
@@ -442,6 +457,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_160000) do
   add_foreign_key "speakers", "users", on_delete: :nullify
   add_foreign_key "talk_proposals", "events"
   add_foreign_key "talk_proposals", "users"
+  add_foreign_key "ticket_tiers", "events", on_delete: :cascade
   add_foreign_key "users_chapters", "chapters"
   add_foreign_key "users_chapters", "users"
 end

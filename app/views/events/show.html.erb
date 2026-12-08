@@ -39,7 +39,19 @@
             <p class="font-semibold"><%= @event.event_type.to_s.titleize %></p>
           </div>
 
-          <% if @event.payment_status == 'paid' %>
+          <div>
+            <p class="text-sm text-gray-500 mb-1"><%= t('events.show.organizer') %></p>
+            <p class="font-semibold">
+              <%= @event.organizer_name %>
+              <% if @event.international? %>
+                <span class="badge badge-error badge-sm ml-1 text-white"><%= t('events.show.international') %></span>
+              <% end %>
+            </p>
+          </div>
+
+          <% if @event.ticket_tiers.any? || @event.ticket_url.present? %>
+            <%= render 'events/tickets', event: @event %>
+          <% elsif @event.payment_status == 'paid' %>
             <div>
               <p class="text-sm text-gray-500 mb-1"><%= t('events.show.price') %></p>
               <p class="font-semibold text-lg"><%= number_to_currency(@event.price_cents / 100.0) %></p>

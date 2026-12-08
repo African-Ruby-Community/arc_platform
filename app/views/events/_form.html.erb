@@ -32,9 +32,21 @@
     </div>
   </div>
 
+  <% if current_user.organization_admin? %>
+    <div class="form-control">
+      <label class="label cursor-pointer justify-start gap-3">
+        <%= form.check_box :international, class: "checkbox" %>
+        <span class="label-text font-semibold"><%= t('events.form.international') %></span>
+      </label>
+      <span class="text-xs text-gray-500"><%= t('events.form.international_hint') %></span>
+    </div>
+  <% end %>
+
   <div class="form-control">
     <%= form.label :chapter_id, t('events.form.chapter'), class: "label" %>
-    <%= form.collection_select :chapter_id, @chapters, :id, :name, {}, class: "select select-bordered w-full" %>
+    <%= form.collection_select :chapter_id, @chapters, :id, :name,
+                               { include_blank: current_user.organization_admin? ? t('events.form.no_chapter') : false },
+                               class: "select select-bordered w-full" %>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -72,6 +84,50 @@
   <div class="form-control">
     <%= form.label :image, t('events.form.image'), class: "label" %>
     <%= form.file_field :image, class: "file-input file-input-bordered w-full" %>
+  </div>
+
+  <!-- Tickets -->
+  <div class="border-t border-gray-200 pt-6 mt-6">
+    <h3 class="text-lg font-semibold mb-1"><%= t('events.form.tickets_section') %></h3>
+    <p class="text-sm text-gray-500 mb-4"><%= t('events.form.tickets_hint') %></p>
+    <div class="form-control mb-4">
+      <%= form.label :ticket_url, t('events.form.ticket_url'), class: "label" %>
+      <%= form.url_field :ticket_url, class: "input input-bordered w-full", placeholder: "https://" %>
+    </div>
+
+    <% (event.ticket_tiers.to_a + Array.new(3) { event.ticket_tiers.build }).each_with_index do |tier, index| %>
+      <%= form.fields_for :ticket_tiers, tier, child_index: index do |tier_form| %>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2 mb-2 items-end ticket-tier-row">
+          <div class="md:col-span-3">
+            <%= tier_form.label :name, t('events.form.tier_name'), class: "label text-xs" %>
+            <%= tier_form.text_field :name, class: "input input-bordered input-sm w-full", placeholder: t('events.form.tier_name_placeholder') %>
+          </div>
+          <div class="md:col-span-2">
+            <%= tier_form.label :price, t('events.form.tier_price'), class: "label text-xs" %>
+            <%= tier_form.number_field :price, step: '0.01', min: 0, class: "input input-bordered input-sm w-full" %>
+          </div>
+          <div class="md:col-span-1">
+            <%= tier_form.label :currency, t('events.form.tier_currency'), class: "label text-xs" %>
+            <%= tier_form.text_field :currency, maxlength: 3, class: "input input-bordered input-sm w-full uppercase", placeholder: 'USD' %>
+          </div>
+          <div class="md:col-span-4">
+            <%= tier_form.label :description, t('events.form.tier_description'), class: "label text-xs" %>
+            <%= tier_form.text_field :description, class: "input input-bordered input-sm w-full" %>
+          </div>
+          <div class="md:col-span-1">
+            <%= tier_form.label :position, t('events.form.tier_position'), class: "label text-xs" %>
+            <%= tier_form.number_field :position, class: "input input-bordered input-sm w-full" %>
+          </div>
+          <div class="md:col-span-1">
+            <% if tier.persisted? %>
+              <label class="label cursor-pointer gap-1 text-xs">
+                <%= tier_form.check_box :_destroy %> <%= t('events.form.tier_remove') %>
+              </label>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    <% end %>
   </div>
 
   <!-- Call for proposals -->
