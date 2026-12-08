@@ -15,12 +15,9 @@
                     hint: 'Start with a country e.g 254xxxxxxxxx. Use a WhatsApp number if possible',
                     input_html: { class: 'input-bordered w-full', autocomplete: 'phone_number' } %>
 
-        <div class="form-control email optional user_chapter">
-          <label class="label"><span class="label-text">Chapter</span></label>
-          <%= select_tag :chapter_id, options_from_collection_for_select(Chapter.all, 'id', 'name'),
-                         include_blank: false,
-                         class: "input input-bordered string email required input-bordered w-full" %>
-        </div>
+        <p class="text-sm py-2">
+          <%= link_to t('memberships.manage_link'), memberships_path, class: 'link link-primary' %>
+        </p>
 
         <%= f.input :github_username, placeholder: 'Enter Github username', label: 'Github username',
                     input_html: { class: 'input-bordered w-full', autocomplete: 'github_username' } %>

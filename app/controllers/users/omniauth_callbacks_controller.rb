@@ -15,8 +15,7 @@ module Users
       @user = User.from_omniauth(auth_data)
 
       if @user.persisted?
-        sign_in_and_redirect @user, event: :authentication
-        set_flash_message(:notice, :success, kind: 'GitHub') if is_navigational_format?
+        sign_in_with_github
       else
         # Keep only what the sign up form needs: the full auth hash can overflow
         # the 4KB cookie session.
@@ -37,6 +36,18 @@ module Users
     GITHUB_SIGNUP_TTL = 15.minutes
 
     private
+
+    # First-time GitHub users go to "My chapters" to pick a chapter (skippable).
+    def sign_in_with_github
+      set_flash_message(:notice, :success, kind: 'GitHub') if is_navigational_format?
+
+      if @user.previously_new_record? && @user.users_chapters.none?
+        sign_in @user, event: :authentication
+        redirect_to memberships_path(welcome: 1)
+      else
+        sign_in_and_redirect @user, event: :authentication
+      end
+    end
 
     def slim_auth_data(auth_data)
       info = auth_data['info'] || {}

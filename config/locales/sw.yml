@@ -93,6 +93,29 @@ sw:
       load_failed: "Uthibitishaji haukuweza kupakia. Zima vizuizi vya maudhui au pakia upya ukurasa."
       expired: "Uthibitishaji umeisha muda. Tafadhali ukamilishe tena."
       error: "Uthibitishaji umeshindwa. Jaribu tena au pakia upya ukurasa."
+  memberships:
+    title: "Sura zangu"
+    subtitle: "Jiunge na sura zilizo karibu nawe au unazofuatilia, na uchague sura yako kuu."
+    edit_profile: "Hariri wasifu"
+    other_country: "Nyingine"
+    choose_chapter: "Chagua sura"
+    joined: "Umejiunga na %{chapter}."
+    left: "Umeondoka %{chapter}."
+    main_set: "%{chapter} sasa ni sura yako kuu."
+    main_badge: "Kuu"
+    admin_badge: "Msimamizi"
+    make_main: "Fanya kuu"
+    leave: "Ondoka"
+    leave_confirm: "Ondoka %{chapter}?"
+    none: "Bado hujajiunga na sura yoyote."
+    join_title: "Jiunge na sura"
+    join: "Jiunge"
+    join_chapter: "Jiunge na sura hii"
+    manage_link: "Simamia sura zako"
+    welcome:
+      title: "Chagua sura yako"
+      body: "Jiunge na sura ili upate habari za mikutano yake. Unaweza kuruka hatua hii na kuifanya baadaye."
+      skip: "Ruka kwa sasa"
   rate_limit:
     title: "Majaribio mengi mno"
     message: "Maombi mengi mno yametoka kwenye mtandao wako. Tafadhali subiri dakika chache kisha ujaribu tena."
@@ -358,6 +381,7 @@ sw:
     settings: "Mipangilio"
     countries: "Nchi"
     update_profile: "Sasisha wasifu"
+    my_chapters: "Sura zangu"
     community_name: "Jumuiya ya Ruby ya Kiafrika"
 
   # Footer translations

@@ -94,6 +94,29 @@ en:
       load_failed: "Verification couldn't load. Disable content blockers or reload the page."
       expired: "Verification expired. Please complete it again."
       error: "Verification failed. Please try again or reload the page."
+  memberships:
+    title: "My chapters"
+    subtitle: "Join the chapters near you or that you follow, and pick your main one."
+    edit_profile: "Edit profile"
+    other_country: "Other"
+    choose_chapter: "Choose a chapter"
+    joined: "You joined %{chapter}."
+    left: "You left %{chapter}."
+    main_set: "%{chapter} is now your main chapter."
+    main_badge: "Main"
+    admin_badge: "Admin"
+    make_main: "Make main"
+    leave: "Leave"
+    leave_confirm: "Leave %{chapter}?"
+    none: "You haven't joined a chapter yet."
+    join_title: "Join a chapter"
+    join: "Join"
+    join_chapter: "Join this chapter"
+    manage_link: "Manage your chapters"
+    welcome:
+      title: "Pick your chapter"
+      body: "Join a chapter to hear about its meetups. You can skip this and do it later."
+      skip: "Skip for now"
   rate_limit:
     title: "Too many attempts"
     message: "Too many requests came from your network. Please wait a few minutes and try again."
@@ -361,6 +384,7 @@ en:
     settings: "Settings"
     countries: "Countries"
     update_profile: "Update profile"
+    my_chapters: "My chapters"
     community_name: "African Ruby Community"
 
   # Footer translations

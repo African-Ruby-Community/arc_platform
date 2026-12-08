@@ -82,11 +82,12 @@
       </div>
 
       <div>
-        <label class="block text-sm font-semibold arc-text-base mb-1.5"><%= t('devise.views.registrations.new.chapter_label') %></label>
+        <label for="chapter_id" class="block text-sm font-semibold arc-text-base mb-1.5"><%= t('devise.views.registrations.new.chapter_label') %></label>
+        <p class="arc-text-faint text-xs mb-1.5"><%= t('devise.views.registrations.new.chapter_hint') %></p>
         <div class="relative">
           <%= select_tag :chapter_id,
-                         options_from_collection_for_select(Chapter.all, 'id', 'name'),
-                         include_blank: false,
+                         grouped_chapter_options(selected: params[:chapter_id]),
+                         include_blank: t('devise.views.registrations.new.chapter_later'),
                          class: "arc-input w-full appearance-none pr-10" %>
           <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 arc-text-faint text-xs pointer-events-none"></i>
         </div>

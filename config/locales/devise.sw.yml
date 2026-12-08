@@ -25,6 +25,8 @@ sw:
           phone_number_placeholder: "Ingiza nambari ya simu"
           phone_number_hint: "Anza na msimbo wa nchi mfano 254xxxxxxxxx. Tumia nambari ya WhatsApp ikiwezekana"
           chapter_label: "Sura"
+          chapter_hint: "Si lazima. Unaweza kujiunga au kubadilisha sura baadaye kutoka kwenye wasifu wako."
+          chapter_later: "Nitachagua baadaye"
           github_username_label: "Jina la mtumiaji wa Github"
           github_username_placeholder: "Ingiza jina la mtumiaji wa Github"
           github_username_hint: "Lazima iwe akaunti halali ya GitHub. Tutahakiki jina hili la mtumiaji."

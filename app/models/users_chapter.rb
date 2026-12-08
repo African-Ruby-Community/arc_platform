@@ -14,7 +14,8 @@
 #
 # Indexes
 #
-#  index_users_chapters_on_chapter_id  (chapter_id)
+#  index_users_chapters_on_chapter_id              (chapter_id)
+#  index_users_chapters_on_user_id_and_chapter_id  (user_id,chapter_id) UNIQUE
 #  index_users_chapters_on_user_id     (user_id)
 #  index_users_chapters_on_user_id_and_role  (user_id,role)
 #
@@ -30,4 +31,18 @@ class UsersChapter < ApplicationRecord
 
   # Per-chapter role. Admins manage the chapter's events; members don't.
   enum :role, { member: 0, admin: 1 }, prefix: true, default: :member
+
+  # Validations
+  validates :chapter_id, uniqueness: { scope: :user_id }
+
+  # Scopes
+  scope :main, -> { where(main_chapter: true) }
+
+  # Makes this the user's only main chapter.
+  def make_main!
+    transaction do
+      self.class.where(user_id: user_id).where.not(id: id).main.update_all(main_chapter: false, updated_at: Time.current) # rubocop:disable Rails/SkipsModelValidations
+      update!(main_chapter: true)
+    end
+  end
 end

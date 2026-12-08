@@ -1,0 +1,73 @@
+<% content_for :title, t('memberships.title') %>
+
+<div class="max-w-3xl mx-auto px-4 py-12 sm:px-6">
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+    <div>
+      <h1 class="text-3xl font-extrabold arc-text-base"><%= t('memberships.title') %></h1>
+      <p class="arc-text-faint text-sm mt-1"><%= t('memberships.subtitle') %></p>
+    </div>
+    <%= link_to t('memberships.edit_profile'), edit_user_registration_path, class: 'btn btn-ghost btn-sm' %>
+  </div>
+
+  <% if @welcome %>
+    <div class="flex flex-wrap items-center justify-between gap-3 p-4 mb-8 rounded-xl border border-red-200 bg-red-50" id="pick-your-chapter">
+      <div>
+        <p class="font-semibold text-red-800"><%= t('memberships.welcome.title') %></p>
+        <p class="text-sm text-red-700"><%= t('memberships.welcome.body') %></p>
+      </div>
+      <%= link_to t('memberships.welcome.skip'), root_path, class: 'btn btn-ghost btn-sm' %>
+    </div>
+  <% end %>
+
+  <%# Current chapters %>
+  <section class="mb-10">
+    <% if @memberships.any? %>
+      <ul class="divide-y divide-gray-100 dark:divide-slate-700 rounded-xl border border-gray-200 dark:border-slate-700">
+        <% @memberships.each do |membership| %>
+          <li class="flex flex-wrap items-center justify-between gap-3 p-4" id="<%= dom_id(membership.chapter, :membership) %>">
+            <div>
+              <%= link_to membership.chapter.name, chapter_path(membership.chapter), class: 'font-semibold arc-text-base hover:underline' %>
+              <span class="arc-text-faint text-sm"><%= membership.chapter.country&.name %></span>
+              <% if membership.main_chapter? %>
+                <span class="badge badge-primary badge-sm ml-2"><%= t('memberships.main_badge') %></span>
+              <% end %>
+              <% if membership.role_admin? %>
+                <span class="badge badge-outline badge-sm ml-1"><%= t('memberships.admin_badge') %></span>
+              <% end %>
+            </div>
+            <div class="flex items-center gap-2">
+              <% unless membership.main_chapter? %>
+                <%= button_to t('memberships.make_main'), membership_path(membership.chapter_id),
+                              method: :patch, class: 'btn btn-outline btn-sm' %>
+              <% end %>
+              <%= button_to t('memberships.leave'), membership_path(membership.chapter_id),
+                            method: :delete, class: 'btn btn-ghost btn-sm text-red-600',
+                            form: { data: { turbo_confirm: t('memberships.leave_confirm', chapter: membership.chapter.name) } } %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="arc-text-faint"><%= t('memberships.none') %></p>
+    <% end %>
+  </section>
+
+  <%# Join a chapter %>
+  <% if @joinable_chapters.any? %>
+    <section>
+      <h2 class="text-lg font-bold arc-text-base mb-3"><%= t('memberships.join_title') %></h2>
+      <%= form_with url: memberships_path, method: :post, class: 'flex flex-wrap gap-3' do %>
+        <div class="relative flex-1 min-w-[14rem]">
+          <%= select_tag :chapter_id,
+                         grouped_chapter_options(@joinable_chapters),
+                         include_blank: t('memberships.choose_chapter'),
+                         required: true,
+                         aria: { label: t('memberships.join_title') },
+                         class: 'arc-input w-full appearance-none pr-10' %>
+          <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 arc-text-faint text-xs pointer-events-none"></i>
+        </div>
+        <%= submit_tag t('memberships.join'), class: 'btn btn-primary' %>
+      <% end %>
+    </section>
+  <% end %>
+</div>

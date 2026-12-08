@@ -28,6 +28,8 @@ en:
           phone_number_placeholder: "Enter phone number"
           phone_number_hint: "Start with a country e.g 254xxxxxxxxx. Use a WhatsApp number if possible"
           chapter_label: "Chapter"
+          chapter_hint: "Optional. You can join or change chapters later from your profile."
+          chapter_later: "I'll choose later"
           github_username_label: "Github username"
           github_username_placeholder: "Enter Github username"
           github_username_hint: "Must be a valid GitHub account. We will verify this username."
