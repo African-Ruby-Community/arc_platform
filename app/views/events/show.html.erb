@@ -1,7 +1,8 @@
 <% content_for :title, @event.title %>
 <% content_for :description, event_summary(@event) %>
 <% content_for :og_image, event_image_url(@event) %>
-<% content_for :og_type, 'event' %>
+<% content_for :og_image_alt, @event.title %>
+<% event_image_size(@event).each do |key, value| %><% content_for :"og_image_#{key}", value.to_s %><% end %>
 <% content_for :json_ld, event_json_ld(@event) %>
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">

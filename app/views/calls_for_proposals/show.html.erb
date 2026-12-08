@@ -2,6 +2,8 @@
 <% content_for :title, t('cfps.show.title', event: @event.title) %>
 <% content_for :description, t('cfps.show.meta_description', event: @event.title, date: cfp_deadline(@event)) %>
 <% content_for :og_image, event_image_url(@event) %>
+<% content_for :og_image_alt, @event.title %>
+<% event_image_size(@event).each do |key, value| %><% content_for :"og_image_#{key}", value.to_s %><% end %>
 <% content_for :canonical, cfp_url(@event) %>
 
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
