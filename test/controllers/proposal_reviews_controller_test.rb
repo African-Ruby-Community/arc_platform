@@ -6,7 +6,7 @@ class ProposalReviewsControllerTest < ActionDispatch::IntegrationTest
   include ActionMailer::TestHelper
 
   setup do
-    @event = open_cfp_event(event_type: 'conference') # chapter one
+    @event = open_cfp_event # meetup, chapter one
     @reviewer = users(:chapter_admin) # admin of chapter one, member of chapter two
     @speaker = create_test_user(email: 'review-speaker@example.com', github_username: 'reviewee')
     @proposal = create_proposal(event: @event, user: @speaker, title: 'Rails at scale', details: 'Private outline')
@@ -117,6 +117,25 @@ class ProposalReviewsControllerTest < ActionDispatch::IntegrationTest
 
     get event_path(@event)
     assert_match @speaker.name, response.body
+  end
+
+  test 'conference proposals are reviewed by organization admins only' do
+    conference = open_cfp_event(event_type: 'conference') # chapter one
+    proposal = create_proposal(event: conference, user: @speaker, title: 'Keynote material')
+
+    sign_in @reviewer # admin of the host chapter
+    get event_reviews_path(conference)
+    assert_redirected_to root_path
+    patch event_review_path(conference, proposal), params: { review: { decision: 'accepted' } }
+    assert proposal.reload.submitted?
+
+    get event_path(conference)
+    assert_select '#review-proposals', count: 0
+
+    sign_in users(:organization_admin)
+    patch event_review_path(conference, proposal), params: { review: { decision: 'accepted' } }
+    assert proposal.reload.accepted?
+
     get conferences_path
     assert_match @speaker.name, response.body
   end

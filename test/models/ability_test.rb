@@ -112,4 +112,16 @@ class AbilityTest < ActiveSupport::TestCase
     assert_equal [mine], TalkProposal.accessible_by(ability, :review).to_a
     assert Ability.new(users(:organization_admin)).can?(:review, other)
   end
+
+  test 'only organization admins review conference proposals' do
+    conference = create_proposal(event: open_cfp_event(event_type: 'conference'), user: create_test_user(email: 'conf@example.com'))
+    workshop = create_proposal(event: open_cfp_event(event_type: 'workshop'), user: conference.user)
+    ability = Ability.new(users(:chapter_admin)) # admin of the host chapter
+
+    assert ability.cannot?(:review, conference)
+    assert ability.cannot?(:read, conference)
+    assert ability.can?(:review, workshop)
+    assert_not_includes TalkProposal.accessible_by(ability, :review), conference
+    assert Ability.new(users(:organization_admin)).can?(:review, conference)
+  end
 end
