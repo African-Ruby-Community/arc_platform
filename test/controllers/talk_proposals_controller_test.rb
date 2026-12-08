@@ -191,4 +191,17 @@ class TalkProposalsControllerTest < ActionDispatch::IntegrationTest
     assert_in_delta closes, event.cfp_closes_at, 1
     assert_equal 'Ruby topics welcome', event.cfp_description
   end
+
+  test 'accepted speaker can withdraw and leaves the speaker list' do
+    proposal = create_proposal(event: open_cfp_event, user: @speaker)
+    proposal.decide!('accepted')
+    sign_in @speaker
+
+    get talk_proposal_path(proposal)
+    assert_select '#withdraw-proposal'
+    assert_select 'a[href=?]', edit_talk_proposal_path(proposal), count: 0
+
+    assert_difference('Speaker.count', -1) { patch withdraw_talk_proposal_path(proposal) }
+    assert proposal.reload.withdrawn?
+  end
 end

@@ -11,6 +11,13 @@
     <%= proposal_status_badge(@proposal) %>
   </div>
 
+  <% if @proposal.decision_note.present? && TalkProposal::DECISIONS.include?(@proposal.status) %>
+    <div class="rounded-xl border border-gray-200 bg-gray-50 p-4 mb-8" id="decision-note">
+      <p class="font-semibold mb-1"><%= t('talk_proposals.show.decision_note') %></p>
+      <div class="text-gray-700"><%= simple_format(@proposal.decision_note) %></div>
+    </div>
+  <% end %>
+
   <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-sm">
     <div>
       <dt class="text-gray-500"><%= t('talk_proposals.form.format') %></dt>
@@ -43,14 +50,19 @@
     <div class="prose max-w-none text-gray-700"><%= simple_format(@proposal.speaker_bio) %></div>
   </section>
 
-  <% if can?(:update, @proposal) %>
+  <% if @proposal.submitted? && !can?(:update, @proposal) %>
+    <p class="text-sm text-gray-500 mb-3"><%= t('talk_proposals.show.locked') %></p>
+  <% end %>
+  <% if can?(:update, @proposal) || can?(:withdraw, @proposal) %>
     <div class="flex flex-wrap gap-3">
-      <%= link_to t('talk_proposals.show.edit'), edit_talk_proposal_path(@proposal), class: 'btn btn-outline' %>
-      <%= button_to t('talk_proposals.show.withdraw'), withdraw_talk_proposal_path(@proposal), method: :patch,
-                    class: 'btn btn-ghost text-red-600',
-                    form: { data: { turbo_confirm: t('talk_proposals.show.withdraw_confirm') } } %>
+      <% if can?(:update, @proposal) %>
+        <%= link_to t('talk_proposals.show.edit'), edit_talk_proposal_path(@proposal), class: 'btn btn-outline' %>
+      <% end %>
+      <% if can?(:withdraw, @proposal) %>
+        <%= button_to t('talk_proposals.show.withdraw'), withdraw_talk_proposal_path(@proposal), method: :patch,
+                      class: 'btn btn-ghost text-red-600', form: { id: 'withdraw-proposal',
+                      data: { turbo_confirm: t(@proposal.accepted? ? 'talk_proposals.show.withdraw_accepted_confirm' : 'talk_proposals.show.withdraw_confirm') } } %>
+      <% end %>
     </div>
-  <% elsif @proposal.submitted? %>
-    <p class="text-sm text-gray-500"><%= t('talk_proposals.show.locked') %></p>
   <% end %>
 </div>

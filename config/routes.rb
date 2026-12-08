@@ -10,6 +10,8 @@ Rails.application.routes.draw do
   resources :learning_materials, only: %i[index]
   resources :events do
     resources :talk_proposals, only: %i[new create]
+    # Reviewers: /events/:event_id/proposals
+    resources :reviews, controller: :proposal_reviews, path: 'proposals', only: %i[index show update]
   end
   # "My talks": the speaker's own proposals
   resources :talk_proposals, only: %i[index show edit update] do

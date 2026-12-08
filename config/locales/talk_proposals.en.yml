@@ -48,7 +48,9 @@ en:
       edit: "Edit"
       withdraw: "Withdraw"
       withdraw_confirm: "Withdraw this proposal? This can't be undone."
-      locked: "The call for proposals has closed, so this proposal can no longer be changed."
+      withdraw_accepted_confirm: "Withdraw your accepted talk? You will be removed from the speaker list. This can't be undone."
+      locked: "The call for proposals has closed, so this proposal can no longer be edited."
+      decision_note: "Message from the organizers"
     statuses:
       submitted: "Submitted"
       under_review: "Under review"
@@ -66,14 +68,57 @@ en:
     deliveries:
       in_person: "In person"
       online: "Online"
+  proposal_reviews:
+    event_link:
+      one: "Proposals (%{count})"
+      other: "Proposals (%{count})"
+    index:
+      title: "Proposals for %{event}"
+      heading: "Talk proposals"
+      all:
+        one: "All (%{count})"
+        other: "All (%{count})"
+      all_formats: "All formats"
+      oldest: "Oldest first"
+      newest: "Newest first"
+      sort: "Sort"
+      apply: "Apply"
+      speaker: "Speaker"
+      submitted: "Submitted"
+      status: "Status"
+      none: "No proposals match these filters."
+    show:
+      chapter: "Chapter: %{chapter}"
+      decision: "Decision"
+      note: "Message to the speaker"
+      note_hint: "Optional. Included in the email and shown on their proposal."
+      mark_under_review: "Mark under review"
+      accept: "Accept"
+      reject: "Reject"
+      last_decision: "Last decision: %{date}"
+      withdrawn: "The speaker withdrew this proposal."
+    flash:
+      decided: "Proposal marked as \"%{status}\". The speaker has been emailed."
+      invalid: "Choose a decision."
+      withdrawn: "This proposal was withdrawn and can't be reviewed."
+  conferences:
+    index:
+      speakers: "Speakers: %{names}"
   talk_proposal_mailer:
     submitted:
       subject: "We received your talk proposal for %{event}"
       heading: "Proposal received"
       greeting: "Hi %{name},"
       body: "Thanks for proposing \"%{title}\" for %{event}."
-      next_steps: "You can edit or withdraw it until the call for proposals closes on %{date}. We'll email you when the organizers decide."
+      next_steps: "You can edit it until the call for proposals closes on %{date}, and withdraw it until the event starts. We'll email you when the organizers decide."
       view: "View your proposal"
+    status_changed:
+      subject: "%{title}: %{status}"
+      note: "Message from the organizers:"
+      body:
+        under_review: "Your proposal \"%{title}\" for %{event} is now being reviewed by the organizers."
+        accepted: "Great news! Your proposal \"%{title}\" for %{event} has been accepted. You now appear as a speaker on the event page."
+        rejected: "Thank you for proposing \"%{title}\" for %{event}. The organizers were not able to include it this time."
   activerecord:
     models:
       talk_proposal: "Talk proposal"

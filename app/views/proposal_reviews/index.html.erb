@@ -1,0 +1,59 @@
+<% content_for :title, t('proposal_reviews.index.title', event: @event.title) %>
+
+<div class="max-w-5xl mx-auto px-4 py-12 sm:px-6">
+  <p class="text-sm text-gray-500 mb-1"><%= link_to @event.title, event_path(@event), class: 'link' %></p>
+  <h1 class="text-3xl font-extrabold mb-6"><%= t('proposal_reviews.index.heading') %></h1>
+
+  <%# Counts per status (also quick filters) %>
+  <div class="flex flex-wrap gap-2 mb-6" id="status-counts">
+    <%= link_to t('proposal_reviews.index.all', count: @counts.values.sum),
+                event_reviews_path(@event, format_filter: @format, sort: @sort),
+                class: "btn btn-sm #{@status ? 'btn-ghost' : 'btn-active'}" %>
+    <% TalkProposal::STATUSES.each do |status| %>
+      <%= link_to "#{t("talk_proposals.statuses.#{status}")} (#{@counts.fetch(status, 0)})",
+                  event_reviews_path(@event, status: status, format_filter: @format, sort: @sort),
+                  id: "count-#{status}",
+                  class: "btn btn-sm #{@status == status ? 'btn-active' : 'btn-ghost'}" %>
+    <% end %>
+  </div>
+
+  <%= form_with url: event_reviews_path(@event), method: :get, class: 'flex flex-wrap gap-3 mb-6' do %>
+    <%= hidden_field_tag :status, @status %>
+    <%= select_tag :format_filter, options_for_select([[t('proposal_reviews.index.all_formats'), '']] +
+                                                        proposal_option_list(:formats, TalkProposal::FORMATS), @format),
+                   aria: { label: t('talk_proposals.form.format') }, class: 'select select-bordered select-sm' %>
+    <%= select_tag :sort, options_for_select([[t('proposal_reviews.index.oldest'), 'oldest'],
+                                              [t('proposal_reviews.index.newest'), 'newest']], @sort),
+                   aria: { label: t('proposal_reviews.index.sort') }, class: 'select select-bordered select-sm' %>
+    <%= submit_tag t('proposal_reviews.index.apply'), class: 'btn btn-sm btn-outline', name: nil %>
+  <% end %>
+
+  <% if @proposals.any? %>
+    <div class="overflow-x-auto">
+      <table class="table">
+        <thead>
+          <tr>
+            <th><%= t('talk_proposals.form.title') %></th>
+            <th><%= t('proposal_reviews.index.speaker') %></th>
+            <th><%= t('talk_proposals.form.format') %></th>
+            <th><%= t('proposal_reviews.index.submitted') %></th>
+            <th><%= t('proposal_reviews.index.status') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @proposals.each do |proposal| %>
+            <tr id="<%= dom_id(proposal) %>">
+              <td><%= link_to proposal.title, event_review_path(@event, proposal), class: 'link font-semibold' %></td>
+              <td><%= proposal.user.name %></td>
+              <td><%= t("talk_proposals.formats.#{proposal.format}") %></td>
+              <td><%= cfp_time(proposal.submitted_at) %></td>
+              <td><%= proposal_status_badge(proposal) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="text-gray-500"><%= t('proposal_reviews.index.none') %></p>
+  <% end %>
+</div>

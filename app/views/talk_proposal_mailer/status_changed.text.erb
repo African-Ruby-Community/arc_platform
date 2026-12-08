@@ -1,0 +1,10 @@
+<%= t('talk_proposal_mailer.submitted.greeting', name: @user.name) %>
+
+<%= t("talk_proposal_mailer.status_changed.body.#{@proposal.status}", title: @proposal.title, event: @event.title) %>
+<% if @proposal.decision_note.present? %>
+
+<%= t('talk_proposal_mailer.status_changed.note') %>
+<%= @proposal.decision_note %>
+<% end %>
+
+<%= t('talk_proposal_mailer.submitted.view') %>: <%= talk_proposal_url(@proposal) %>
