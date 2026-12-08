@@ -1,0 +1,60 @@
+<%# Homepage: next African conference, upcoming events and open calls for speakers %>
+<% if @spotlight_conference || @upcoming_events.any? || @open_cfps.any? %>
+  <section class="py-16 px-6 lg:px-8" id="whats-on">
+    <div class="max-w-7xl mx-auto space-y-12">
+
+      <% if (conf = @spotlight_conference) %>
+        <div class="arc-card overflow-hidden grid grid-cols-1 md:grid-cols-5" id="spotlight-conference">
+          <div class="md:col-span-2">
+            <%= render 'events/cover', event: conf, ratio: 'aspect-video md:aspect-auto md:h-full', rounded: 'rounded-none' %>
+          </div>
+          <div class="md:col-span-3 p-6 md:p-8 flex flex-col justify-center gap-3">
+            <span class="arc-badge arc-badge-ruby w-fit"><%= t('landing.whats_on.spotlight') %></span>
+            <h2 class="text-2xl md:text-3xl font-bold arc-text-base"><%= conf.title %></h2>
+            <p class="arc-text-faint">
+              <i class="fa-regular fa-calendar mr-1"></i><%= conf.start_datetime.strftime('%B %-d, %Y') %>
+              <% if conf.location_name.present? %> · <i class="fa-solid fa-location-dot mr-1"></i><%= conf.location_name %><% end %>
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <%= link_to t('conferences.index.view_details'), event_path(conf), class: 'arc-btn-ruby' %>
+              <% if conf.ticket_url.present? %>
+                <%= link_to t('events.show.get_tickets'), conf.ticket_url, target: '_blank', rel: 'noopener', class: 'arc-btn-outline' %>
+              <% end %>
+              <% if conf.cfp_open? %>
+                <%= link_to t('landing.whats_on.speak'), cfp_path(conf), class: 'arc-btn-outline' %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <% if @open_cfps.any? %>
+        <div id="home-cfps">
+          <div class="flex items-baseline justify-between mb-4">
+            <h2 class="text-2xl font-bold arc-text-base"><%= t('landing.whats_on.cfps') %></h2>
+            <%= link_to t('landing.whats_on.all_cfps'), cfps_path, class: 'text-sm font-semibold text-ruby-600 hover:underline' %>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <% @open_cfps.each do |event| %>
+              <%= render 'calls_for_proposals/card', event: event %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+
+      <% if @upcoming_events.any? %>
+        <div id="home-events">
+          <div class="flex items-baseline justify-between mb-4">
+            <h2 class="text-2xl font-bold arc-text-base"><%= t('landing.whats_on.upcoming') %></h2>
+            <%= link_to t('landing.whats_on.all_events'), events_path, class: 'text-sm font-semibold text-ruby-600 hover:underline' %>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <% @upcoming_events.each do |event| %>
+              <%= render 'events/summary_card', event: event, href: event_path(event) %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </section>
+<% end %>

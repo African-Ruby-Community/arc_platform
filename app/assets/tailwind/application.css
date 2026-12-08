@@ -3,8 +3,9 @@
    Stack: Tailwind CSS v4 + DaisyUI
    ============================================================ */
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
-@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css");
+/* Web fonts and Font Awesome are linked from the layout <head>, not @import-ed
+   here: @import made the browser fetch them only after this file, so text and
+   icons swapped in after the first paint (the landing hero flickered). */
 
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
@@ -17,6 +18,13 @@
 
 .fa, .fas, .far, .fab, i[class*="fa-"] {
   font-family: "Font Awesome 6 Free" !important;
+}
+
+/* Brand icons (X, LinkedIn, GitHub...) live in the Brands font: without this
+   the rule above makes them render blank */
+.fab, .fa-brands, i.fa-brands, i.fab {
+  font-family: "Font Awesome 6 Brands" !important;
+  font-weight: 400 !important;
 }
 
 /* ============================================================

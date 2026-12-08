@@ -1,0 +1,16 @@
+<%# Event image that always fits its frame: the whole image is shown (no crop,
+    no stretch) over a soft blurred copy that fills the spare space, so logos,
+    posters and photos all look right.
+    locals: event:, ratio: (Tailwind aspect class, default aspect-video), rounded: (default rounded-2xl), zoom: (hover zoom, default false) %>
+<% ratio = local_assigns.fetch(:ratio, 'aspect-video') %>
+<% rounded = local_assigns.fetch(:rounded, 'rounded-2xl') %>
+<div class="relative w-full <%= ratio %> <%= rounded %> overflow-hidden arc-bg-muted">
+  <% if event.image.attached? %>
+    <%= fitted_event_image(event, image_class: local_assigns[:zoom] ? 'transition-transform duration-500 group-hover:scale-[1.03]' : '') %>
+  <% else %>
+    <div class="absolute inset-0 flex items-center justify-center" style="background: linear-gradient(135deg, #CC342D, #8b1219);">
+      <i class="fa-regular fa-calendar text-white/40 text-5xl"></i>
+    </div>
+  <% end %>
+  <%= yield if block_given? %>
+</div>

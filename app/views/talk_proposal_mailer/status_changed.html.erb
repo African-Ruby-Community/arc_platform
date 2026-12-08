@@ -13,6 +13,15 @@
             <%= simple_format(@proposal.decision_note) %>
           <% end %>
           <p><%= link_to t('talk_proposal_mailer.submitted.view'), talk_proposal_url(@proposal) %></p>
+          <% if @proposal.accepted? %>
+            <p><strong><%= t('sharing.speaking_heading') %></strong></p>
+            <p>
+              <% links = share_links(url: event_url(@event), text: t('sharing.speaking_text', title: @proposal.title, event: @event.title)) %>
+              <% %i[x linkedin facebook whatsapp].each_with_index do |network, index| %>
+                <%= ' · ' if index.positive? %><%= link_to t("sharing.networks.#{network}"), links[network] %>
+              <% end %>
+            </p>
+          <% end %>
         </td>
       </tr>
     </table>

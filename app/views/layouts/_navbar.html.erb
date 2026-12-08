@@ -35,6 +35,7 @@
           </button>
           <ul tabindex="0" class="dropdown-content menu p-2 shadow-lg bg-white dark:bg-slate-800 border border-gray-100 dark:border-slate-700 rounded-xl w-48">
             <li><%= link_to t('navigation.events'), events_path, class: "text-sm" %></li>
+            <li><%= link_to t('navigation.call_for_speakers'), cfps_path, class: "text-sm" %></li>
             <li><%= link_to t('navigation.chapters'), chapters_path, class: "text-sm" %></li>
             <li><%= link_to t('navigation.projects'), projects_path, class: "text-sm" %></li>
             <li><%= link_to t('navigation.merch_store'), "https://shop.rubycommunity.africa", target: "_blank", rel: "noopener", class: "text-sm" %></li>
@@ -62,8 +63,8 @@
         <button data-action="click->theme#toggle"
                 class="w-9 h-9 flex items-center justify-center rounded-full text-slate-600 hover:text-ruby-600 hover:bg-slate-100 dark:hover:bg-white/10 transition-all duration-200 border border-transparent hover:border-slate-200 dark:hover:border-white/20"
                 title="Toggle dark mode" aria-label="Toggle dark mode">
-          <i data-theme-moon class="fa-solid fa-moon text-sm text-slate-900 dark:text-slate-600"></i>
-          <i data-theme-sun class="fa-solid fa-sun text-sm text-amber-400" style="display:none"></i>
+          <i data-theme-moon class="fa-solid fa-moon text-sm text-slate-900 dark:text-slate-600" style="<%= 'display:none' if cookies[:arc_theme] == 'dark' %>"></i>
+          <i data-theme-sun class="fa-solid fa-sun text-sm text-amber-400" style="<%= 'display:none' unless cookies[:arc_theme] == 'dark' %>"></i>
         </button>
 
         <% if user_signed_in? %>
@@ -108,8 +109,8 @@
       <div class="md:hidden flex items-center gap-2">
         <button data-action="click->theme#toggle"
                 class="w-9 h-9 flex items-center justify-center rounded-full text-slate-600 hover:text-ruby-600 hover:bg-slate-100 dark:hover:bg-white/10 transition-all duration-200">
-          <i data-theme-moon class="fa-solid fa-moon text-sm text-slate-900 dark:text-slate-600"></i>
-          <i data-theme-sun class="fa-solid fa-sun text-sm text-amber-400" style="display:none"></i>
+          <i data-theme-moon class="fa-solid fa-moon text-sm text-slate-900 dark:text-slate-600" style="<%= 'display:none' if cookies[:arc_theme] == 'dark' %>"></i>
+          <i data-theme-sun class="fa-solid fa-sun text-sm text-amber-400" style="<%= 'display:none' unless cookies[:arc_theme] == 'dark' %>"></i>
         </button>
 
         <div class="dropdown dropdown-end">
@@ -126,6 +127,7 @@
               <li><%= link_to t('navigation.events'), events_path, class: "rounded-xl font-medium" %></li>
             <% end %>
 
+            <li><%= link_to t('navigation.call_for_speakers'), cfps_path, class: "rounded-xl font-medium" %></li>
             <li><%= link_to t('navigation.chapters'), chapters_path, class: "rounded-xl font-medium" %></li>
 
             <% if FeatureFlag.find_by(name: 'projects')&.enabled %>

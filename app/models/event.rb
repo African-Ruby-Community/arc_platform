@@ -2,6 +2,20 @@
 
 class Event < ApplicationRecord
   # Associations
+  DEFAULT_TIME_ZONE = 'Africa/Nairobi'
+  TIME_ATTRIBUTES = %i[start_datetime end_datetime cfp_opens_at cfp_closes_at].freeze
+
+  # Zone for an IANA name ("Africa/Lagos"), falling back to Nairobi
+  def self.time_zone_for(name)
+    ActiveSupport::TimeZone[name.to_s.presence || DEFAULT_TIME_ZONE] || ActiveSupport::TimeZone[DEFAULT_TIME_ZONE]
+  end
+
+  # Times read back in the event's own zone, so every page, email and the
+  # schema.org data show local time ("18:00 EAT"), not UTC
+  TIME_ATTRIBUTES.each do |attribute|
+    define_method(attribute) { super()&.in_time_zone(time_zone) }
+  end
+
   # International (African) conferences are run by ARC itself, not a chapter
   belongs_to :chapter, optional: true
   has_many :speakers, dependent: :destroy
@@ -28,6 +42,7 @@ class Event < ApplicationRecord
   validates :chapter, presence: { message: :required }, unless: :international? # "must exist", as belongs_to
   validates :ticket_url, format: { with: %r{\Ahttps?://\S+\z}, allow_blank: true }
   validate :international_only_for_conferences
+  validate :time_zone_is_known
   validate :end_datetime_after_start_datetime
   validate :cfp_window_is_valid
 
@@ -42,6 +57,9 @@ class Event < ApplicationRecord
   scope :during, ->(range) { where(start_datetime: ..range.end).where(end_datetime: range.begin..) }
   scope :international, -> { where(international: true) }
   scope :chapter_level, -> { where(international: false) }
+  # Calls for proposals: open now, and announced but not open yet
+  scope :cfp_open, -> { published.where(cfp_opens_at: ..Time.current, cfp_closes_at: Time.current..) }
+  scope :cfp_opening_soon, -> { published.where(cfp_opens_at: Time.current..) }
 
   # Override to_param to use slug in URLs
   def to_param
@@ -52,6 +70,10 @@ class Event < ApplicationRecord
   def cfp_open?(at = Time.current)
     status == 'published' && cfp_opens_at.present? && cfp_closes_at.present? &&
       at.between?(cfp_opens_at, cfp_closes_at)
+  end
+
+  def time_zone
+    self.class.time_zone_for(timezone)
   end
 
   # Who runs it: the chapter, or ARC for international conferences
@@ -79,6 +101,10 @@ class Event < ApplicationRecord
     end
 
     self.slug = candidate_slug
+  end
+
+  def time_zone_is_known
+    errors.add(:timezone, :inclusion) unless ActiveSupport::TimeZone[timezone.to_s]
   end
 
   def international_only_for_conferences

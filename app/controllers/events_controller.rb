@@ -38,7 +38,7 @@ class EventsController < ApplicationController
 
   # POST /events
   def create
-    @event = Event.new(event_params)
+    @event = assign_event_attributes(Event.new)
     # Re-check against the submitted chapter_id so it can't point at a chapter the user doesn't administer
     authorize! :create, @event
 
@@ -52,7 +52,7 @@ class EventsController < ApplicationController
 
   # PATCH/PUT /events/1
   def update
-    @event.assign_attributes(event_params)
+    assign_event_attributes(@event)
     # Re-check in case chapter_id was changed to a chapter the user doesn't administer
     authorize! :update, @event
 
@@ -89,6 +89,18 @@ class EventsController < ApplicationController
     end
   end
 
+  # Times typed in the form ("2027-05-21T18:00") are in the event's time zone.
+  # Rails casts assigned values lazily, so read them inside the block to cast
+  # them in that zone.
+  def assign_event_attributes(event)
+    zone = Event.time_zone_for(params.dig(:event, :timezone).presence || event.timezone)
+    Time.use_zone(zone) do
+      event.assign_attributes(event_params)
+      Event::TIME_ATTRIBUTES.each { |attribute| event.public_send(attribute) }
+    end
+    event
+  end
+
   def manageable_chapters
     (current_user.organization_admin? ? Chapter.all : current_user.administered_chapters).order(:name)
   end
@@ -102,7 +114,7 @@ class EventsController < ApplicationController
       event: [:title, :description, :start_datetime, :end_datetime,
               :status, :event_type, :location_name,
               :payment_status, :price_cents, :chapter_id, :image,
-              :cfp_opens_at, :cfp_closes_at, :cfp_description, :international, :ticket_url,
+              :cfp_opens_at, :cfp_closes_at, :cfp_description, :international, :ticket_url, :timezone,
               # [[...]]: nested rows arrive as a numbered hash; a plain %i[] silently drops them
               { speakers_attributes: [%i[id name bio photo _destroy]],
                 ticket_tiers_attributes: [%i[id name price currency description position _destroy]] }]

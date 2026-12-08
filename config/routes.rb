@@ -18,6 +18,9 @@ Rails.application.routes.draw do
     member { patch :withdraw }
   end
   resources :conferences, only: %i[index]
+  # Public calls for proposals: /cfp lists them, /cfp/:id is the page to share
+  get 'cfp', to: 'calls_for_proposals#index', as: :cfps
+  get 'cfp/:id', to: 'calls_for_proposals#show', as: :cfp
   devise_for :users, controllers: {
     registrations: 'users/registrations', # Override devise registration controller
     sessions: 'users/sessions',
@@ -37,5 +40,7 @@ Rails.application.routes.draw do
   get "code_of_conduct", to: "landing#code_of_conduct", as: :landing_code_of_conduct
   get "learn", to: "landing#learn", as: :landing_learn
   get "/built-with-ruby", to: "companies#index", as: :built_with_ruby
+  # Always up to date: lists published events and calls for proposals
+  get 'sitemap.xml', to: 'sitemaps#show', as: :sitemap, defaults: { format: :xml }
   resources :companies, only: [:new, :create]
 end

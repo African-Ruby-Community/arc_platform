@@ -20,6 +20,13 @@
     <%= form.text_area :description, rows: 5, class: "textarea textarea-bordered w-full" %>
   </div>
 
+  <div class="form-control">
+    <%= form.label :timezone, t('events.form.time_zone'), class: "label" %>
+    <%= form.select :timezone, options_for_select(event_time_zone_options, event.timezone.presence || Event::DEFAULT_TIME_ZONE),
+                    {}, class: "select select-bordered w-full" %>
+    <span class="text-xs text-gray-500"><%= t('events.form.time_zone_hint') %></span>
+  </div>
+
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div class="form-control">
       <%= form.label :start_datetime, t('events.form.start_datetime'), class: "label" %>

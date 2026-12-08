@@ -1,0 +1,26 @@
+<%# Title, description and link previews (Open Graph / Twitter) for search engines
+    and social platforms. Pages set :title, :description, and optionally :og_image,
+    :og_type, :canonical and :json_ld (structured data). %>
+<% site_name = t('seo.site_name') %>
+<% page_title = content_for?(:title) ? "#{yield(:title)} | #{site_name}" : "#{site_name} – #{t('seo.tagline')}" %>
+<% description = content_for?(:description) ? yield(:description) : t('seo.default_description') %>
+<% canonical = content_for?(:canonical) ? yield(:canonical) : "#{request.base_url}#{request.path}" %>
+<% og_image = content_for?(:og_image) ? yield(:og_image) : image_url('hero-community.jpg') %>
+<title><%= page_title %></title>
+<meta name="description" content="<%= description %>">
+<link rel="canonical" href="<%= canonical %>">
+<meta property="og:site_name" content="<%= site_name %>">
+<meta property="og:type" content="<%= content_for?(:og_type) ? yield(:og_type) : 'website' %>">
+<meta property="og:title" content="<%= page_title %>">
+<meta property="og:description" content="<%= description %>">
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:image" content="<%= og_image %>">
+<meta property="og:locale" content="<%= I18n.locale %>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@ruby_african">
+<meta name="twitter:title" content="<%= page_title %>">
+<meta name="twitter:description" content="<%= description %>">
+<meta name="twitter:image" content="<%= og_image %>">
+<% if content_for?(:json_ld) %>
+  <script type="application/ld+json"><%= yield(:json_ld) %></script>
+<% end %>

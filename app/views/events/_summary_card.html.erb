@@ -1,0 +1,36 @@
+<%# Compact event card (homepage, calls for speakers).
+    locals: event:, href:, cfp: (show the call-for-proposals status instead of the time) %>
+<% cfp = local_assigns[:cfp] %>
+<%= link_to href, class: 'arc-card group block overflow-hidden h-full', id: local_assigns[:id] do %>
+  <%= render 'events/cover', event: event, rounded: 'rounded-none', zoom: true do %>
+    <div class="arc-date-badge">
+      <span class="day"><%= event.start_datetime.strftime('%-d') %></span>
+      <span class="month"><%= event.start_datetime.strftime('%b') %></span>
+    </div>
+  <% end %>
+  <div class="p-5 space-y-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="arc-badge arc-badge-ruby"><%= event.event_type.to_s.titleize %></span>
+      <% if event.international? %><span class="arc-badge arc-badge-amber"><%= t('events.show.international') %></span><% end %>
+    </div>
+    <h3 class="font-bold arc-text-base leading-snug group-hover:text-ruby-600 transition-colors line-clamp-2"><%= event.title %></h3>
+    <p class="text-sm arc-text-faint truncate">
+      <i class="fa-solid fa-location-dot mr-1"></i><%= event.location_name.presence || t('events.show.location_tba') %>
+      · <%= event.organizer_name %>
+    </p>
+    <% if cfp %>
+      <p class="text-sm arc-text-base pt-1 border-t arc-border">
+        <i class="fa-regular fa-clock mr-1 arc-text-faint"></i>
+        <% if event.cfp_open? %>
+          <%= t('cfps.closes_on', date: cfp_time(event.cfp_closes_at)) %>
+        <% else %>
+          <%= t('cfps.opens_on', date: cfp_time(event.cfp_opens_at)) %>
+        <% end %>
+      </p>
+    <% else %>
+      <p class="text-sm arc-text-faint">
+        <i class="fa-regular fa-clock mr-1"></i><%= event.start_datetime.strftime('%I:%M %p %Z') %>
+      </p>
+    <% end %>
+  </div>
+<% end %>

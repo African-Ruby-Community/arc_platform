@@ -1,0 +1,21 @@
+<%# Share a page: social links + copy link (+ the phone's share sheet where available).
+    locals: url:, text:, id: (optional) %>
+<div class="flex flex-wrap items-center gap-2" id="<%= local_assigns[:id] || 'share' %>"
+     data-controller="share" data-share-copied="<%= t('sharing.copied') %>" data-share-url-value="<%= url %>" data-share-text-value="<%= text %>">
+  <span class="text-sm text-gray-500 mr-1"><%= t('sharing.share') %></span>
+  <% share_links(url: url, text: text).each do |network, href| %>
+    <%= link_to href, target: '_blank', rel: 'noopener', title: t("sharing.networks.#{network}"),
+                aria: { label: t("sharing.networks.#{network}") }, data: { network: network },
+                class: 'w-9 h-9 flex items-center justify-center rounded-full bg-base-200 text-base-content border border-base-content/20 hover:bg-neutral hover:text-neutral-content transition-all duration-200 hover:scale-110 shadow-sm' do %>
+      <%= share_icon(network) %>
+    <% end %>
+  <% end %>
+  <button type="button" class="btn btn-sm rounded-full bg-base-200 text-base-content border border-base-content/20 hover:bg-neutral hover:text-neutral-content" data-action="share#copy">
+    <i class="fa-solid fa-link"></i>
+    <span data-share-target="label"><%= t('sharing.copy_link') %></span>
+  </button>
+  <button type="button" class="btn btn-sm rounded-full bg-base-200 text-base-content border border-base-content/20 hover:bg-neutral hover:text-neutral-content hidden" data-share-target="native" data-action="share#native">
+    <i class="fa-solid fa-share-nodes"></i> <%= t('sharing.more') %>
+  </button>
+  <input type="text" readonly value="<%= url %>" class="input input-bordered input-sm w-full mt-1 text-xs" aria-label="<%= t('sharing.link') %>" onclick="this.select()">
+</div>

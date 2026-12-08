@@ -18,3 +18,6 @@ application.register("turnstile", TurnstileController)
 
 import ThemeController from "./theme_controller.js"
 application.register("theme", ThemeController)
+
+import ShareController from "./share_controller.js"
+application.register("share", ShareController)

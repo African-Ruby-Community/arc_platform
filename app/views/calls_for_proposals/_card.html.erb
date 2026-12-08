@@ -1,0 +1,2 @@
+<%# One call for proposals in the /cfp list and on the homepage. locals: event: %>
+<%= render 'events/summary_card', event: event, href: cfp_path(event), cfp: true, id: "cfp-#{event.slug}" %>

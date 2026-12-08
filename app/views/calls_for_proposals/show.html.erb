@@ -1,0 +1,102 @@
+<% share_text = t('cfps.show.share_text', event: @event.title) %>
+<% content_for :title, t('cfps.show.title', event: @event.title) %>
+<% content_for :description, t('cfps.show.meta_description', event: @event.title, date: cfp_time(@event.cfp_closes_at)) %>
+<% content_for :og_image, event_image_url(@event) %>
+<% content_for :canonical, cfp_url(@event) %>
+
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+  <%= link_to cfps_path, class: 'inline-flex items-center gap-2 text-sm arc-text-faint hover:text-ruby-600' do %>
+    <i class="fa-solid fa-arrow-left text-xs"></i> <%= t('cfps.index.title') %>
+  <% end %>
+
+  <%# Header: event image + what, when, deadline, call to action %>
+  <section class="arc-card overflow-hidden grid grid-cols-1 lg:grid-cols-5">
+    <div class="lg:col-span-2">
+      <%= render 'events/cover', event: @event, ratio: 'aspect-video lg:aspect-auto lg:h-full', rounded: 'rounded-none', eager: true %>
+    </div>
+    <div class="lg:col-span-3 p-6 md:p-8 space-y-5">
+      <div class="flex flex-wrap items-center gap-2" id="cfp-status">
+        <% if @event.cfp_open? %>
+          <span class="arc-badge arc-badge-green"><%= t('cfps.show.status_open') %></span>
+        <% elsif @event.cfp_opens_at.future? %>
+          <span class="arc-badge arc-badge-amber"><%= t('cfps.show.status_soon') %></span>
+        <% else %>
+          <span class="arc-badge arc-bg-muted arc-text-faint"><%= t('cfps.show.status_closed') %></span>
+        <% end %>
+        <span class="text-xs uppercase tracking-wider arc-text-faint"><%= t('cfps.show.kicker') %></span>
+      </div>
+
+      <h1 class="text-3xl md:text-4xl font-bold arc-text-base leading-tight"><%= @event.title %></h1>
+
+      <ul class="space-y-1.5 arc-text-muted">
+        <li><i class="fa-regular fa-calendar w-5 mr-2 text-center arc-text-faint"></i><%= @event.start_datetime.strftime('%A, %B %-d, %Y') %></li>
+        <li><i class="fa-solid fa-location-dot w-5 mr-2 text-center arc-text-faint"></i><%= @event.location_name.presence || t('events.show.location_tba') %></li>
+        <li><i class="fa-solid fa-users w-5 mr-2 text-center arc-text-faint"></i><%= @event.organizer_name %></li>
+      </ul>
+
+      <div class="rounded-xl border arc-border arc-bg-subtle p-4">
+        <% if @event.cfp_open? %>
+          <p class="text-xs uppercase tracking-wider arc-text-faint mb-1"><%= t('cfps.show.deadline') %></p>
+          <p class="font-semibold arc-text-base"><%= cfp_time(@event.cfp_closes_at) %></p>
+        <% elsif @event.cfp_opens_at.future? %>
+          <p class="font-semibold arc-text-base"><%= t('cfps.opens_on', date: cfp_time(@event.cfp_opens_at)) %></p>
+        <% else %>
+          <p class="arc-text-base"><%= t('cfps.show.closed') %></p>
+        <% end %>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3">
+        <% if @event.cfp_open? %>
+          <div class="sm:w-64"><%= render 'talk_proposals/submit_button', event: @event, id: 'submit-talk' %></div>
+        <% end %>
+        <%= link_to t('cfps.show.event_details'), event_path(@event), class: 'arc-btn-outline justify-center' %>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+    <div class="lg:col-span-2 space-y-10 min-w-0">
+      <% if @event.cfp_description.present? %>
+        <section>
+          <h2 class="text-xl font-bold arc-text-base mb-3"><%= t('cfps.show.what_we_look_for') %></h2>
+          <div class="arc-text-muted leading-relaxed space-y-4 break-words"><%= simple_format(@event.cfp_description) %></div>
+        </section>
+      <% end %>
+
+      <section>
+        <h2 class="text-xl font-bold arc-text-base mb-3"><%= t('cfps.show.formats') %></h2>
+        <div class="flex flex-wrap gap-2">
+          <% TalkProposal::FORMATS.each do |format| %>
+            <span class="px-3 py-1.5 rounded-full border arc-border arc-text-base text-sm"><%= t("talk_proposals.formats.#{format}") %></span>
+          <% end %>
+        </div>
+        <p class="text-sm arc-text-faint mt-3"><%= t('cfps.show.all_levels') %></p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold arc-text-base mb-4"><%= t('cfps.show.how_it_works') %></h2>
+        <ol class="space-y-4">
+          <% %w[step_submit step_email step_track].each_with_index do |step, index| %>
+            <li class="flex gap-4">
+              <span class="flex-none w-8 h-8 rounded-full arc-bg-muted arc-text-base font-bold flex items-center justify-center text-sm"><%= index + 1 %></span>
+              <p class="arc-text-muted pt-1"><%= t("cfps.show.#{step}") %></p>
+            </li>
+          <% end %>
+        </ol>
+      </section>
+    </div>
+
+    <aside class="lg:sticky lg:top-24 space-y-5">
+      <div class="arc-card p-5 space-y-3">
+        <h2 class="font-semibold arc-text-base"><%= t('cfps.show.help_us') %></h2>
+        <%= render 'shared/share_buttons', url: cfp_url(@event), text: share_text %>
+      </div>
+      <% if user_signed_in? %>
+        <%= link_to talk_proposals_path, class: 'arc-card p-4 flex items-center justify-between arc-text-base hover:text-ruby-600' do %>
+          <span><i class="fa-solid fa-list-check mr-2 arc-text-faint"></i><%= t('navigation.my_talks') %></span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        <% end %>
+      <% end %>
+    </aside>
+  </div>
+</div>
