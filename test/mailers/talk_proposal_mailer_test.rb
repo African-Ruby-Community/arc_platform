@@ -15,4 +15,12 @@ class TalkProposalMailerTest < ActionMailer::TestCase
     assert_match 'Hotwire tips', mail.html_part.body.to_s
     assert_match "/talk_proposals/#{proposal.id}", mail.text_part.body.to_s
   end
+
+  test 'a failing mail provider does not raise' do
+    proposal = create_proposal(event: open_cfp_event, user: create_test_user(email: 'fail@example.com'))
+    delivery = TalkProposalMailer.with(proposal: proposal).submitted
+    ActionMailer::MessageDelivery.any_instance.stubs(:deliver_now).raises(Net::SMTPServerBusy, 'provider down')
+
+    assert_not TalkProposalMailer.deliver_safely(delivery)
+  end
 end

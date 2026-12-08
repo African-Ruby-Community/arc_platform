@@ -62,7 +62,7 @@ class TalkProposalsControllerTest < ActionDispatch::IntegrationTest
     get new_event_talk_proposal_path(@event)
     assert_response :success
 
-    assert_enqueued_emails 1 do
+    assert_emails 1 do
       assert_difference('TalkProposal.count', 1) do
         post event_talk_proposals_path(@event), params: { talk_proposal: proposal_attributes }
       end

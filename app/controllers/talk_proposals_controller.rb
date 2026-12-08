@@ -38,7 +38,7 @@ class TalkProposalsController < ApplicationController
     authorize! :create, @proposal
 
     if @proposal.save
-      TalkProposalMailer.with(proposal: @proposal).submitted.deliver_later
+      TalkProposalMailer.deliver_safely(TalkProposalMailer.with(proposal: @proposal).submitted)
       redirect_to @proposal, notice: t('talk_proposals.flash.submitted')
     else
       render :new, status: :unprocessable_content
