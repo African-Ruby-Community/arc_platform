@@ -391,7 +391,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_120000) do
     t.bigint "user_id", null: false
     t.index ["chapter_id"], name: "index_users_chapters_on_chapter_id"
     t.index ["user_id", "role"], name: "index_users_chapters_on_user_id_and_role"
-    t.index ["user_id"], name: "index_users_chapters_on_user_id"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"

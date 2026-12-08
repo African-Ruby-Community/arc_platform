@@ -89,7 +89,7 @@ class EventsController < ApplicationController
   end
 
   def manageable_chapters
-    current_user.organization_admin? ? Chapter.all : current_user.administered_chapters
+    (current_user.organization_admin? ? Chapter.all : current_user.administered_chapters).order(:name)
   end
 
   def authorize_create
