@@ -52,9 +52,9 @@ class EventSearchService
   # boundaries follow the app time zone.
   def filter_by_date(events)
     case @date_filter
-    when 'today' then events.where(start_datetime: Time.current.all_day)
-    when 'this_week' then events.where(start_datetime: Time.current.all_week)
-    when 'this_month' then events.where(start_datetime: Time.current.all_month)
+    when 'today' then events.during(Time.current.all_day)
+    when 'this_week' then events.during(Time.current.all_week)
+    when 'this_month' then events.during(Time.current.all_month)
     when 'past' then events.past
     when 'all' then events
     else events.upcoming

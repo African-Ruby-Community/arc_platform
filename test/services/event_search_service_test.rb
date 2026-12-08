@@ -70,16 +70,16 @@ class EventSearchServiceTest < ActiveSupport::TestCase
       results = EventSearchService.new(date: 'upcoming').call
 
       results.each do |event|
-        assert event.start_datetime > Time.current,
-               "Event #{event.id} with start_datetime '#{event.start_datetime}' should be in the future for 'upcoming' filter"
+        assert event.end_datetime > Time.current,
+               "Event #{event.id} with end_datetime '#{event.end_datetime}' should not have ended for 'upcoming' filter"
       end
 
       # Test case 5: Filter by date (past)
       results = EventSearchService.new(date: 'past').call
 
       results.each do |event|
-        assert event.start_datetime < Time.current,
-               "Event #{event.id} with start_datetime '#{event.start_datetime}' should be in the past for 'past' filter"
+        assert event.end_datetime <= Time.current,
+               "Event #{event.id} with end_datetime '#{event.end_datetime}' should have ended for 'past' filter"
       end
 
       # Test case 6: Multiple filters combined
@@ -90,7 +90,7 @@ class EventSearchServiceTest < ActiveSupport::TestCase
       results.each do |event|
         assert_equal combined_type, event.event_type,
                      "Event #{event.id} should match event_type filter '#{combined_type}'"
-        assert event.start_datetime > Time.current,
+        assert event.end_datetime > Time.current,
                "Event #{event.id} should match date filter '#{combined_date}'"
       end
 
@@ -379,11 +379,15 @@ class EventSearchServiceTest < ActiveSupport::TestCase
       travel_to Time.zone.local(2026, 12, 9, 0, 15) do
         # 01:00 EAT on the 9th is 22:00 UTC on the 8th
         early_today = create_event(title: 'Early', start: Time.zone.local(2026, 12, 9, 1))
-        late_yesterday = create_event(title: 'Late', start: Time.zone.local(2026, 12, 8, 23, 30))
+        late_yesterday = create_event(title: 'Late', start: Time.zone.local(2026, 12, 8, 21),
+                                      end_datetime: Time.zone.local(2026, 12, 8, 23, 30))
+        past_midnight = create_event(title: 'Past midnight', start: Time.zone.local(2026, 12, 8, 23),
+                                     end_datetime: Time.zone.local(2026, 12, 9, 1))
 
         results = search(date: 'today')
         assert_includes results, early_today
         assert_not_includes results, late_yesterday
+        assert_includes results, past_midnight, 'still running after midnight'
       end
     end
   end
@@ -436,6 +440,21 @@ class EventSearchServiceTest < ActiveSupport::TestCase
     future = create_event(title: 'Future', start: 1.day.from_now)
 
     assert_equal [past, future], search(date: 'all') & [past, future]
+  end
+
+  test 'an event in progress stays upcoming until it ends' do
+    travel_to Time.zone.local(2026, 12, 9, 12) do
+      conference = create_event(title: 'Two day conf', start: Time.zone.local(2026, 12, 8, 9),
+                                end_datetime: Time.zone.local(2026, 12, 9, 17))
+      finished = create_event(title: 'Morning meetup', start: Time.zone.local(2026, 12, 9, 8),
+                              end_datetime: Time.zone.local(2026, 12, 9, 11))
+
+      assert_includes search, conference
+      assert_not_includes search(date: 'past'), conference
+      assert_includes search(date: 'today'), conference
+      assert_includes search(date: 'past'), finished
+      assert_not_includes search, finished
+    end
   end
 
   test 'unknown date filter falls back to upcoming' do
