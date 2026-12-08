@@ -89,6 +89,16 @@ class PromotionTest < ActionDispatch::IntegrationTest
     assert_select '#home-events', text: /Nairobi Ruby Night/
   end
 
+  test 'CFP page and cards show every day of a multi-day conference' do
+    @cfp_event.update!(start_datetime: Time.zone.local(2027, 5, 21, 9), end_datetime: Time.zone.local(2027, 5, 22, 17))
+
+    get cfp_path(@cfp_event)
+    assert_select 'li', text: 'Friday, May 21 – Saturday, May 22, 2027'
+
+    get cfps_path
+    assert_select '.arc-date-badge .day', text: '21–22'
+  end
+
   # --- SEO ---
 
   test 'event page has its own title, description and schema.org data with ticket offers' do
