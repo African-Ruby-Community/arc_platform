@@ -93,24 +93,75 @@ module Users
       end
       assert_redirected_to new_user_registration_url
 
-      # Session keeps only what the form needs
-      assert_equal %w[info provider uid], session['devise.github_data'].keys.sort
+      # Session keeps only what the form needs, with an expiry
+      assert_equal %w[expires_at info provider uid], session['devise.github_data'].keys.sort
 
       get new_user_registration_path
       assert_response :success
       email_field = css_select('input[name="user[email]"]').first
       assert_nil email_field['readonly'], 'email must be editable when GitHub shares none'
-      assert_select 'input[name=?]', 'user[password]', count: 0
+      # No GitHub email: they choose a password, to sign in with the email they type
+      assert_select 'input[name=?]', 'user[password]'
 
       assert_difference('User.count', 1) do
-        sign_up({ email: 'private@example.com', name: 'Private Person' })
+        sign_up({ email: 'private@example.com', name: 'Private Person',
+                  password: 'password123', password_confirmation: 'password123' })
       end
 
       user = User.find_by!(email: 'private@example.com')
       assert_equal 'private-person', user.github_username
-      assert user.generated_password?
+      assert_equal %w[github 42], [user.provider, user.uid]
+      assert_not user.generated_password?
+      assert user.valid_password?('password123')
       assert_not user.confirmed?, 'a typed email still needs confirmation'
       assert_nil session['devise.github_data']
+    end
+
+    def test_github_user_with_private_email_signs_in_with_github_next_time
+      github_callback(email: nil, name: 'Private Person', nickname: 'private-person')
+      sign_up({ email: 'private@example.com', name: 'Private Person',
+                password: 'password123', password_confirmation: 'password123' })
+      User.find_by!(email: 'private@example.com').confirm
+      delete destroy_user_session_path
+
+      assert_no_difference('User.count') do
+        github_callback(email: nil, name: 'Private Person', nickname: 'private-person')
+      end
+      assert_redirected_to root_path
+      follow_redirect!
+      assert_equal 'private@example.com', controller.current_user&.email
+    end
+
+    def test_github_sign_in_does_not_confirm_a_typed_email
+      github_callback(email: nil, name: 'Private Person', nickname: 'private-person')
+      sign_up({ email: 'private@example.com', name: 'Private Person',
+                password: 'password123', password_confirmation: 'password123' })
+
+      github_callback(email: nil, name: 'Private Person', nickname: 'private-person')
+      assert_not User.find_by!(email: 'private@example.com').confirmed?
+    end
+
+    def test_github_signup_can_be_abandoned_for_email_and_password
+      github_callback(email: nil, name: 'Someone Else', nickname: 'someone-else')
+      get new_user_registration_path
+      assert_select '#github-signup-off'
+      assert_match 'someone-else', response.body
+
+      get new_user_registration_path(github: 'off')
+      assert_nil session['devise.github_data']
+      assert_select '#github-signup-off', count: 0
+      assert_no_match 'someone-else', response.body
+    end
+
+    def test_unfinished_github_signup_expires
+      github_callback(email: nil, name: 'Someone Else', nickname: 'someone-else')
+
+      travel 16.minutes do
+        get new_user_registration_path
+        assert_select '#github-signup-off', count: 0
+        assert_no_match 'someone-else', response.body
+        assert_nil session['devise.github_data']
+      end
     end
 
     # --- Profile updates ---

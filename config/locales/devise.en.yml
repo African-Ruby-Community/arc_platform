@@ -17,6 +17,8 @@ en:
           title: "Create an account"
           github_notice: "You are signing up with GitHub as @%{username}. No password needed."
           github_email_needed: "GitHub did not share your email address, so please enter one. We will send you a confirmation link."
+          github_notice_no_email: "You are signing up with GitHub as @%{username}. GitHub did not share your email address: enter one (we will send a confirmation link) and choose a password so you can also sign in with it."
+          github_use_email: "Not you? Use email and password instead"
 
           email_label: "Email"
           email_placeholder: "Enter email address"

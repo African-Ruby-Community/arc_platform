@@ -15,6 +15,8 @@ fr:
           title: "Créer un compte"
           github_notice: "Vous vous inscrivez avec GitHub en tant que @%{username}. Aucun mot de passe nécessaire."
           github_email_needed: "GitHub n'a pas partagé votre adresse email, veuillez en saisir une. Nous vous enverrons un lien de confirmation."
+          github_notice_no_email: "Vous vous inscrivez avec GitHub en tant que @%{username}. GitHub n'a pas partagé votre adresse email : saisissez-en une (nous vous enverrons un lien de confirmation) et choisissez un mot de passe pour pouvoir aussi vous connecter avec."
+          github_use_email: "Ce n'est pas vous ? Utilisez plutôt un email et un mot de passe"
           email_label: "Email"
           email_placeholder: "Entrez votre adresse email"
           name_label: "Nom complet"

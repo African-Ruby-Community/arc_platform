@@ -34,6 +34,8 @@ module Users
       redirect_to root_path, alert: 'Authentication failed. Please try again or use email/password login.'
     end
 
+    GITHUB_SIGNUP_TTL = 15.minutes
+
     private
 
     def slim_auth_data(auth_data)
@@ -41,6 +43,8 @@ module Users
       {
         'provider' => auth_data['provider'],
         'uid' => auth_data['uid'].to_s,
+        # Unfinished GitHub sign ups expire (shared computers at meetups)
+        'expires_at' => GITHUB_SIGNUP_TTL.from_now.to_i,
         'info' => {
           'email' => info['email'].presence,
           'name' => info['name'].presence,

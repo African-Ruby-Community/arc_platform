@@ -1,5 +1,7 @@
 import { Controller } from "@hotwired/stimulus";
 
+const MAX_ERROR_RETRIES = 3
+
 // Renders the Cloudflare Turnstile widget and keeps the form's submit button in
 // step with it. The button is only enabled while there's a valid token, and the
 // user always gets a message when verification can't happen (script blocked or
@@ -76,6 +78,7 @@ export default class extends Controller {
         size: this._size,
         theme: this._theme,
         callback: () => {
+          this._errorCount = 0
           this._hideMessage()
           this._enableSubmit()
         },
@@ -87,7 +90,10 @@ export default class extends Controller {
         "error-callback": () => {
           this._disableSubmit()
           this._showMessage(this.errorMessageValue)
-          this._reset()
+          // Retry a few times for passing network errors, but don't loop on a
+          // permanent one (bad sitekey or domain)
+          this._errorCount = (this._errorCount || 0) + 1
+          if (this._errorCount <= MAX_ERROR_RETRIES) this._reset()
           return true // handled; don't let Turnstile log it as uncaught
         },
       })

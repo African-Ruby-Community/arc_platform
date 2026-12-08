@@ -45,17 +45,22 @@
                         url: registration_path(resource_name),
                         html: { class: 'space-y-4' }) do |f| %>
 
-      <% github_info = session.dig('devise.github_data', 'info') || {} %>
-      <% oauth_user = session['devise.github_data'].present? %>
+      <% github_info = github_data&.dig('info') || {} %>
+      <% oauth_user = github_data.present? %>
+      <%# Without a GitHub email the user also picks a password, to sign in with the email they type %>
+      <% needs_password = !oauth_user || github_info['email'].blank? %>
 
       <% if oauth_user %>
         <div class="flex items-start gap-3 p-4 bg-green-50 border border-green-200 rounded-xl">
           <i class="fa-solid fa-circle-check text-green-500 mt-0.5 flex-shrink-0"></i>
           <span class="text-green-700 text-sm font-medium">
-            <%= t('devise.views.registrations.new.github_notice', username: github_info['nickname'].presence || resource.name) %>
             <% if github_info['email'].blank? %>
-              <%= t('devise.views.registrations.new.github_email_needed') %>
+              <%= t('devise.views.registrations.new.github_notice_no_email', username: github_info['nickname'].presence || resource.name) %>
+            <% else %>
+              <%= t('devise.views.registrations.new.github_notice', username: github_info['nickname'].presence || resource.name) %>
             <% end %>
+            <%= link_to t('devise.views.registrations.new.github_use_email'), new_user_registration_path(github: 'off'),
+                        class: 'block mt-1 underline', id: 'github-signup-off' %>
           </span>
         </div>
       <% end %>
@@ -87,7 +92,7 @@
         </div>
       </div>
 
-      <% unless oauth_user %>
+      <% if needs_password %>
         <div>
           <label class="block text-sm font-semibold arc-text-base mb-1.5"><%= t('devise.views.registrations.new.password_label') %></label>
           <%= f.input :password,

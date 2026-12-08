@@ -9,6 +9,9 @@ module Users
     # allow_unathenticated_access only: [:new, :create]
     before_action :verify_turnstile, only: [:create]
     before_action :suppress_normal_signup_github_username, only: [:create]
+    before_action :forget_github_data, only: [:new], if: -> { params[:github] == 'off' }
+
+    helper_method :github_data
 
     def create
       super do
@@ -45,8 +48,25 @@ module Users
 
     private
 
+    # GitHub details from an unfinished GitHub sign up, while not expired
     def github_data
-      session['devise.github_data'].presence
+      data = session['devise.github_data'].presence
+      return unless data
+      return data if data['expires_at'].to_i > Time.current.to_i
+
+      session.delete('devise.github_data')
+      nil
+    end
+
+    def link_github_identity(user)
+      user.skip_github_verification = true
+      user.provider = github_data['provider']
+      user.uid = github_data['uid']
+    end
+
+    # "Use email and password instead"
+    def forget_github_data
+      session.delete('devise.github_data')
     end
 
     def apply_github_data(user)
@@ -55,9 +75,11 @@ module Users
 
       user.email = info['email'] if user.email.blank? && info['email'].present?
       user.name = info['name'].presence || nickname if user.name.blank?
-      user.skip_github_verification = true
+      link_github_identity(user)
       User.assign_github_username(user, nickname) if nickname
-      user.assign_generated_password
+      # No GitHub email: they choose a password too, so they can also sign in
+      # with the email they type here
+      user.assign_generated_password if info['email'].present?
     end
 
     def verify_turnstile

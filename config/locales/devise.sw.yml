@@ -15,6 +15,8 @@ sw:
           title: "Unda akaunti"
           github_notice: "Unajisajili kwa GitHub kama @%{username}. Hakuna nywila inayohitajika."
           github_email_needed: "GitHub haikushiriki anwani yako ya barua pepe, tafadhali weka moja. Tutakutumia kiungo cha uthibitisho."
+          github_notice_no_email: "Unajisajili kwa GitHub kama @%{username}. GitHub haikushiriki barua pepe yako: weka moja (tutakutumia kiungo cha uthibitisho) na uchague nywila ili uweze pia kuingia nayo."
+          github_use_email: "Si wewe? Tumia barua pepe na nywila badala yake"
           email_label: "Barua pepe"
           email_placeholder: "Ingiza anwani ya barua pepe"
           name_label: "Jina kamili"
