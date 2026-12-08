@@ -73,9 +73,9 @@
         <% @upcoming_events.each do |event| %>
           <div class="arc-card group">
             <%= link_to event_path(event) do %>
-              <div class="relative overflow-hidden" style="height: 180px;">
+              <div class="relative overflow-hidden arc-bg-muted" style="height: 180px;">
                 <% if event.image.attached? %>
-                  <%= image_tag event.image, class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500", alt: event.title %>
+                  <%= fitted_event_image(event, image_class: 'group-hover:scale-[1.03] transition-transform duration-500') %>
                 <% else %>
                   <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(135deg, #CC342D, #8b1219);">
                     <i class="fa-regular fa-calendar text-white/30 text-4xl"></i>
@@ -83,8 +83,8 @@
                 <% end %>
                 <div class="absolute inset-0 bg-gradient-to-t from-gray-950/50 to-transparent"></div>
                 <div class="arc-date-badge">
-                  <span class="day"><%= event.start_datetime.strftime("%-d") %></span>
-                  <span class="month"><%= event.start_datetime.strftime("%b") %></span>
+                  <span class="day"><%= event_time(event, :start_datetime, :day) %></span>
+                  <span class="month"><%= event_time(event, :start_datetime, :month) %></span>
                 </div>
                 <% if event.payment_status == 'free' %>
                   <div class="absolute top-3 right-3"><span class="arc-badge arc-badge-green"><%= t('chapters.show.free') %></span></div>
@@ -97,7 +97,7 @@
               <%= link_to event_path(event) do %>
                 <h3 class="font-bold text-gray-900 text-sm line-clamp-2 mb-2 group-hover:text-ruby-600 transition-colors"><%= event.title %></h3>
               <% end %>
-              <p class="text-xs text-gray-500 mb-1"><%= event.start_datetime.strftime("%B %d, %Y") %></p>
+              <p class="text-xs text-gray-500 mb-1"><%= event_time(event, :start_datetime, :date) %></p>
               <% if event.location_name.present? %>
                 <div class="flex items-center gap-1.5 text-xs text-gray-400">
                   <i class="fa-solid fa-location-dot text-ruby-400"></i>
@@ -127,9 +127,9 @@
         <% @past_events.each do |event| %>
           <div class="arc-card group opacity-80 hover:opacity-100 transition-opacity">
             <%= link_to event_path(event) do %>
-              <div class="relative overflow-hidden" style="height: 160px;">
+              <div class="relative overflow-hidden arc-bg-muted" style="height: 160px;">
                 <% if event.image.attached? %>
-                  <%= image_tag event.image, class: "w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500", alt: event.title %>
+                  <%= fitted_event_image(event, image_class: 'grayscale group-hover:grayscale-0 transition-all duration-500') %>
                 <% else %>
                   <div class="w-full h-full bg-gray-300 flex items-center justify-center">
                     <i class="fa-regular fa-calendar text-gray-500 text-3xl"></i>
@@ -139,7 +139,7 @@
             <% end %>
             <div class="p-4">
               <h3 class="font-semibold text-gray-700 text-sm line-clamp-2 mb-1"><%= event.title %></h3>
-              <p class="text-xs text-gray-400"><%= event.start_datetime.strftime("%B %d, %Y") %></p>
+              <p class="text-xs text-gray-400"><%= event_time(event, :start_datetime, :date) %></p>
               <% if event.location_name.present? %>
                 <div class="flex items-center gap-1.5 text-xs text-gray-400 mt-1">
                   <i class="fa-solid fa-location-dot text-xs"></i>

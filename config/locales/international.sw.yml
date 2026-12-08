@@ -1,5 +1,7 @@
 sw:
   events:
+    time:
+      your_time: "Saa yako: %{time}"
     organizer:
       arc: "African Ruby Community"
     form:
@@ -15,6 +17,8 @@ sw:
       tier_currency: "Sarafu"
       tier_description: "Kinachojumuishwa"
       tier_position: "Mpangilio"
+      time_zone: "Saa za eneo"
+      time_zone_hint: "Tarehe na saa zinaingizwa na kuonyeshwa kwa saa za eneo hili."
       tier_remove: "Ondoa"
     show:
       tickets: "Tiketi"

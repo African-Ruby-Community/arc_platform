@@ -1,15 +1,20 @@
-<%# Call for proposals box on the event page (only while the CFP is open) %>
+<%# Call for proposals card in the event sidebar (only while the CFP is open) %>
 <% if event.cfp_open? %>
-  <div class="rounded-xl border border-red-200 bg-red-50 p-4 space-y-2" id="cfp">
-    <p class="font-semibold text-red-800"><%= t('talk_proposals.cfp.open') %></p>
-    <p class="text-sm text-red-700"><%= t('talk_proposals.cfp.closes', date: cfp_time(event.cfp_closes_at)) %></p>
-    <% if event.cfp_description.present? %>
-      <div class="text-sm text-gray-700"><%= simple_format(event.cfp_description) %></div>
-    <% end %>
-    <% if user_signed_in? %>
-      <%= link_to t('talk_proposals.cfp.submit'), new_event_talk_proposal_path(event), class: 'btn btn-primary btn-block' %>
-    <% else %>
-      <%= link_to t('talk_proposals.cfp.sign_in_to_submit'), new_event_talk_proposal_path(event), class: 'btn btn-primary btn-block' %>
+  <div class="arc-card p-5 space-y-3" id="cfp">
+    <div class="flex items-center gap-2">
+      <span class="relative flex h-2.5 w-2.5">
+        <span class="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-60 animate-ping"></span>
+        <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500"></span>
+      </span>
+      <p class="font-semibold arc-text-base"><%= t('talk_proposals.cfp.open') %></p>
+    </div>
+    <p class="text-sm arc-text-faint">
+      <i class="fa-regular fa-clock mr-1"></i><%= t('talk_proposals.cfp.closes', date: cfp_deadline(event)) %>
+      <%= viewer_time_hint(event, :cfp_closes_at, css: 'block text-xs arc-text-faint mt-1') %>
+    </p>
+    <%= render 'talk_proposals/submit_button', event: event %>
+    <%= link_to cfp_path(event), class: 'inline-flex items-center gap-1 text-sm font-semibold text-ruby-600 hover:underline', id: 'cfp-page-link' do %>
+      <%= t('cfps.show.read_full') %> <i class="fa-solid fa-arrow-right text-xs"></i>
     <% end %>
   </div>
 <% end %>
@@ -19,6 +24,6 @@
   <% proposal_count = event.talk_proposals.active.count %>
   <% if proposal_count.positive? || event.cfp_opens_at.present? %>
     <%= link_to t('proposal_reviews.event_link', count: proposal_count), event_reviews_path(event),
-                class: 'btn btn-outline btn-block mt-3', id: 'review-proposals' %>
+                class: 'arc-btn-outline w-full justify-center', id: 'review-proposals' %>
   <% end %>
 <% end %>

@@ -1,5 +1,7 @@
 fr:
   events:
+    time:
+      your_time: "Votre heure : %{time}"
     organizer:
       arc: "African Ruby Community"
     form:
@@ -15,6 +17,8 @@ fr:
       tier_currency: "Devise"
       tier_description: "Ce qui est inclus"
       tier_position: "Ordre"
+      time_zone: "Fuseau horaire"
+      time_zone_hint: "Les dates et heures sont saisies et affichées dans ce fuseau horaire."
       tier_remove: "Supprimer"
     show:
       tickets: "Billets"

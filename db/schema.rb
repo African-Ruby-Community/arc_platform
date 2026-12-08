@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_170000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_180000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -93,7 +93,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_170000) do
     t.datetime "start_datetime", null: false
     t.string "status", default: "draft", null: false
     t.string "ticket_url"
-    t.string "timezone", default: "UTC"
+    t.string "timezone", default: "Africa/Nairobi"
     t.string "title", null: false
     t.datetime "updated_at", null: false
     t.index ["chapter_id"], name: "index_events_on_chapter_id"

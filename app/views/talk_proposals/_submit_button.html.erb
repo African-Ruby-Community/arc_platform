@@ -1,0 +1,9 @@
+<%# "Submit a talk" button; signed-out visitors get a short note instead of a long label. locals: event: %>
+<div class="space-y-1.5">
+  <%= link_to new_event_talk_proposal_path(event), class: 'arc-btn-ruby w-full justify-center', id: local_assigns[:id] do %>
+    <i class="fa-solid fa-microphone"></i> <%= t('talk_proposals.cfp.submit') %>
+  <% end %>
+  <% unless user_signed_in? %>
+    <p class="text-xs arc-text-faint text-center" id="submit-sign-in-hint"><%= t('cfps.sign_in_hint') %></p>
+  <% end %>
+</div>

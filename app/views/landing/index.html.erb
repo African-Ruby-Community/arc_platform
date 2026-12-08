@@ -1,4 +1,8 @@
+<%# Start the hero background download with the page, not after the CSS %>
+<% content_for :head, preload_link_tag(image_path('hero-community.jpg'), as: 'image') %>
 <%= render 'landing/home/intro' %>
+
+<%= render 'landing/home/whats_on' %>
 
 <%# if FeatureFlag.find_by(name: 'events').try(:enabled) %>
   <%#= render 'landing/home/coming_up_events' %>

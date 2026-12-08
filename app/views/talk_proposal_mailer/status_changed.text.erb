@@ -8,3 +8,10 @@
 <% end %>
 
 <%= t('talk_proposal_mailer.submitted.view') %>: <%= talk_proposal_url(@proposal) %>
+<% if @proposal.accepted? %>
+
+<%= t('sharing.speaking_heading') %>
+<% share_links(url: event_url(@event), text: t('sharing.speaking_text', title: @proposal.title, event: @event.title)).slice(:x, :linkedin, :whatsapp).each do |network, href| %>
+<%= t("sharing.networks.#{network}") %>: <%= href %>
+<% end %>
+<% end %>

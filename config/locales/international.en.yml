@@ -1,5 +1,7 @@
 en:
   events:
+    time:
+      your_time: "Your time: %{time}"
     organizer:
       arc: "African Ruby Community"
     form:
@@ -15,6 +17,8 @@ en:
       tier_currency: "Currency"
       tier_description: "What it includes"
       tier_position: "Order"
+      time_zone: "Time zone"
+      time_zone_hint: "All dates and times on this form are in this time zone, and are shown in it to everyone."
       tier_remove: "Remove"
     show:
       tickets: "Tickets"

@@ -16,13 +16,15 @@ class TalkProposalsControllerTest < ActionDispatch::IntegrationTest
     sign_in @speaker
     get event_path(@event)
 
-    assert_select '#cfp a[href=?]', new_event_talk_proposal_path(@event), text: I18n.t('talk_proposals.cfp.submit')
+    assert_select '#cfp a[href=?]', new_event_talk_proposal_path(@event), text: /#{I18n.t('talk_proposals.cfp.submit')}/
+    assert_select '#submit-sign-in-hint', count: 0
   end
 
-  test 'guests see a sign in or sign up prompt' do
+  test 'guests see the submit button with a sign in or sign up note' do
     get event_path(@event)
 
-    assert_select '#cfp a', text: I18n.t('talk_proposals.cfp.sign_in_to_submit')
+    assert_select '#cfp a[href=?]', new_event_talk_proposal_path(@event), text: /#{I18n.t('talk_proposals.cfp.submit')}/
+    assert_select '#cfp #submit-sign-in-hint', text: I18n.t('cfps.sign_in_hint')
   end
 
   test 'no CFP box when the CFP is closed or not set' do

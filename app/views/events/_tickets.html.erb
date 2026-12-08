@@ -1,7 +1,7 @@
 <%# Ticket tiers and the external ticketing link (international conferences mostly) %>
 <% if event.ticket_tiers.any? || event.ticket_url.present? %>
   <div class="space-y-3" id="tickets">
-    <p class="text-sm text-gray-500"><%= t('events.show.tickets') %></p>
+    <p class="text-sm arc-text-faint"><%= t('events.show.tickets') %></p>
     <% if event.ticket_tiers.any? %>
       <ul class="space-y-2">
         <% event.ticket_tiers.each do |tier| %>
@@ -19,7 +19,7 @@
     <% end %>
     <% if event.ticket_url.present? %>
       <%= link_to t('events.show.get_tickets'), event.ticket_url, target: '_blank', rel: 'noopener',
-                  class: 'btn btn-primary btn-block', id: 'get-tickets' %>
+                  class: 'arc-btn-ruby w-full justify-center', id: 'get-tickets' %>
       <p class="text-xs text-gray-400"><%= t('events.show.tickets_external') %></p>
     <% end %>
   </div>

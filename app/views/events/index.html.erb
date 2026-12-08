@@ -92,22 +92,11 @@
             <div class="arc-card group">
               <%# Image area with date badge %>
               <%= link_to event_path(event), data: { turbo_frame: "_top" } do %>
-                <div class="relative overflow-hidden" style="height: 200px;">
-                  <% if event.image.attached? %>
-                    <%= image_tag event.image, class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500", alt: event.title %>
-                  <% else %>
-                    <div class="w-full h-full flex items-center justify-center" style="background: linear-gradient(135deg, #CC342D, #8b1219);">
-                      <i class="fa-regular fa-calendar text-white/30 text-5xl"></i>
-                    </div>
-                  <% end %>
-
-                  <%# Dark gradient overlay %>
-                  <div class="absolute inset-0" style="background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 60%);"></div>
-
+                <%= render 'events/cover', event: event, rounded: 'rounded-none', zoom: true do %>
                   <%# Date badge %>
                   <div class="arc-date-badge">
-                    <span class="day"><%= event.start_datetime.strftime("%-d") %></span>
-                    <span class="month"><%= event.start_datetime.strftime("%b") %></span>
+                    <span class="day"><%= event_time(event, :start_datetime, :day) %></span>
+                    <span class="month"><%= event_time(event, :start_datetime, :month) %></span>
                   </div>
 
                   <%# Payment badge %>
@@ -120,7 +109,7 @@
                       <span class="arc-badge arc-badge-amber text-xs"><%= number_to_currency(event.price_cents / 100.0) %></span>
                     </div>
                   <% end %>
-                </div>
+                <% end %>
               <% end %>
 
               <%# Card body %>
@@ -131,7 +120,8 @@
 
                 <p class="text-sm arc-text-faint mb-3">
                   <i class="fa-regular fa-clock text-ruby-400 mr-1"></i>
-                  <%= event.start_datetime.strftime("%I:%M %p") %> – <%= event.end_datetime.strftime("%I:%M %p %Z") %>
+                  <%= event_time_range(event) %>
+                  <%= viewer_time_hint(event, :start_datetime, :end_datetime, css: 'block text-xs arc-text-faint mt-1') %>
                 </p>
 
                 <% country_name = event.chapter&.country&.name %>
