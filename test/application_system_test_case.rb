@@ -5,6 +5,8 @@ require 'test_helper'
 # Chrome 158+ rejects the wildcard origin Capybara 3.40 (latest) sends when it
 # resets the browser between tests ("* is not a valid URL"). Fall back to
 # deleting cookies, which is what the sessions in these tests rely on.
+# TODO: remove once Capybara ships a fix for this (upstream reset_session! still
+# sends the wildcard origin as of Capybara 3.40).
 module ChromeStorageResetFix
   def execute_cdp(cmd, **args)
     super
