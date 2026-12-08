@@ -11,7 +11,10 @@
     <div class="bg-blue-50 rounded p-6 text-gray-700"><%= t('conferences.index.no_conferences') %></div>
   <% elsif @featured_conference.present? %>
     <div class="bg-gradient-to-r from-red-600 to-red-700 text-white py-16 px-8 rounded-lg mb-12">
-      <p class="uppercase tracking-widest text-red-200 mb-2"><%= t('conferences.index.featured_conference') %></p>
+      <p class="uppercase tracking-widest text-red-200 mb-2">
+        <%= t('conferences.index.featured_conference') %>
+        <% if @featured_conference.international? %> · <%= t('events.show.international') %><% end %>
+      </p>
       <h1 class="text-4xl md:text-5xl font-bold mb-4"><%= @featured_conference.title %></h1>
       <p class="text-red-100 mb-1">
         <strong><%= @featured_conference.start_datetime.strftime('%B %d, %Y') %></strong>
@@ -28,7 +31,13 @@
       <% if @featured_conference.cfp_open? %>
         <p class="mb-4 font-semibold"><%= t('talk_proposals.cfp.open_until', date: cfp_time(@featured_conference.cfp_closes_at)) %></p>
       <% end %>
-      <%= link_to t('conferences.index.view_details'), event_path(@featured_conference), class: 'btn btn-sm md:btn-md bg-white text-red-700 hover:bg-gray-100' %>
+      <div class="flex flex-wrap gap-3">
+        <%= link_to t('conferences.index.view_details'), event_path(@featured_conference), class: 'btn btn-sm md:btn-md bg-white text-red-700 hover:bg-gray-100' %>
+        <% if @featured_conference.ticket_url.present? %>
+          <%= link_to t('events.show.get_tickets'), @featured_conference.ticket_url, target: '_blank', rel: 'noopener',
+                      class: 'btn btn-sm md:btn-md btn-outline text-white border-white hover:bg-white/10' %>
+        <% end %>
+      </div>
     </div>
   <% else %>
     <div class="text-center mb-8 pt-8">
@@ -37,19 +46,50 @@
     </div>
   <% end %>
 
-  <% upcoming_others = (@upcoming_conferences || []).to_a - [@featured_conference].compact %>
+  <% international_others = @international_conferences.to_a - [@featured_conference].compact %>
+  <% upcoming_others = (@upcoming_conferences || []).to_a - @international_conferences.to_a - [@featured_conference].compact %>
+
+  <!-- African (international) conferences -->
+  <% if international_others.any? %>
+    <section class="mb-12" id="international-conferences">
+      <h2 class="text-2xl font-bold text-gray-900 mb-1"><%= t('conferences.index.international_title') %></h2>
+      <p class="text-gray-600 mb-4"><%= t('conferences.index.international_description') %></p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <% international_others.each do |conf| %>
+          <%= link_to event_path(conf), class: "block" do %>
+            <div class="card bg-white shadow-md border-t-4 border-red-600 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl">
+              <div class="card-body p-4">
+                <h3 class="card-title text-base text-gray-900"><%= conf.title %></h3>
+                <p class="text-sm text-gray-700"><strong><%= conf.start_datetime.strftime('%B %d, %Y') %></strong></p>
+                <p class="text-sm text-gray-700"><%= conf.location_name || t('events.show.location_tba') %></p>
+                <% if (from = lowest_ticket_price(conf)) %>
+                  <p class="text-xs text-gray-600"><%= t('conferences.index.tickets_from', price: from) %></p>
+                <% end %>
+                <% if conf.cfp_open? %>
+                  <p class="text-xs font-semibold text-red-700"><%= t('talk_proposals.cfp.open_until', date: cfp_time(conf.cfp_closes_at)) %></p>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
 
   <!-- Upcoming Conferences -->
   <section class="mb-12">
     <div class="flex items-baseline justify-between mb-4">
-      <h2 class="text-2xl font-bold text-gray-900"><%= t('conferences.index.upcoming_conferences') %></h2>
+      <h2 class="text-2xl font-bold text-gray-900"><%= t('conferences.index.chapter_conferences') %></h2>
       <% if upcoming_others.any? && @featured_conference.present? %>
         <span class="text-sm text-gray-500"><%= t('conferences.index.featured_shown_above') %></span>
       <% end %>
     </div>
 
-    <% if @upcoming_conferences.blank? %>
-      <div class="text-gray-600 text-base"><%= t('conferences.index.no_upcoming') %></div>
+    <% if upcoming_others.empty? %>
+      <%# Nothing to list unless the only chapter conference is the featured one above %>
+      <% unless @featured_conference&.international? == false %>
+        <div class="text-gray-600 text-base"><%= t('conferences.index.no_upcoming') %></div>
+      <% end %>
     <% else %>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <% upcoming_others.each do |conf| %>

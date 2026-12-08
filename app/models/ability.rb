@@ -51,7 +51,8 @@ class Ability
     administered_chapter_ids = user.administered_chapter_ids
     return if administered_chapter_ids.empty?
 
-    can %i[create read update destroy], Event, chapter_id: administered_chapter_ids
+    # International conferences are run by organization admins only
+    can %i[create read update destroy], Event, chapter_id: administered_chapter_ids, international: false
   end
 
   private

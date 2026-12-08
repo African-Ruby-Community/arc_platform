@@ -17,8 +17,9 @@ class EventsController < ApplicationController
 
   # GET /events/1
   def show
+    # Same chapter, or other international conferences for ARC-run events
     @related_events = Event.published
-                           .where(chapter_id: @event.chapter_id)
+                           .where(chapter_id: @event.chapter_id, international: @event.international)
                            .where.not(id: @event.id)
                            .upcoming
                            .limit(3)
@@ -97,13 +98,18 @@ class EventsController < ApplicationController
   end
 
   def event_params
-    params.expect(
+    permitted = params.expect(
       event: [:title, :description, :start_datetime, :end_datetime,
               :status, :event_type, :location_name,
               :payment_status, :price_cents, :chapter_id, :image,
-              :cfp_opens_at, :cfp_closes_at, :cfp_description,
-              { speakers_attributes: %i[id name bio photo _destroy] }]
+              :cfp_opens_at, :cfp_closes_at, :cfp_description, :international, :ticket_url,
+              # [[...]]: nested rows arrive as a numbered hash; a plain %i[] silently drops them
+              { speakers_attributes: [%i[id name bio photo _destroy]],
+                ticket_tiers_attributes: [%i[id name price currency description position _destroy]] }]
     )
+    # Only organization admins run international conferences
+    permitted.delete(:international) unless current_user.organization_admin?
+    permitted
   end
 
   def search_params

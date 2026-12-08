@@ -1,0 +1,37 @@
+sw:
+  events:
+    organizer:
+      arc: "African Ruby Community"
+    form:
+      international: "Kongamano la kimataifa (la Afrika)"
+      international_hint: "Linaendeshwa na ARC badala ya sura, k.m. Ruby Conf Africa. Acha sura wazi au chagua sura mwenyeji."
+      no_chapter: "Hakuna sura (ARC)"
+      tickets_section: "Tiketi"
+      tickets_hint: "Kwa matukio ya kulipia, weka kiungo cha jukwaa la tiketi na viwango vya bei. Safu tupu zitapuuzwa."
+      ticket_url: "Kiungo cha jukwaa la tiketi"
+      tier_name: "Kiwango"
+      tier_name_placeholder: "k.m. Mapema"
+      tier_price: "Bei"
+      tier_currency: "Sarafu"
+      tier_description: "Kinachojumuishwa"
+      tier_position: "Mpangilio"
+      tier_remove: "Ondoa"
+    show:
+      tickets: "Tiketi"
+      get_tickets: "Pata tiketi"
+      tickets_external: "Malipo yanafanyika kwenye jukwaa letu la tiketi."
+      organizer: "Mwandaaji"
+      international: "Kimataifa"
+  conferences:
+    index:
+      international_title: "Makongamano ya Afrika"
+      international_description: "Makongamano ya kimataifa yanayoendeshwa na African Ruby Community."
+      chapter_conferences: "Makongamano ya sura"
+      tickets_from: "Tiketi kuanzia %{price}"
+  activerecord:
+    errors:
+      models:
+        event:
+          attributes:
+            international:
+              only_conferences: "inaweza kuwekwa kwa makongamano pekee"

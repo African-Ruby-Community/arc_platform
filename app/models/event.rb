@@ -2,12 +2,16 @@
 
 class Event < ApplicationRecord
   # Associations
-  belongs_to :chapter
+  # International (African) conferences are run by ARC itself, not a chapter
+  belongs_to :chapter, optional: true
   has_many :speakers, dependent: :destroy
+  has_many :ticket_tiers, -> { order(:position, :price_cents) }, dependent: :destroy, inverse_of: :event
   has_many :talk_proposals, dependent: :destroy
   has_one_attached :image
 
   accepts_nested_attributes_for :speakers, allow_destroy: true, reject_if: :all_blank
+  accepts_nested_attributes_for :ticket_tiers, allow_destroy: true,
+                                               reject_if: ->(attrs) { attrs['name'].blank? && attrs['id'].blank? }
 
   # Geocoding - automatically gets lat/lng from location_name
   geocoded_by :location_name
@@ -21,6 +25,9 @@ class Event < ApplicationRecord
   validates :event_type, inclusion: { in: %w[meetup conference workshop] }
   validates :payment_status, inclusion: { in: %w[free paid] }
   validates :slug, presence: true, uniqueness: true
+  validates :chapter, presence: { message: :required }, unless: :international? # "must exist", as belongs_to
+  validates :ticket_url, format: { with: %r{\Ahttps?://\S+\z}, allow_blank: true }
+  validate :international_only_for_conferences
   validate :end_datetime_after_start_datetime
   validate :cfp_window_is_valid
 
@@ -33,6 +40,8 @@ class Event < ApplicationRecord
   scope :past, -> { where(end_datetime: ..Time.current) }
   # Events taking place at some point in the range (multi-day events included)
   scope :during, ->(range) { where(start_datetime: ..range.end).where(end_datetime: range.begin..) }
+  scope :international, -> { where(international: true) }
+  scope :chapter_level, -> { where(international: false) }
 
   # Override to_param to use slug in URLs
   def to_param
@@ -43,6 +52,11 @@ class Event < ApplicationRecord
   def cfp_open?(at = Time.current)
     status == 'published' && cfp_opens_at.present? && cfp_closes_at.present? &&
       at.between?(cfp_opens_at, cfp_closes_at)
+  end
+
+  # Who runs it: the chapter, or ARC for international conferences
+  def organizer_name
+    chapter&.name || I18n.t('events.organizer.arc')
   end
 
   # Check if event has coordinates for map display
@@ -65,6 +79,12 @@ class Event < ApplicationRecord
     end
 
     self.slug = candidate_slug
+  end
+
+  def international_only_for_conferences
+    return unless international? && event_type != 'conference'
+
+    errors.add(:international, :only_conferences)
   end
 
   def cfp_window_is_valid

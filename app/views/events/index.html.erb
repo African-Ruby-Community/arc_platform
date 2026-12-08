@@ -135,7 +135,9 @@
                 </p>
 
                 <% country_name = event.chapter&.country&.name %>
-                <% if country_name %>
+                <% if event.international? %>
+                  <span class="badge badge-error badge-sm text-white"><%= t('events.show.international') %></span>
+                <% elsif country_name %>
                   <div class="flex items-center gap-1.5">
                     <% if country_icon(country_name) %>
                       <%= image_tag country_icon(country_name), alt: country_name, class: "w-4 h-4 object-contain rounded-sm" %>

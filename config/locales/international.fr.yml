@@ -1,0 +1,37 @@
+fr:
+  events:
+    organizer:
+      arc: "African Ruby Community"
+    form:
+      international: "Conférence internationale (africaine)"
+      international_hint: "Organisée par ARC et non par un chapitre, par ex. Ruby Conf Africa. Laissez le chapitre vide ou choisissez le chapitre hôte."
+      no_chapter: "Aucun chapitre (ARC)"
+      tickets_section: "Billets"
+      tickets_hint: "Pour les événements payants, indiquez le lien de la billetterie et les catégories de prix. Les lignes vides sont ignorées."
+      ticket_url: "Lien de la billetterie"
+      tier_name: "Catégorie"
+      tier_name_placeholder: "ex. Early bird"
+      tier_price: "Prix"
+      tier_currency: "Devise"
+      tier_description: "Ce qui est inclus"
+      tier_position: "Ordre"
+      tier_remove: "Supprimer"
+    show:
+      tickets: "Billets"
+      get_tickets: "Obtenir des billets"
+      tickets_external: "Le paiement se fait sur notre plateforme de billetterie."
+      organizer: "Organisateur"
+      international: "International"
+  conferences:
+    index:
+      international_title: "Conférences africaines"
+      international_description: "Conférences internationales organisées par l'African Ruby Community."
+      chapter_conferences: "Conférences des chapitres"
+      tickets_from: "Billets à partir de %{price}"
+  activerecord:
+    errors:
+      models:
+        event:
+          attributes:
+            international:
+              only_conferences: "ne peut être défini que pour les conférences"
