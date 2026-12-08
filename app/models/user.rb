@@ -82,6 +82,9 @@ class User < ApplicationRecord
   # Never grants admin rights: those are given by organization admins.
   def join_chapter(chapter)
     users_chapters.create(chapter: chapter, role: :member, main_chapter: users_chapters.main.none?)
+  rescue ActiveRecord::RecordNotUnique
+    # Two joins at the same moment: one main chapter (and one membership) per user
+    users_chapters.find_by(chapter: chapter) || users_chapters.create(chapter: chapter, role: :member)
   end
 
   # Gives the account a random password the user never sees (GitHub sign up).

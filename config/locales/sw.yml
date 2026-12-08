@@ -107,6 +107,7 @@ sw:
     make_main: "Fanya kuu"
     leave: "Ondoka"
     leave_confirm: "Ondoka %{chapter}?"
+    leave_confirm_admin: "Ondoka %{chapter}? Pia utapoteza haki zako za usimamizi wa sura hii."
     none: "Bado hujajiunga na sura yoyote."
     join_title: "Jiunge na sura"
     join: "Jiunge"

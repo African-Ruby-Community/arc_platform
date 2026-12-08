@@ -107,6 +107,7 @@ fr:
     make_main: "Définir comme principal"
     leave: "Quitter"
     leave_confirm: "Quitter %{chapter} ?"
+    leave_confirm_admin: "Quitter %{chapter} ? Vous perdrez aussi vos droits d'administration pour ce chapitre."
     none: "Vous n'avez encore rejoint aucun chapitre."
     join_title: "Rejoindre un chapitre"
     join: "Rejoindre"

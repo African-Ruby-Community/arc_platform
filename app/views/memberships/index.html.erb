@@ -42,7 +42,7 @@
               <% end %>
               <%= button_to t('memberships.leave'), membership_path(membership.chapter_id),
                             method: :delete, class: 'btn btn-ghost btn-sm text-red-600',
-                            form: { data: { turbo_confirm: t('memberships.leave_confirm', chapter: membership.chapter.name) } } %>
+                            form: { data: { turbo_confirm: leave_chapter_confirm(membership) } } %>
             </div>
           </li>
         <% end %>

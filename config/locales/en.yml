@@ -108,6 +108,7 @@ en:
     make_main: "Make main"
     leave: "Leave"
     leave_confirm: "Leave %{chapter}?"
+    leave_confirm_admin: "Leave %{chapter}? You will also lose your admin rights for this chapter."
     none: "You haven't joined a chapter yet."
     join_title: "Join a chapter"
     join: "Join"

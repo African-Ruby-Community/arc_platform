@@ -120,7 +120,7 @@ class MembershipsControllerTest < ActionDispatch::IntegrationTest
 
   test 'chapter page shows join for guests and members' do
     get chapter_path(@one)
-    assert_select 'a[href=?]', new_user_registration_path, text: I18n.t('memberships.join_chapter')
+    assert_select 'a[href=?]', new_user_registration_path(chapter_id: @one.id), text: I18n.t('memberships.join_chapter')
 
     sign_in @user
     get chapter_path(@one)
@@ -129,5 +129,24 @@ class MembershipsControllerTest < ActionDispatch::IntegrationTest
     @user.join_chapter(@one)
     get chapter_path(@one)
     assert_select 'form[action=?]', membership_path(@one.id)
+  end
+
+  test 'sign up form preselects the chapter from the join link' do
+    get new_user_registration_path(chapter_id: @two.id)
+    assert_select 'select[name=chapter_id] option[selected][value=?]', @two.id.to_s
+  end
+
+  test 'leaving a chapter you administer warns about losing admin rights' do
+    admin = users(:chapter_admin)
+    sign_in admin
+
+    get memberships_path
+    admin_warning = I18n.t('memberships.leave_confirm_admin', chapter: @one.name)
+    member_warning = I18n.t('memberships.leave_confirm', chapter: @two.name)
+    assert_select 'form[data-turbo-confirm=?]', admin_warning
+    assert_select 'form[data-turbo-confirm=?]', member_warning
+
+    get chapter_path(@one)
+    assert_select 'form[data-turbo-confirm=?]', admin_warning
   end
 end

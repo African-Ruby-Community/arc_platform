@@ -52,4 +52,14 @@ class UsersChapterTest < ActiveSupport::TestCase
     assert_equal [two.id], user.users_chapters.main.pluck(:id)
     assert_equal chapters(:two), user.reload.main_chapter
   end
+
+  test 'database allows only one main chapter per user' do
+    user = users(:member)
+    user.users_chapters.update_all(main_chapter: false) # rubocop:disable Rails/SkipsModelValidations
+    user.users_chapters.first.update_column(:main_chapter, true) # rubocop:disable Rails/SkipsModelValidations
+
+    assert_raises(ActiveRecord::RecordNotUnique) do
+      user.users_chapters.last.update_column(:main_chapter, true) # rubocop:disable Rails/SkipsModelValidations
+    end
+  end
 end
