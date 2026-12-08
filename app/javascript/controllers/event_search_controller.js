@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["query", "location", "date", "country"]
+  static targets = ["query", "location", "date", "country", "eventType"]
   
   connect() {
     this.timeout = null

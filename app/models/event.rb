@@ -25,8 +25,12 @@ class Event < ApplicationRecord
   # Scopes
   scope :published, -> { where(status: 'published') }
   scope :conferences, -> { where(event_type: 'conference') }
-  scope :upcoming, -> { where('start_datetime > ?', Time.current) }
-  scope :past, -> { where(start_datetime: ...Time.current) }
+  # An event stays upcoming until it ends, so events in progress (day 2 of a
+  # conference) are still listed with the upcoming ones
+  scope :upcoming, -> { where('end_datetime > ?', Time.current) }
+  scope :past, -> { where(end_datetime: ..Time.current) }
+  # Events taking place at some point in the range (multi-day events included)
+  scope :during, ->(range) { where(start_datetime: ..range.end).where(end_datetime: range.begin..) }
 
   # Override to_param to use slug in URLs
   def to_param

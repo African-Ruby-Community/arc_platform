@@ -106,6 +106,6 @@ class EventsController < ApplicationController
   end
 
   def search_params
-    params.permit(:query, :location, :date, :country)
+    params.permit(:query, :location, :date, :country, :event_type)
   end
 end
