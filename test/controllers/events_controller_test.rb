@@ -42,9 +42,29 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'index should filter by event type' do
-    get events_url, params: { event_type: 'conference' }
+    get events_url, params: { event_type: 'conference', date: 'all' }
     assert_response :success
     assert_match events(:published_past).title, response.body
+    assert_no_match events(:published_upcoming).title, response.body
+  end
+
+  test 'index defaults to upcoming events' do
+    get events_url
+    assert_response :success
+    assert_match events(:published_upcoming).title, response.body
+    assert_no_match events(:published_past).title, response.body
+  end
+
+  test 'index shows past events when asked' do
+    get events_url, params: { date: 'past' }
+    assert_match events(:published_past).title, response.body
+    assert_no_match events(:published_upcoming).title, response.body
+  end
+
+  test 'index has an event type filter' do
+    get events_url
+    assert_select 'select[name=event_type] option[value=workshop]'
+    assert_select 'select[name=date] option[value=all]'
   end
 
   test 'index should filter by location' do

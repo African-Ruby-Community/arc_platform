@@ -37,21 +37,37 @@
         <div class="relative">
           <%= select_tag :date,
               options_for_select([
-                [t('events.index.any_date'), ''],
+                [t('events.index.upcoming'), ''],
                 [t('events.index.today'), 'today'],
                 [t('events.index.this_week'), 'this_week'],
                 [t('events.index.this_month'), 'this_month'],
-                [t('events.index.upcoming'), 'upcoming'],
-                [t('events.index.past'), 'past']
-              ], params[:date]),
+                [t('events.index.past'), 'past'],
+                [t('events.index.all_dates'), 'all']
+              ], params[:date].presence_in(%w[today this_week this_month past all])),
+              aria: { label: t('events.index.date_label') },
               class: 'h-12 pl-4 pr-10 rounded-xl border border-gray-200 text-gray-700 focus:outline-none focus:ring-2 focus:ring-ruby-500/30 focus:border-ruby-500 bg-gray-50 text-sm appearance-none cursor-pointer',
               data: { event_search_target: "date" } %>
           <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none"></i>
         </div>
 
         <div class="relative">
+          <%= select_tag :event_type,
+              options_for_select([
+                [t('events.index.all_types'), ''],
+                [t('events.index.types.meetup'), 'meetup'],
+                [t('events.index.types.conference'), 'conference'],
+                [t('events.index.types.workshop'), 'workshop']
+              ], params[:event_type]),
+              aria: { label: t('events.index.type_label') },
+              class: 'h-12 pl-4 pr-10 rounded-xl border border-gray-200 text-gray-700 focus:outline-none focus:ring-2 focus:ring-ruby-500/30 focus:border-ruby-500 bg-gray-50 text-sm appearance-none cursor-pointer',
+              data: { event_search_target: "eventType" } %>
+          <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none"></i>
+        </div>
+
+        <div class="relative">
           <%= select_tag :country,
               options_for_select([[t('events.index.all_countries'), '']] + @countries.map { |c| [c.name, c.id] }, params[:country]),
+              aria: { label: t('events.index.country_label') },
               class: 'h-12 pl-4 pr-10 rounded-xl border border-gray-200 text-gray-700 focus:outline-none focus:ring-2 focus:ring-ruby-500/30 focus:border-ruby-500 bg-gray-50 text-sm appearance-none cursor-pointer',
               data: { event_search_target: "country" } %>
           <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none"></i>
