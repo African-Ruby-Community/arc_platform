@@ -7,7 +7,23 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     @event = events(:published_upcoming)
     @chapter = chapters(:one)
     @user = users(:member)
+    @chapter_admin = users(:chapter_admin) # admin of chapter one, member of chapter two
     @admin = users(:organization_admin)
+  end
+
+  def event_attributes(overrides = {})
+    {
+      title: 'New Event',
+      description: 'New event description',
+      start_datetime: 1.week.from_now,
+      end_datetime: 1.week.from_now + 2.hours,
+      status: 'draft',
+      event_type: 'meetup',
+      location_name: 'Test Location',
+      payment_status: 'free',
+      price_cents: 0,
+      chapter_id: @chapter.id
+    }.merge(overrides)
   end
 
   # Index action tests
@@ -150,7 +166,7 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
 
   # Edit action tests
   test 'should get edit when authorized' do
-    sign_in @user
+    sign_in @chapter_admin
     get edit_event_url(@event)
     assert_response :success
   end
@@ -174,7 +190,7 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
 
   # Update action tests
   test 'should update event when authorized' do
-    sign_in @user
+    sign_in @chapter_admin
     patch event_url(@event), params: {
       event: {
         title: 'Updated Title'
@@ -211,7 +227,7 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'should not update event with invalid data' do
-    sign_in @user
+    sign_in @chapter_admin
     patch event_url(@event), params: {
       event: {
         title: ''
@@ -222,7 +238,7 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
 
   # Destroy action tests
   test 'should destroy event when authorized' do
-    sign_in @user
+    sign_in @chapter_admin
     assert_difference('Event.count', -1) do
       delete event_url(@event)
     end
@@ -248,6 +264,82 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
       delete event_url(@event)
     end
     assert_redirected_to root_path
+  end
+
+  # Chapter roles
+  test 'regular chapter member cannot edit events in their own chapter' do
+    sign_in @user
+    get edit_event_url(@event)
+    assert_redirected_to root_path
+    assert_not_nil flash[:alert]
+  end
+
+  test 'regular chapter member cannot update events in their own chapter' do
+    sign_in @user
+    patch event_url(@event), params: { event: { title: 'Hijacked' } }
+    assert_redirected_to root_path
+    assert_not_equal 'Hijacked', @event.reload.title
+  end
+
+  test 'regular chapter member cannot destroy events in their own chapter' do
+    sign_in @user
+    assert_no_difference('Event.count') do
+      delete event_url(@event)
+    end
+    assert_redirected_to root_path
+  end
+
+  test 'chapter admin can get new' do
+    sign_in @chapter_admin
+    get new_event_url
+    assert_response :success
+  end
+
+  test 'chapter admin can create event in a chapter they administer' do
+    sign_in @chapter_admin
+    assert_difference('Event.count') do
+      post events_url, params: { event: event_attributes }
+    end
+    assert_redirected_to event_url(Event.last)
+  end
+
+  test 'chapter admin cannot create event in another chapter by changing chapter_id' do
+    sign_in @chapter_admin
+    assert_no_difference('Event.count') do
+      post events_url, params: { event: event_attributes(chapter_id: chapters(:two).id) }
+    end
+    assert_redirected_to root_path
+  end
+
+  test 'chapter admin cannot move an event to another chapter' do
+    sign_in @chapter_admin
+    patch event_url(@event), params: { event: { chapter_id: chapters(:two).id } }
+    assert_redirected_to root_path
+    assert_equal chapters(:one), @event.reload.chapter
+  end
+
+  test 'chapter admin cannot edit or destroy events in chapters they only belong to' do
+    sign_in @chapter_admin
+    draft = events(:draft_event) # chapter two
+
+    get edit_event_url(draft)
+    assert_redirected_to root_path
+
+    assert_no_difference('Event.count') do
+      delete event_url(draft)
+    end
+    assert_redirected_to root_path
+  end
+
+  test 'draft events are hidden from guests and regular members' do
+    draft = events(:draft_event)
+
+    get event_url(draft)
+    assert_response :redirect
+
+    sign_in @user
+    get event_url(draft)
+    assert_response :redirect
   end
 
   # Organization admin tests

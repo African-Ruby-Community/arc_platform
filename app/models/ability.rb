@@ -31,19 +31,21 @@ class Ability
 
     user ||= User.new # guest user (not logged in)
 
-    # All authenticated users can read published events
+    # Everyone can read published events
     can :read, Event, status: 'published'
 
-    # Authenticated users can manage events for their chapters (except create)
-    if user.persisted?
-      # Users can manage events for chapters they belong to, but cannot create new ones
-      can %i[read update destroy], Event do |event|
-        user.chapters.include?(event.chapter)
-      end
+    return unless user.persisted?
+
+    if user.organization_admin?
+      can :manage, :all # Organization admin can manage everything
+      return
     end
 
-    return unless user.organization_admin?
+    # Chapter admins manage events of the chapters they administer.
+    # Hash conditions (not a block) so the rule also works with accessible_by.
+    administered_chapter_ids = user.administered_chapter_ids
+    return if administered_chapter_ids.empty?
 
-    can :manage, :all # Organization admin can manage everything
+    can %i[create read update destroy], Event, chapter_id: administered_chapter_ids
   end
 end

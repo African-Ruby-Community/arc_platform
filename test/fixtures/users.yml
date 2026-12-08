@@ -51,7 +51,7 @@ member:
 
 chapter_admin:
   email: user2@example.com
-  role: organization_admin
+  role: member
   name: John Doe
   phone_number: 254711111112
   github_username: user2

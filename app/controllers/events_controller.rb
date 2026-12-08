@@ -4,7 +4,7 @@ class EventsController < ApplicationController
   include ActiveStorage::SetCurrent
 
   before_action :set_event, only: %i[show edit update destroy]
-  before_action :authorize_event, only: %i[edit update destroy]
+  before_action :authorize_event, only: %i[show edit update destroy]
   before_action :authorize_create, only: %i[new create]
   skip_before_action :authenticate_user!, only: %i[index show]
 
@@ -27,32 +27,38 @@ class EventsController < ApplicationController
   # GET /events/new
   def new
     @event = Event.new
-    @chapters = current_user.organization_admin? ? Chapter.all : current_user.chapters
+    @chapters = manageable_chapters
   end
 
   # GET /events/1/edit
   def edit
-    @chapters = current_user.organization_admin? ? Chapter.all : current_user.chapters
+    @chapters = manageable_chapters
   end
 
   # POST /events
   def create
     @event = Event.new(event_params)
+    # Re-check against the submitted chapter_id so it can't point at a chapter the user doesn't administer
+    authorize! :create, @event
 
     if @event.save
       redirect_to @event, notice: 'Event was successfully created.'
     else
-      @chapters = current_user.organization_admin? ? Chapter.all : current_user.chapters
+      @chapters = manageable_chapters
       render :new, status: :unprocessable_content
     end
   end
 
   # PATCH/PUT /events/1
   def update
-    if @event.update(event_params)
+    @event.assign_attributes(event_params)
+    # Re-check in case chapter_id was changed to a chapter the user doesn't administer
+    authorize! :update, @event
+
+    if @event.save
       redirect_to @event, notice: 'Event was successfully updated.'
     else
-      @chapters = current_user.organization_admin? ? Chapter.all : current_user.chapters
+      @chapters = manageable_chapters
       render :edit, status: :unprocessable_content
     end
   end
@@ -71,6 +77,8 @@ class EventsController < ApplicationController
 
   def authorize_event
     case action_name.to_sym
+    when :show
+      authorize! :read, @event
     when :edit
       authorize! :update, @event
     when :update
@@ -78,6 +86,10 @@ class EventsController < ApplicationController
     when :destroy
       authorize! :destroy, @event
     end
+  end
+
+  def manageable_chapters
+    (current_user.organization_admin? ? Chapter.all : current_user.administered_chapters).order(:name)
   end
 
   def authorize_create
