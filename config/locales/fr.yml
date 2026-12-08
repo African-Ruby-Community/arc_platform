@@ -93,6 +93,30 @@ fr:
       load_failed: "La vérification n'a pas pu se charger. Désactivez les bloqueurs de contenu ou rechargez la page."
       expired: "La vérification a expiré. Veuillez la refaire."
       error: "La vérification a échoué. Réessayez ou rechargez la page."
+  memberships:
+    title: "Mes chapitres"
+    subtitle: "Rejoignez les chapitres proches de vous ou que vous suivez, et choisissez votre chapitre principal."
+    edit_profile: "Modifier le profil"
+    other_country: "Autre"
+    choose_chapter: "Choisissez un chapitre"
+    joined: "Vous avez rejoint %{chapter}."
+    left: "Vous avez quitté %{chapter}."
+    main_set: "%{chapter} est maintenant votre chapitre principal."
+    main_badge: "Principal"
+    admin_badge: "Admin"
+    make_main: "Définir comme principal"
+    leave: "Quitter"
+    leave_confirm: "Quitter %{chapter} ?"
+    leave_confirm_admin: "Quitter %{chapter} ? Vous perdrez aussi vos droits d'administration pour ce chapitre."
+    none: "Vous n'avez encore rejoint aucun chapitre."
+    join_title: "Rejoindre un chapitre"
+    join: "Rejoindre"
+    join_chapter: "Rejoindre ce chapitre"
+    manage_link: "Gérer vos chapitres"
+    welcome:
+      title: "Choisissez votre chapitre"
+      body: "Rejoignez un chapitre pour être informé de ses meetups. Vous pouvez passer cette étape et le faire plus tard."
+      skip: "Passer pour le moment"
   rate_limit:
     title: "Trop de tentatives"
     message: "Trop de requêtes proviennent de votre réseau. Veuillez patienter quelques minutes puis réessayer."
@@ -359,6 +383,7 @@ fr:
     settings: "Paramètres"
     countries: "Pays"
     update_profile: "Mettre à jour le profil"
+    my_chapters: "Mes chapitres"
     community_name: "Communauté Ruby Africaine"
 
   # Footer translations

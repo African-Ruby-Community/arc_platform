@@ -15,7 +15,7 @@ module Users
 
     def create
       super do
-        resource.users_chapters.create(chapter_id: params[:chapter_id], main_chapter: true) if resource.persisted?
+        join_chosen_chapter(resource) if resource.persisted?
         session.delete('devise.github_data') if resource.persisted?
       end
     end
@@ -47,6 +47,12 @@ module Users
     end
 
     private
+
+    # Chapter is optional at sign up ("I'll choose later")
+    def join_chosen_chapter(user)
+      chapter = Chapter.find_by(id: params[:chapter_id]) if params[:chapter_id].present?
+      user.join_chapter(chapter) if chapter
+    end
 
     # GitHub details from an unfinished GitHub sign up, while not expired
     def github_data

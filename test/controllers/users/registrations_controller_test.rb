@@ -21,10 +21,10 @@ module Users
       OmniAuth.config.mock_auth[:github] = nil
     end
 
-    def sign_up(params = @user_params, turnstile: true)
+    def sign_up(params = @user_params, turnstile: true, chapter_id: @chapter.id)
       with_turnstile(success: turnstile) do
         post user_registration_path,
-             params: { user: params, chapter_id: @chapter.id, 'cf-turnstile-response': 'test-token' }
+             params: { user: params, chapter_id: chapter_id, 'cf-turnstile-response': 'test-token' }
       end
     end
 
@@ -77,6 +77,43 @@ module Users
       assert_select '[data-controller=bot-detection]', count: 0
     end
 
+    # --- Chapter at sign up ---
+
+    def test_chapter_select_defaults_to_choose_later_grouped_by_country
+      get new_user_registration_path
+
+      first_option = css_select('select[name=chapter_id] option').first
+      assert_equal '', first_option['value']
+      assert_equal I18n.t('devise.views.registrations.new.chapter_later'), first_option.text
+      assert_select 'select[name=chapter_id] optgroup'
+      assert_select 'select[name=chapter_id] option[selected]', count: 0
+    end
+
+    def test_signing_up_without_a_chapter_creates_no_membership
+      sign_up(chapter_id: '')
+
+      user = User.find_by!(email: 'test@example.com')
+      assert_empty user.users_chapters
+    end
+
+    def test_signing_up_with_a_chapter_creates_one_main_membership
+      sign_up
+
+      memberships = User.find_by!(email: 'test@example.com').users_chapters
+      assert_equal 1, memberships.count
+      assert memberships.first.main_chapter?
+      assert memberships.first.role_member?
+      assert_equal @chapter, memberships.first.chapter
+    end
+
+    def test_profile_page_links_to_my_chapters_instead_of_a_select
+      sign_in create_test_user(email: 'profile@example.com')
+      get edit_user_registration_path
+
+      assert_select 'a[href=?]', memberships_path
+      assert_select 'select[name=chapter_id]', count: 0
+    end
+
     def test_phone_and_github_username_are_ignored_at_signup
       sign_up(@user_params.merge(phone_number: '254700000000', github_username: 'octocat'))
 
@@ -105,7 +142,7 @@ module Users
 
       assert_difference('User.count', 1) do
         sign_up({ email: 'private@example.com', name: 'Private Person',
-                  password: 'password123', password_confirmation: 'password123' })
+                  password: 'password123', password_confirmation: 'password123' }, chapter_id: '')
       end
 
       user = User.find_by!(email: 'private@example.com')
@@ -162,6 +199,24 @@ module Users
         assert_no_match 'someone-else', response.body
         assert_nil session['devise.github_data']
       end
+    end
+
+    def test_first_time_github_user_lands_on_my_chapters
+      assert_difference('User.count', 1) do
+        github_callback(email: 'newgh@example.com', name: 'New GH', nickname: 'new-gh')
+      end
+
+      assert_redirected_to memberships_path(welcome: 1)
+    end
+
+    def test_returning_github_user_does_not_get_the_chapter_prompt
+      user = create_test_user(email: 'back@example.com')
+      user.join_chapter(@chapter)
+
+      github_callback(email: 'back@example.com', name: 'Back', nickname: 'back-gh')
+
+      assert_response :redirect
+      assert_not_equal memberships_path(welcome: 1), URI(response.location).request_uri
     end
 
     # --- Profile updates ---

@@ -25,6 +25,8 @@ fr:
           phone_number_placeholder: "Entrez votre numéro de téléphone"
           phone_number_hint: "Commencez par un code pays ex: 254xxxxxxxxx. Utilisez un numéro WhatsApp si possible"
           chapter_label: "Chapitre"
+          chapter_hint: "Facultatif. Vous pourrez rejoindre ou changer de chapitre plus tard depuis votre profil."
+          chapter_later: "Je choisirai plus tard"
           github_username_label: "Nom d'utilisateur Github"
           github_username_placeholder: "Entrez votre nom d'utilisateur Github"
           github_username_hint: "Doit être un compte GitHub valide. Nous vérifierons ce nom d'utilisateur."

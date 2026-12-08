@@ -1,0 +1,18 @@
+<%# Join / Leave for signed-in users; guests get a sign-up link. %>
+<div class="flex items-center">
+  <% if user_signed_in? %>
+    <% if (membership = current_user.users_chapters.find_by(chapter_id: chapter.id)) %>
+      <%= button_to t('memberships.leave'), membership_path(chapter.id), method: :delete,
+                    class: 'btn btn-outline btn-sm text-white border-white/40 hover:bg-white/10',
+                    form: { data: { turbo_confirm: leave_chapter_confirm(membership) } } %>
+    <% else %>
+      <%= button_to t('memberships.join_chapter'), memberships_path, method: :post,
+                    params: { chapter_id: chapter.id },
+                    class: 'btn btn-sm bg-white text-red-700 border-white hover:bg-white/90' %>
+    <% end %>
+  <% else %>
+    <%# The sign up form preselects this chapter %>
+    <%= link_to t('memberships.join_chapter'), new_user_registration_path(chapter_id: chapter.id), id: 'join-chapter-signup',
+                class: 'btn btn-sm bg-white text-red-700 border-white hover:bg-white/90' %>
+  <% end %>
+</div>

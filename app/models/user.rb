@@ -51,6 +51,8 @@ class User < ApplicationRecord
   has_many :chapters, through: :users_chapters
   has_many :admin_memberships, -> { role_admin }, class_name: 'UsersChapter', inverse_of: :user, dependent: nil
   has_many :administered_chapters, through: :admin_memberships, source: :chapter
+  has_one :main_membership, -> { main }, class_name: 'UsersChapter', inverse_of: :user, dependent: nil
+  has_one :main_chapter, through: :main_membership, source: :chapter
   has_many :project_contributors, dependent: :destroy
   has_many :contributed_projects, through: :project_contributors, source: :project
 
@@ -75,6 +77,15 @@ class User < ApplicationRecord
                github_username_changed? &&
                !skip_github_verification
            }
+
+  # Joins a chapter as a regular member. The first chapter joined becomes the main one.
+  # Never grants admin rights: those are given by organization admins.
+  def join_chapter(chapter)
+    users_chapters.create(chapter: chapter, role: :member, main_chapter: users_chapters.main.none?)
+  rescue ActiveRecord::RecordNotUnique
+    # Two joins at the same moment: one main chapter (and one membership) per user
+    users_chapters.find_by(chapter: chapter) || users_chapters.create(chapter: chapter, role: :member)
+  end
 
   # Gives the account a random password the user never sees (GitHub sign up).
   def assign_generated_password

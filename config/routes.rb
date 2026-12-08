@@ -16,6 +16,10 @@ Rails.application.routes.draw do
     passwords: 'users/passwords',
     omniauth_callbacks: 'users/omniauth_callbacks'
   }
+  # "My chapters" in the profile: /profile/chapters
+  scope :profile do
+    resources :chapters, controller: :memberships, as: :memberships, only: %i[index create update destroy]
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Defines the root path route ("/")
