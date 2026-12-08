@@ -8,27 +8,78 @@ module Users
     # Devise override Registration create action
     # allow_unathenticated_access only: [:new, :create]
     before_action :verify_turnstile, only: [:create]
-    before_action :populate_oauth_data, only: [:new]
     before_action :suppress_normal_signup_github_username, only: [:create]
+    before_action :forget_github_data, only: [:new], if: -> { params[:github] == 'off' }
+
+    helper_method :github_data
 
     def create
       super do
         resource.users_chapters.create(chapter_id: params[:chapter_id], main_chapter: true) if resource.persisted?
+        session.delete('devise.github_data') if resource.persisted?
       end
+    end
+
+    protected
+
+    # GitHub sign up that couldn't finish in the OAuth callback (usually a private
+    # GitHub email): prefill what GitHub gave us, the user types an email if needed,
+    # and we generate the password. A typed email goes through normal confirmation.
+    def build_resource(hash = {})
+      super
+      apply_github_data(resource) if github_data
+    end
+
+    # Ask for the current password only when changing email or password, and never
+    # for accounts whose password was generated for them (GitHub sign up).
+    def update_resource(resource, params)
+      return resource.update_with_password(params) if resource.requires_current_password_for?(params)
+
+      params = params.except(:current_password)
+      params = params.except(:password, :password_confirmation) if params[:password].blank?
+      resource.update(params)
+    end
+
+    # Land on the sign-in page after sign up: it has the "check your email" flash
+    # and the "resend confirmation instructions" link.
+    def after_inactive_sign_up_path_for(_resource)
+      new_user_session_path
     end
 
     private
 
-    def populate_oauth_data
-      return unless session['devise.github_data']
+    # GitHub details from an unfinished GitHub sign up, while not expired
+    def github_data
+      data = session['devise.github_data'].presence
+      return unless data
+      return data if data['expires_at'].to_i > Time.current.to_i
 
-      oauth_data = session['devise.github_data']
-      # Initialize resource if it doesn't exist
-      self.resource ||= resource_class.new
+      session.delete('devise.github_data')
+      nil
+    end
 
-      resource.email = oauth_data['info']['email'] if oauth_data.dig('info', 'email')
-      resource.name = oauth_data['info']['name'] if oauth_data.dig('info', 'name')
-      resource.github_username = oauth_data['info']['nickname'] if oauth_data.dig('info', 'nickname')
+    def link_github_identity(user)
+      user.skip_github_verification = true
+      user.provider = github_data['provider']
+      user.uid = github_data['uid']
+    end
+
+    # "Use email and password instead"
+    def forget_github_data
+      session.delete('devise.github_data')
+    end
+
+    def apply_github_data(user)
+      info = github_data['info'] || {}
+      nickname = info['nickname'].presence
+
+      user.email = info['email'] if user.email.blank? && info['email'].present?
+      user.name = info['name'].presence || nickname if user.name.blank?
+      link_github_identity(user)
+      User.assign_github_username(user, nickname) if nickname
+      # No GitHub email: they choose a password too, so they can also sign in
+      # with the email they type here
+      user.assign_generated_password if info['email'].present?
     end
 
     def verify_turnstile
@@ -39,7 +90,7 @@ module Users
     end
 
     def handle_failed_turnstile_verification
-      self.resource = resource_class.new(sign_in_params)
+      build_resource(sign_up_params)
       clean_up_passwords(resource)
       flash.now[:alert] = I18n.t('turnstile.errors.registration_failed')
       render :new, status: :unprocessable_content
@@ -49,12 +100,11 @@ module Users
     # users are not blocked by uniqueness constraints or external checks. OAuth
     # flow will still populate github_username via callback/session.
     def suppress_normal_signup_github_username
-      return if session['devise.github_data'].present?
-
-      # Remove github_username from the submitted params if present
       return unless params[:user].is_a?(ActionController::Parameters)
 
+      # Phone number and GitHub username are set from the profile page, not at sign up
       params[:user].delete(:github_username)
+      params[:user].delete(:phone_number)
     end
   end
 end

@@ -13,6 +13,10 @@ fr:
       registrations:
         new:
           title: "Créer un compte"
+          github_notice: "Vous vous inscrivez avec GitHub en tant que @%{username}. Aucun mot de passe nécessaire."
+          github_email_needed: "GitHub n'a pas partagé votre adresse email, veuillez en saisir une. Nous vous enverrons un lien de confirmation."
+          github_notice_no_email: "Vous vous inscrivez avec GitHub en tant que @%{username}. GitHub n'a pas partagé votre adresse email : saisissez-en une (nous vous enverrons un lien de confirmation) et choisissez un mot de passe pour pouvoir aussi vous connecter avec."
+          github_use_email: "Ce n'est pas vous ? Utilisez plutôt un email et un mot de passe"
           email_label: "Email"
           email_placeholder: "Entrez votre adresse email"
           name_label: "Nom complet"
@@ -29,6 +33,8 @@ fr:
           password_confirmation_label: "Confirmer le mot de passe"
           password_confirmation_placeholder: "Confirmer le mot de passe"
           submit_button: "Créer un compte"
+        edit:
+          current_password_hint: "Requis uniquement pour changer votre email ou votre mot de passe"
       passwords:
         new:
           title: "Mot de passe oublié ?"
@@ -59,10 +65,10 @@ fr:
           sign_in_with: "Se connecter avec %{provider}"
           or_divider: "ou"
           github_sign_in: "Se connecter avec GitHub"
-          github_sign_up: "S'inscrire avec GitHub"
+          github_sign_up: "Continuer avec GitHub"
     confirmations:
       confirmed: "Votre adresse email a été confirmée avec succès."
-      send_instructions: "Vous recevrez un email avec des instructions pour confirmer votre adresse email dans quelques minutes."
+      send_instructions: "Vous recevrez un email avec des instructions pour confirmer votre adresse email dans quelques minutes. Pensez à vérifier vos spams."
       send_paranoid_instructions: "Si votre adresse email existe dans notre base de données, vous recevrez un email avec des instructions pour confirmer votre adresse email dans quelques minutes."
     failure:
       already_authenticated: "Vous êtes déjà connecté."
@@ -88,6 +94,8 @@ fr:
     omniauth_callbacks:
       failure: "Impossible de vous authentifier depuis %{kind} car \"%{reason}\"."
       success: "Authentifié avec succès depuis le compte %{kind}."
+      github_email_missing: "GitHub n'a pas partagé votre adresse email. Saisissez-en une ci-dessous pour terminer votre inscription."
+      github_signup_incomplete: "Nous n'avons pas pu créer votre compte depuis GitHub. Vérifiez les informations ci-dessous et réessayez."
     passwords:
       message: "Nous vous enverrons un lien pour réinitialiser votre mot de passe ✉️"
       no_token: "Vous ne pouvez pas accéder à cette page sans venir d'un email de réinitialisation de mot de passe. Si vous venez d'un email de réinitialisation de mot de passe, assurez-vous d'utiliser l'URL complète fournie."
@@ -100,7 +108,7 @@ fr:
       signed_up: "Bienvenue ! Vous vous êtes inscrit avec succès."
       signed_up_but_inactive: "Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé."
       signed_up_but_locked: "Vous vous êtes inscrit avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé."
-      signed_up_but_unconfirmed: "Un message avec un lien de confirmation a été envoyé à votre adresse email. Veuillez suivre le lien pour activer votre compte."
+      signed_up_but_unconfirmed: "Presque terminé ! Nous avons envoyé un lien de confirmation à votre adresse email. Ouvrez-le pour activer votre compte. Rien reçu après quelques minutes ? Vérifiez vos spams ou demandez un nouveau lien ci-dessous."
       update_needs_confirmation: "Vous avez mis à jour votre compte avec succès, mais nous devons vérifier votre nouvelle adresse email. Veuillez vérifier votre email et suivre le lien de confirmation pour confirmer votre nouvelle adresse email."
       updated: "Votre compte a été mis à jour avec succès."
       updated_but_not_signed_in: "Votre compte a été mis à jour avec succès, mais comme votre mot de passe a été modifié, vous devez vous reconnecter."

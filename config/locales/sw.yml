@@ -89,6 +89,13 @@ sw:
     errors:
       registration_failed: 'Tafadhali kamilisha changamoto ya Turnstile ili kuunda akaunti.'
       login_failed: 'Tafadhali kamilisha changamoto ya Turnstile ili kuingia.'
+    client:
+      load_failed: "Uthibitishaji haukuweza kupakia. Zima vizuizi vya maudhui au pakia upya ukurasa."
+      expired: "Uthibitishaji umeisha muda. Tafadhali ukamilishe tena."
+      error: "Uthibitishaji umeshindwa. Jaribu tena au pakia upya ukurasa."
+  rate_limit:
+    title: "Majaribio mengi mno"
+    message: "Maombi mengi mno yametoka kwenye mtandao wako. Tafadhali subiri dakika chache kisha ujaribu tena."
   
   # Landing page translations
   landing:

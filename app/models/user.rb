@@ -44,9 +44,10 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable,
          :confirmable, :lockable, :timeoutable,
          :omniauthable, omniauth_providers: [:github]
+  include GithubSignIn
 
   # Associations
-  has_many :users_chapters, dependent: :nullify
+  has_many :users_chapters, dependent: :destroy
   has_many :chapters, through: :users_chapters
   has_many :admin_memberships, -> { role_admin }, class_name: 'UsersChapter', inverse_of: :user, dependent: nil
   has_many :administered_chapters, through: :admin_memberships, source: :chapter
@@ -54,6 +55,7 @@ class User < ApplicationRecord
   has_many :contributed_projects, through: :project_contributors, source: :project
 
   # Callbacks
+  before_save :clear_generated_password_flag
   before_create :set_defaults # Set model defaults before create
 
   # Enums
@@ -74,36 +76,29 @@ class User < ApplicationRecord
                !skip_github_verification
            }
 
-  # OAuth methods
-  def self.from_omniauth(auth)
-    user = find_or_initialize_by(email: auth.info.email)
-    user.skip_github_verification = true
-
-    update_user_from_auth(user, auth)
-    ensure_user_credentials(user)
-    user.confirmed_at ||= Time.current
-
-    user.save
-    user
+  # Gives the account a random password the user never sees (GitHub sign up).
+  def assign_generated_password
+    self.password = self.password_confirmation = Devise.friendly_token[0, 20]
+    self.generated_password = true
   end
 
-  def self.update_user_from_auth(user, auth)
-    nickname = auth.info.nickname.presence
-    display_name = auth.info.name.presence || nickname || auth.info.email.to_s.split('@').first
+  # Only ask for the current password when changing email or password, and
+  # only if the user actually knows their password.
+  def requires_current_password_for?(params)
+    return false if generated_password?
 
-    user.name = display_name if user.name.blank? || user.name != display_name
-    assign_github_username(user, nickname) if nickname.present?
+    email_changing = params[:email].present? && params[:email] != email
+    email_changing || params[:password].present?
   end
 
-  def self.assign_github_username(user, nickname)
-    return unless user.github_username.blank? || user.github_username == nickname
-    return if User.where.not(id: user.id).exists?(github_username: nickname)
-
-    user.github_username = nickname
-  end
-
-  def self.ensure_user_credentials(user)
-    user.password = Devise.friendly_token[0, 20] if user.encrypted_password.blank?
+  # Send Devise emails (confirmation, reset password...) without letting a mail
+  # provider outage turn sign up into an error page. Failures are logged and
+  # reported to Sentry; the user can request the email again from the sign-in page.
+  def send_devise_notification(notification, *)
+    devise_mailer.send(notification, self, *).deliver_now
+  rescue StandardError => e
+    Rails.logger.error("Devise #{notification} email to user #{id} failed: #{e.class}: #{e.message}")
+    Sentry.capture_exception(e, extra: { notification: notification, user_id: id }) if Sentry.initialized?
   end
 
   private
@@ -113,6 +108,14 @@ class User < ApplicationRecord
   # :member.
   def set_defaults
     self.role ||= :member
+  end
+
+  # Once the user sets a password of their own (reset or profile), they know it.
+  def clear_generated_password_flag
+    return unless generated_password? && will_save_change_to_encrypted_password?
+    return if will_save_change_to_generated_password?
+
+    self.generated_password = false
   end
 
   ##

@@ -18,9 +18,10 @@ module Users
         sign_in_and_redirect @user, event: :authentication
         set_flash_message(:notice, :success, kind: 'GitHub') if is_navigational_format?
       else
-        # Store OAuth data in session for potential retry
-        session['devise.github_data'] = auth_data.except(:extra)
-        redirect_to new_user_registration_url, alert: 'There was an error creating your account. Please try again.'
+        # Keep only what the sign up form needs: the full auth hash can overflow
+        # the 4KB cookie session.
+        session['devise.github_data'] = slim_auth_data(auth_data)
+        redirect_to new_user_registration_url, alert: signup_alert(auth_data)
       end
     end
 
@@ -33,7 +34,32 @@ module Users
       redirect_to root_path, alert: 'Authentication failed. Please try again or use email/password login.'
     end
 
+    GITHUB_SIGNUP_TTL = 15.minutes
+
     private
+
+    def slim_auth_data(auth_data)
+      info = auth_data['info'] || {}
+      {
+        'provider' => auth_data['provider'],
+        'uid' => auth_data['uid'].to_s,
+        # Unfinished GitHub sign ups expire (shared computers at meetups)
+        'expires_at' => GITHUB_SIGNUP_TTL.from_now.to_i,
+        'info' => {
+          'email' => info['email'].presence,
+          'name' => info['name'].presence,
+          'nickname' => info['nickname'].presence
+        }
+      }
+    end
+
+    def signup_alert(auth_data)
+      if auth_data.dig('info', 'email').blank?
+        I18n.t('devise.omniauth_callbacks.github_email_missing')
+      else
+        I18n.t('devise.omniauth_callbacks.github_signup_incomplete')
+      end
+    end
 
     # Extract failure message from omniauth failure
     def failure_message

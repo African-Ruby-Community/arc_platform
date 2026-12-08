@@ -2,6 +2,10 @@
      class="mt-4"
      data-turnstile-sitekey-value="<%= Rails.application.credentials.dig(:cloudflare_turnstile, :site_key) %>"
      data-turnstile-size-value="flexible"
-     data-turnstile-theme-value="light">
+     data-turnstile-theme-value="light"
+     data-turnstile-load-failed-message-value="<%= t('turnstile.client.load_failed') %>"
+     data-turnstile-expired-message-value="<%= t('turnstile.client.expired') %>"
+     data-turnstile-error-message-value="<%= t('turnstile.client.error') %>">
   <div data-turnstile-target="turnstile"></div>
+  <p data-turnstile-target="message" class="hidden mt-2 text-sm text-red-600" role="alert" aria-live="polite"></p>
 </div>

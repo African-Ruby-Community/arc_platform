@@ -24,6 +24,8 @@ class BrevoDeliveryMethod
     uri = URI('https://api.brevo.com/v3/smtp/email')
     http = Net::HTTP.new(uri.host, uri.port)
     http.use_ssl = true
+    http.open_timeout = 5
+    http.read_timeout = 10
 
     request = Net::HTTP::Post.new(uri)
     request['accept'] = 'application/json'
@@ -45,7 +47,12 @@ class BrevoDeliveryMethod
     Rails.logger.info "Sending email from: #{sender_email}"
     
     request.body = body.to_json
-    response = http.request(request)
+    begin
+      response = http.request(request)
+    rescue StandardError => e
+      Rails.logger.error "Brevo API request failed: #{e.class} - #{e.message}"
+      raise
+    end
 
     Rails.logger.info "Brevo API Response: #{response.code}"
     

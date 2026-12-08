@@ -114,4 +114,74 @@ class UserTest < ActiveSupport::TestCase
     assert_equal existing_user.id, user.id, 'Should return existing user'
     assert_equal existing_user.email, user.email
   end
+
+  test 'from_omniauth returns an unsaved user when GitHub shares no email' do
+    auth_data = OpenStruct.new(info: OpenStruct.new(email: nil, name: 'Private', nickname: 'private'))
+
+    assert_no_difference 'User.count' do
+      user = User.from_omniauth(auth_data)
+      assert_not user.persisted?
+      assert_equal 'Private', user.name
+    end
+  end
+
+  test 'from_omniauth marks the generated password' do
+    auth_data = OpenStruct.new(info: OpenStruct.new(email: 'gen@example.com', name: 'Gen', nickname: 'gen'))
+
+    assert User.from_omniauth(auth_data).generated_password?
+  end
+
+  test 'deleting a user removes their chapter memberships' do
+    user = users(:member)
+
+    assert_difference 'UsersChapter.count', -user.users_chapters.count do
+      user.destroy!
+    end
+  end
+
+  test 'mail delivery failure does not break sign up' do
+    ActionMailer::MessageDelivery.any_instance.stubs(:deliver_now).raises(StandardError, 'Brevo down')
+
+    user = User.create!(email: 'nomail@example.com', name: 'No Mail', password: 'password123')
+    assert user.persisted?
+  end
+
+  # --- GitHub sign in vs. accounts squatting someone's email ---
+
+  def github_auth(uid:, email:, nickname: "gh-#{uid}")
+    OmniAuth::AuthHash.new(provider: 'github', uid: uid,
+                           info: { email: email, name: 'Someone', nickname: nickname })
+  end
+
+  test "GitHub sign in takes over an unconfirmed account squatting the user's email" do
+    GithubAccountVerifier.stubs(:exists?).returns(true)
+    squatter = User.create!(email: 'victim@example.com', password: 'attacker-pass',
+                            password_confirmation: 'attacker-pass', name: 'Victim',
+                            provider: 'github', uid: '666', remember_created_at: Time.current)
+
+    owner = User.from_omniauth(github_auth(uid: '999', email: 'victim@example.com'))
+
+    assert_equal squatter.id, owner.id
+    assert owner.confirmed?
+    assert_equal %w[github 999], [owner.provider, owner.uid]
+    assert_not owner.valid_password?('attacker-pass'), "the squatter's password no longer works"
+    assert owner.generated_password?
+    assert_nil owner.remember_created_at
+
+    attacker = User.from_omniauth(github_auth(uid: '666', email: nil))
+    assert attacker.new_record?, "the squatter's GitHub account is no longer linked"
+  end
+
+  test 'GitHub sign in keeps the password and GitHub link of a confirmed account' do
+    GithubAccountVerifier.stubs(:exists?).returns(true)
+    user = User.create!(email: 'real@example.com', password: 'my-own-pass', password_confirmation: 'my-own-pass',
+                        name: 'Real', provider: 'github', uid: '123')
+    user.confirm
+
+    signed_in = User.from_omniauth(github_auth(uid: '123', email: 'real@example.com'))
+
+    assert_equal user.id, signed_in.id
+    assert signed_in.valid_password?('my-own-pass')
+    assert_equal '123', signed_in.uid
+  end
 end

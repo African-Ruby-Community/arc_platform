@@ -32,9 +32,12 @@
         <%= f.input :password_confirmation, placeholder: 'Confirm Password',
                     label: 'Confirm Password', input_html: { class: 'input-bordered w-full' } %>
 
-        <%= f.input :current_password, placeholder: 'Current Password',
-                    hint: 'We need your current password to confirm your changes',
-                    label: 'Current Password', input_html: { class: 'input-bordered w-full' } %>
+        <% unless resource.generated_password? %>
+          <%= f.input :current_password, placeholder: 'Current Password',
+                      hint: t('devise.views.registrations.edit.current_password_hint'),
+                      label: 'Current Password', required: false,
+                      input_html: { class: 'input-bordered w-full' } %>
+        <% end %>
 
         <div class="card-actions justify-end pt-8">
           <%= f.button :button, 'Update Account', class: 'btn btn-primary' %>
@@ -42,8 +45,6 @@
       <% end %>
 
       <div class="divider"></div>
-
-      <%= render "shared/cloudflare_turnstile" %>
 
       <div class="flex justify-center">
         <span class="label-text">
