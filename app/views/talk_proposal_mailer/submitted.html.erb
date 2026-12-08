@@ -8,7 +8,7 @@
         <td class="content-block">
           <p><%= t('talk_proposal_mailer.submitted.greeting', name: @user.name) %></p>
           <p><%= t('talk_proposal_mailer.submitted.body', title: @proposal.title, event: @event.title) %></p>
-          <p><%= t('talk_proposal_mailer.submitted.next_steps', date: cfp_time(@event.cfp_closes_at)) %></p>
+          <p><%= t('talk_proposal_mailer.submitted.next_steps', date: cfp_deadline(@event)) %></p>
           <p><%= link_to t('talk_proposal_mailer.submitted.view'), talk_proposal_url(@proposal) %></p>
         </td>
       </tr>

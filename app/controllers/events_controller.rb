@@ -89,16 +89,22 @@ class EventsController < ApplicationController
     end
   end
 
-  # Times typed in the form ("2027-05-21T18:00") are in the event's time zone.
-  # Rails casts assigned values lazily, so read them inside the block to cast
-  # them in that zone.
+  # Times typed in the form ("2027-05-21T18:00") are wall-clock times in the
+  # event's time zone: parse them in that zone explicitly
   def assign_event_attributes(event)
-    zone = Event.time_zone_for(params.dig(:event, :timezone).presence || event.timezone)
-    Time.use_zone(zone) do
-      event.assign_attributes(event_params)
-      Event::TIME_ATTRIBUTES.each { |attribute| event.public_send(attribute) }
+    attributes = event_params
+    zone = Event.time_zone_for(attributes[:timezone].presence || event.timezone)
+    Event::TIME_ATTRIBUTES.each do |attribute|
+      attributes[attribute] = parse_in_zone(zone, attributes[attribute]) if attributes.key?(attribute)
     end
+    event.assign_attributes(attributes)
     event
+  end
+
+  def parse_in_zone(zone, value)
+    value.presence && zone.parse(value)
+  rescue ArgumentError
+    nil # invalid date: the model's presence validation reports it
   end
 
   def manageable_chapters

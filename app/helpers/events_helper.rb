@@ -69,7 +69,8 @@ module EventsHelper
     {
       '@context' => 'https://schema.org', '@type' => 'Event',
       'name' => event.title, 'description' => event_summary(event, length: 500),
-      'startDate' => event.start_datetime&.iso8601, 'endDate' => event.end_datetime&.iso8601,
+      'startDate' => event_local(event, :start_datetime)&.iso8601,
+      'endDate' => event_local(event, :end_datetime)&.iso8601,
       'eventStatus' => 'https://schema.org/EventScheduled',
       'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
       'url' => event_url(event), 'image' => [event_image_url(event)],

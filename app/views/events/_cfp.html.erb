@@ -9,7 +9,8 @@
       <p class="font-semibold arc-text-base"><%= t('talk_proposals.cfp.open') %></p>
     </div>
     <p class="text-sm arc-text-faint">
-      <i class="fa-regular fa-clock mr-1"></i><%= t('talk_proposals.cfp.closes', date: cfp_time(event.cfp_closes_at)) %>
+      <i class="fa-regular fa-clock mr-1"></i><%= t('talk_proposals.cfp.closes', date: cfp_deadline(event)) %>
+      <%= viewer_time_hint(event, :cfp_closes_at, css: 'block text-xs arc-text-faint mt-1') %>
     </p>
     <%= render 'talk_proposals/submit_button', event: event %>
     <%= link_to cfp_path(event), class: 'inline-flex items-center gap-1 text-sm font-semibold text-ruby-600 hover:underline', id: 'cfp-page-link' do %>

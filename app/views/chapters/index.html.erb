@@ -114,14 +114,14 @@
                     </div>
                   <% end %>
                   <div class="arc-date-badge">
-                    <span class="day"><%= event.start_datetime.strftime("%-d") %></span>
-                    <span class="month"><%= event.start_datetime.strftime("%b") %></span>
+                    <span class="day"><%= event_time(event, :start_datetime, :day) %></span>
+                    <span class="month"><%= event_time(event, :start_datetime, :month) %></span>
                   </div>
                 </div>
               <% end %>
               <div class="p-4">
                 <h3 class="font-bold text-gray-900 text-sm line-clamp-2 mb-1"><%= event.title %></h3>
-                <p class="text-xs text-gray-500"><%= event.start_datetime.strftime("%B %d, %Y") %></p>
+                <p class="text-xs text-gray-500"><%= event_time(event, :start_datetime, :date) %></p>
               </div>
             </div>
           <% end %>

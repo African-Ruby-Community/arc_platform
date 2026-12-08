@@ -2,6 +2,6 @@
 
 <%= t('talk_proposal_mailer.submitted.body', title: @proposal.title, event: @event.title) %>
 
-<%= t('talk_proposal_mailer.submitted.next_steps', date: cfp_time(@event.cfp_closes_at)) %>
+<%= t('talk_proposal_mailer.submitted.next_steps', date: cfp_deadline(@event)) %>
 
 <%= t('talk_proposal_mailer.submitted.view') %>: <%= talk_proposal_url(@proposal) %>

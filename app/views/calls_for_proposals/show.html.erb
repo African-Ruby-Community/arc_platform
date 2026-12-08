@@ -1,6 +1,6 @@
 <% share_text = t('cfps.show.share_text', event: @event.title) %>
 <% content_for :title, t('cfps.show.title', event: @event.title) %>
-<% content_for :description, t('cfps.show.meta_description', event: @event.title, date: cfp_time(@event.cfp_closes_at)) %>
+<% content_for :description, t('cfps.show.meta_description', event: @event.title, date: cfp_deadline(@event)) %>
 <% content_for :og_image, event_image_url(@event) %>
 <% content_for :canonical, cfp_url(@event) %>
 
@@ -29,7 +29,7 @@
       <h1 class="text-3xl md:text-4xl font-bold arc-text-base leading-tight"><%= @event.title %></h1>
 
       <ul class="space-y-1.5 arc-text-muted">
-        <li><i class="fa-regular fa-calendar w-5 mr-2 text-center arc-text-faint"></i><%= @event.start_datetime.strftime('%A, %B %-d, %Y') %></li>
+        <li><i class="fa-regular fa-calendar w-5 mr-2 text-center arc-text-faint"></i><%= event_time(@event, :start_datetime, :long_date) %></li>
         <li><i class="fa-solid fa-location-dot w-5 mr-2 text-center arc-text-faint"></i><%= @event.location_name.presence || t('events.show.location_tba') %></li>
         <li><i class="fa-solid fa-users w-5 mr-2 text-center arc-text-faint"></i><%= @event.organizer_name %></li>
       </ul>
@@ -37,9 +37,11 @@
       <div class="rounded-xl border arc-border arc-bg-subtle p-4">
         <% if @event.cfp_open? %>
           <p class="text-xs uppercase tracking-wider arc-text-faint mb-1"><%= t('cfps.show.deadline') %></p>
-          <p class="font-semibold arc-text-base"><%= cfp_time(@event.cfp_closes_at) %></p>
+          <p class="font-semibold arc-text-base"><%= cfp_deadline(@event) %></p>
+          <%= viewer_time_hint(@event, :cfp_closes_at, css: 'block text-sm arc-text-faint mt-1') %>
         <% elsif @event.cfp_opens_at.future? %>
-          <p class="font-semibold arc-text-base"><%= t('cfps.opens_on', date: cfp_time(@event.cfp_opens_at)) %></p>
+          <p class="font-semibold arc-text-base"><%= t('cfps.opens_on', date: cfp_deadline(@event, :cfp_opens_at)) %></p>
+          <%= viewer_time_hint(@event, :cfp_opens_at, css: 'block text-sm arc-text-faint mt-1') %>
         <% else %>
           <p class="arc-text-base"><%= t('cfps.show.closed') %></p>
         <% end %>

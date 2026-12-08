@@ -95,8 +95,8 @@
                 <%= render 'events/cover', event: event, rounded: 'rounded-none', zoom: true do %>
                   <%# Date badge %>
                   <div class="arc-date-badge">
-                    <span class="day"><%= event.start_datetime.strftime("%-d") %></span>
-                    <span class="month"><%= event.start_datetime.strftime("%b") %></span>
+                    <span class="day"><%= event_time(event, :start_datetime, :day) %></span>
+                    <span class="month"><%= event_time(event, :start_datetime, :month) %></span>
                   </div>
 
                   <%# Payment badge %>
@@ -120,7 +120,8 @@
 
                 <p class="text-sm arc-text-faint mb-3">
                   <i class="fa-regular fa-clock text-ruby-400 mr-1"></i>
-                  <%= event.start_datetime.strftime("%I:%M %p") %> – <%= event.end_datetime.strftime("%I:%M %p %Z") %>
+                  <%= event_time_range(event) %>
+                  <%= viewer_time_hint(event, :start_datetime, :end_datetime, css: 'block text-xs arc-text-faint mt-1') %>
                 </p>
 
                 <% country_name = event.chapter&.country&.name %>

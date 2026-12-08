@@ -2,18 +2,14 @@
 
 class Event < ApplicationRecord
   # Associations
+  # Times are stored in UTC; the event's time zone (IANA name) is used to read
+  # form input and to display them (see EventTimesHelper)
   DEFAULT_TIME_ZONE = 'Africa/Nairobi'
   TIME_ATTRIBUTES = %i[start_datetime end_datetime cfp_opens_at cfp_closes_at].freeze
 
   # Zone for an IANA name ("Africa/Lagos"), falling back to Nairobi
   def self.time_zone_for(name)
     ActiveSupport::TimeZone[name.to_s.presence || DEFAULT_TIME_ZONE] || ActiveSupport::TimeZone[DEFAULT_TIME_ZONE]
-  end
-
-  # Times read back in the event's own zone, so every page, email and the
-  # schema.org data show local time ("18:00 EAT"), not UTC
-  TIME_ATTRIBUTES.each do |attribute|
-    define_method(attribute) { super()&.in_time_zone(time_zone) }
   end
 
   # International (African) conferences are run by ARC itself, not a chapter

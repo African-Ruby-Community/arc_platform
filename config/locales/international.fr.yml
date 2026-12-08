@@ -1,5 +1,7 @@
 fr:
   events:
+    time:
+      your_time: "Votre heure : %{time}"
     organizer:
       arc: "African Ruby Community"
     form:

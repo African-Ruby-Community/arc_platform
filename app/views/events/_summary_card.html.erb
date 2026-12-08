@@ -4,8 +4,8 @@
 <%= link_to href, class: 'arc-card group block overflow-hidden h-full', id: local_assigns[:id] do %>
   <%= render 'events/cover', event: event, rounded: 'rounded-none', zoom: true do %>
     <div class="arc-date-badge">
-      <span class="day"><%= event.start_datetime.strftime('%-d') %></span>
-      <span class="month"><%= event.start_datetime.strftime('%b') %></span>
+      <span class="day"><%= event_time(event, :start_datetime, :day) %></span>
+      <span class="month"><%= event_time(event, :start_datetime, :month) %></span>
     </div>
   <% end %>
   <div class="p-5 space-y-2">
@@ -22,14 +22,16 @@
       <p class="text-sm arc-text-base pt-1 border-t arc-border">
         <i class="fa-regular fa-clock mr-1 arc-text-faint"></i>
         <% if event.cfp_open? %>
-          <%= t('cfps.closes_on', date: cfp_time(event.cfp_closes_at)) %>
+          <%= t('cfps.closes_on', date: cfp_deadline(event)) %>
+          <%= viewer_time_hint(event, :cfp_closes_at, css: 'block text-xs arc-text-faint mt-1') %>
         <% else %>
-          <%= t('cfps.opens_on', date: cfp_time(event.cfp_opens_at)) %>
+          <%= t('cfps.opens_on', date: cfp_deadline(event, :cfp_opens_at)) %>
         <% end %>
       </p>
     <% else %>
       <p class="text-sm arc-text-faint">
-        <i class="fa-regular fa-clock mr-1"></i><%= event.start_datetime.strftime('%I:%M %p %Z') %>
+        <i class="fa-regular fa-clock mr-1"></i><%= event_time(event, :start_datetime, :time_zone) %>
+        <%= viewer_time_hint(event, :start_datetime, css: 'block text-xs mt-1') %>
       </p>
     <% end %>
   </div>

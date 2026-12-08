@@ -21,7 +21,9 @@ module ArcPlatform
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    # config.time_zone = "Central Time (US & Canada)"
+    # Most members are in East Africa: "today", "this week" and timestamps not
+    # tied to an event use Nairobi time. Event times use each event's own zone.
+    config.time_zone = 'Africa/Nairobi'
     # config.eager_load_paths << Rails.root.join("extras")
     
     # Set default locale to English

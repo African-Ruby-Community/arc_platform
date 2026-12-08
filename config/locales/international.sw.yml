@@ -1,5 +1,7 @@
 sw:
   events:
+    time:
+      your_time: "Saa yako: %{time}"
     organizer:
       arc: "African Ruby Community"
     form:

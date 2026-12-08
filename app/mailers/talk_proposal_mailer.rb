@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class TalkProposalMailer < ApplicationMailer
-  helper :talk_proposals, :sharing
+  helper :talk_proposals, :sharing, :event_times
 
   # Confirmation to the speaker after submitting a proposal
   def submitted

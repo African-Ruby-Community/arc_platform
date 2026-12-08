@@ -30,12 +30,12 @@
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     <div class="form-control">
       <%= form.label :start_datetime, t('events.form.start_datetime'), class: "label" %>
-      <%= form.datetime_local_field :start_datetime, class: "input input-bordered w-full" %>
+      <%= form.datetime_local_field :start_datetime, value: event_local(event, :start_datetime)&.strftime('%Y-%m-%dT%H:%M'), class: "input input-bordered w-full" %>
     </div>
 
     <div class="form-control">
       <%= form.label :end_datetime, t('events.form.end_datetime'), class: "label" %>
-      <%= form.datetime_local_field :end_datetime, class: "input input-bordered w-full" %>
+      <%= form.datetime_local_field :end_datetime, value: event_local(event, :end_datetime)&.strftime('%Y-%m-%dT%H:%M'), class: "input input-bordered w-full" %>
     </div>
   </div>
 
@@ -144,11 +144,11 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="form-control">
         <%= form.label :cfp_opens_at, t('events.form.cfp_opens_at'), class: "label" %>
-        <%= form.datetime_local_field :cfp_opens_at, class: "input input-bordered w-full" %>
+        <%= form.datetime_local_field :cfp_opens_at, value: event_local(event, :cfp_opens_at)&.strftime('%Y-%m-%dT%H:%M'), class: "input input-bordered w-full" %>
       </div>
       <div class="form-control">
         <%= form.label :cfp_closes_at, t('events.form.cfp_closes_at'), class: "label" %>
-        <%= form.datetime_local_field :cfp_closes_at, class: "input input-bordered w-full" %>
+        <%= form.datetime_local_field :cfp_closes_at, value: event_local(event, :cfp_closes_at)&.strftime('%Y-%m-%dT%H:%M'), class: "input input-bordered w-full" %>
       </div>
     </div>
     <div class="form-control mt-4">

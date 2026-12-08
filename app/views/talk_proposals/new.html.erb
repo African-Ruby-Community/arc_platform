@@ -3,7 +3,7 @@
 <div class="max-w-3xl mx-auto px-4 py-12 sm:px-6">
   <p class="text-sm text-gray-500 mb-1"><%= link_to @event.title, event_path(@event), class: 'link' %></p>
   <h1 class="text-3xl font-extrabold mb-2"><%= t('talk_proposals.new.title') %></h1>
-  <p class="text-gray-600 mb-6"><%= t('talk_proposals.cfp.closes', date: cfp_time(@event.cfp_closes_at)) %></p>
+  <p class="text-gray-600 mb-6"><%= t('talk_proposals.cfp.closes', date: cfp_deadline(@event)) %></p>
 
   <% if @event.cfp_description.present? %>
     <div class="prose max-w-none bg-gray-50 rounded-xl p-5 mb-8 text-gray-700">
