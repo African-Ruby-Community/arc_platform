@@ -50,14 +50,19 @@
     <div class="prose max-w-none text-gray-700"><%= simple_format(@proposal.speaker_bio) %></div>
   </section>
 
-  <% if can?(:update, @proposal) %>
+  <% if @proposal.submitted? && !can?(:update, @proposal) %>
+    <p class="text-sm text-gray-500 mb-3"><%= t('talk_proposals.show.locked') %></p>
+  <% end %>
+  <% if can?(:update, @proposal) || can?(:withdraw, @proposal) %>
     <div class="flex flex-wrap gap-3">
-      <%= link_to t('talk_proposals.show.edit'), edit_talk_proposal_path(@proposal), class: 'btn btn-outline' %>
-      <%= button_to t('talk_proposals.show.withdraw'), withdraw_talk_proposal_path(@proposal), method: :patch,
-                    class: 'btn btn-ghost text-red-600',
-                    form: { data: { turbo_confirm: t('talk_proposals.show.withdraw_confirm') } } %>
+      <% if can?(:update, @proposal) %>
+        <%= link_to t('talk_proposals.show.edit'), edit_talk_proposal_path(@proposal), class: 'btn btn-outline' %>
+      <% end %>
+      <% if can?(:withdraw, @proposal) %>
+        <%= button_to t('talk_proposals.show.withdraw'), withdraw_talk_proposal_path(@proposal), method: :patch,
+                      class: 'btn btn-ghost text-red-600', form: { id: 'withdraw-proposal',
+                      data: { turbo_confirm: t(@proposal.accepted? ? 'talk_proposals.show.withdraw_accepted_confirm' : 'talk_proposals.show.withdraw_confirm') } } %>
+      <% end %>
     </div>
-  <% elsif @proposal.submitted? %>
-    <p class="text-sm text-gray-500"><%= t('talk_proposals.show.locked') %></p>
   <% end %>
 </div>

@@ -98,7 +98,7 @@ class ProposalReviewsControllerTest < ActionDispatch::IntegrationTest
   test 'accepting records the decision, emails the speaker and creates a Speaker' do
     sign_in @reviewer
 
-    assert_enqueued_emails 1 do
+    assert_emails 1 do
       assert_difference('@event.speakers.count', 1) do
         patch event_review_path(@event, @proposal),
               params: { review: { decision: 'accepted', decision_note: 'See you there!' } }
@@ -144,7 +144,7 @@ class ProposalReviewsControllerTest < ActionDispatch::IntegrationTest
     sign_in @reviewer
 
     %w[under_review rejected].each do |decision|
-      assert_enqueued_emails 1 do
+      assert_emails 1 do
         patch event_review_path(@event, @proposal), params: { review: { decision: decision } }
       end
       assert_equal decision, @proposal.reload.status

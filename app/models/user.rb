@@ -61,6 +61,10 @@ class User < ApplicationRecord
   # Callbacks
   before_save :clear_generated_password_flag
   before_create :set_defaults # Set model defaults before create
+  # Speaker slots on events still to come go with the account; past ones stay
+  # (as a name, no longer linked to the user). Prepended: runs before the
+  # associations above nullify them.
+  before_destroy -> { speakers.joins(:event).merge(Event.upcoming).destroy_all }, prepend: true
 
   # Enums
   enum :role, { member: 0, chapter_admin: 1, organization_admin: 2 }

@@ -57,8 +57,8 @@ class Ability
   private
 
   # Any signed-in user can submit to an open CFP, no chapter needed. Speakers see
-  # only their own proposals, and can edit or withdraw them while still
-  # submitted and the CFP is open.
+  # only their own proposals. They edit while still submitted and the CFP is
+  # open, and can withdraw (even once accepted) until the event starts.
   #
   # Reviewers: admins of the event's chapter review meetup and workshop proposals.
   # Conference proposals are reviewed by organization admins only (via :manage).
@@ -73,8 +73,11 @@ class Ability
       proposal.user_id == user.id && proposal.event&.cfp_open?
     end
     can :read, TalkProposal, user_id: user.id
-    can %i[update withdraw], TalkProposal do |proposal|
+    can :update, TalkProposal do |proposal|
       proposal.user_id == user.id && proposal.editable?
+    end
+    can :withdraw, TalkProposal do |proposal|
+      proposal.user_id == user.id && proposal.withdrawable?
     end
   end
 end

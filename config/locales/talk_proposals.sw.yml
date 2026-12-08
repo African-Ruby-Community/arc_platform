@@ -48,7 +48,8 @@ sw:
       edit: "Hariri"
       withdraw: "Ondoa"
       withdraw_confirm: "Ondoa pendekezo hili? Hatua hii haiwezi kutenduliwa."
-      locked: "Mwito wa mapendekezo umefungwa, kwa hivyo pendekezo hili haliwezi kubadilishwa tena."
+      withdraw_accepted_confirm: "Ondoa mada yako iliyokubaliwa? Utaondolewa kwenye orodha ya wazungumzaji. Hili haliwezi kutenduliwa."
+      locked: "Mwito wa mapendekezo umefungwa, kwa hivyo pendekezo hili haliwezi kuhaririwa tena."
       decision_note: "Ujumbe kutoka kwa waandaaji"
     statuses:
       submitted: "Limetumwa"
@@ -109,7 +110,7 @@ sw:
       heading: "Pendekezo limepokelewa"
       greeting: "Habari %{name},"
       body: "Asante kwa kupendekeza \"%{title}\" kwa %{event}."
-      next_steps: "Unaweza kulihariri au kuliondoa hadi mwito wa mapendekezo ufungwe tarehe %{date}. Tutakutumia barua pepe waandaaji watakapoamua."
+      next_steps: "Unaweza kulihariri hadi mwito wa mapendekezo ufungwe tarehe %{date}, na kuliondoa hadi tukio lianze. Tutakutumia barua pepe waandaaji watakapoamua."
       view: "Tazama pendekezo lako"
     status_changed:
       subject: "%{title}: %{status}"

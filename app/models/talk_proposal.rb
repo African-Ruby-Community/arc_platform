@@ -46,8 +46,15 @@ class TalkProposal < ApplicationRecord
   end
 
   # The speaker can still change or withdraw it
+  # Speakers edit while the proposal is submitted and the CFP is open
   def editable?
     submitted? && event.cfp_open?
+  end
+
+  # Speakers can pull out (also once accepted or under review) until the event starts
+  WITHDRAWABLE_STATUSES = %w[submitted under_review accepted].freeze
+  def withdrawable?
+    WITHDRAWABLE_STATUSES.include?(status) && event.start_datetime > Time.current
   end
 
   def withdraw!
@@ -67,13 +74,15 @@ class TalkProposal < ApplicationRecord
   # removes it. Decisions can be changed; each one notifies the speaker.
   def decide!(decision, note: nil)
     raise ArgumentError, "unknown decision #{decision.inspect}" unless DECISIONS.include?(decision)
+    # Same decision again (double click, resubmitted form): no second email
+    return if status == decision && decision_note == note.presence
 
     transaction do
       update!(status: decision, decision_note: note.presence, decided_at: Time.current)
       decision == 'accepted' ? sync_speaker! : speaker&.destroy!
     end
 
-    TalkProposalMailer.with(proposal: self).status_changed.deliver_later
+    TalkProposalMailer.deliver_safely(TalkProposalMailer.with(proposal: self).status_changed)
   end
 
   # Bio from the speaker's most recent proposal, to prefill the next one

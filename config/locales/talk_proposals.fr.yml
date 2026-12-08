@@ -48,6 +48,7 @@ fr:
       edit: "Modifier"
       withdraw: "Retirer"
       withdraw_confirm: "Retirer cette proposition ? Cette action est définitive."
+      withdraw_accepted_confirm: "Retirer votre intervention acceptée ? Vous serez retiré·e de la liste des intervenants. Cette action est irréversible."
       locked: "L'appel à propositions est clos : cette proposition ne peut plus être modifiée."
       decision_note: "Message des organisateurs"
     statuses:
@@ -109,7 +110,7 @@ fr:
       heading: "Proposition reçue"
       greeting: "Bonjour %{name},"
       body: "Merci d'avoir proposé « %{title} » pour %{event}."
-      next_steps: "Vous pouvez la modifier ou la retirer jusqu'à la clôture de l'appel le %{date}. Nous vous écrirons quand les organisateurs auront décidé."
+      next_steps: "Vous pouvez la modifier jusqu'à la clôture de l'appel le %{date}, et la retirer jusqu'au début de l'événement. Nous vous écrirons quand les organisateurs auront décidé."
       view: "Voir votre proposition"
     status_changed:
       subject: "%{title} : %{status}"

@@ -3,6 +3,8 @@
 require 'test_helper'
 
 class TalkProposalTest < ActiveSupport::TestCase
+  include ActionMailer::TestHelper
+
   setup do
     @event = open_cfp_event
     @user = create_test_user(email: 'speaker@example.com')
@@ -87,5 +89,46 @@ class TalkProposalTest < ActiveSupport::TestCase
   test 'decide! rejects unknown decisions' do
     proposal = create_proposal(event: @event, user: @user)
     assert_raises(ArgumentError) { proposal.decide!('withdrawn') }
+  end
+
+  test 'withdrawable while submitted, under review or accepted, until the event starts' do
+    proposal = create_proposal(event: @event, user: @user)
+    travel_to(@event.cfp_closes_at + 1.minute) do
+      assert_not proposal.editable?
+      assert proposal.withdrawable?, 'CFP closed is not a reason to stay'
+
+      %w[under_review accepted].each do |status|
+        proposal.update!(status: status)
+        assert proposal.withdrawable?, status
+      end
+      proposal.update!(status: 'rejected')
+      assert_not proposal.withdrawable?
+    end
+
+    proposal.update!(status: 'accepted')
+    travel_to(@event.start_datetime + 1.minute) { assert_not proposal.withdrawable? }
+  end
+
+  test 'decide! with the same decision again sends no second email' do
+    proposal = create_proposal(event: @event, user: @user)
+
+    assert_emails(1) { proposal.decide!('accepted', note: 'Welcome') }
+    assert_emails(0) { proposal.decide!('accepted', note: 'Welcome') }
+    assert_emails(1) { proposal.decide!('accepted', note: 'Welcome, see you there') }
+  end
+
+  test 'deleting an account removes its speaker slots on upcoming events only' do
+    upcoming = create_proposal(event: @event, user: @user)
+    upcoming.decide!('accepted')
+    past_event = open_cfp_event
+    past = create_proposal(event: past_event, user: @user)
+    past.decide!('accepted')
+    past_event.update_columns(start_datetime: 2.months.ago, end_datetime: 2.months.ago + 3.hours) # rubocop:disable Rails/SkipsModelValidations
+
+    @user.destroy!
+
+    assert_not Speaker.exists?(event_id: @event.id), 'upcoming slot removed'
+    past_speaker = Speaker.find_by!(event_id: past_event.id)
+    assert_nil past_speaker.user_id
   end
 end

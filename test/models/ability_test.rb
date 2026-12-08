@@ -93,7 +93,12 @@ class AbilityTest < ActiveSupport::TestCase
     travel_to(proposal.event.cfp_closes_at + 1.minute) do
       assert Ability.new(speaker).cannot?(:update, proposal)
       assert Ability.new(speaker).can?(:read, proposal)
+      assert Ability.new(speaker).can?(:withdraw, proposal), 'can still pull out after the CFP closes'
     end
+
+    proposal.update!(status: 'accepted')
+    assert Ability.new(speaker).cannot?(:update, proposal)
+    assert Ability.new(speaker).can?(:withdraw, proposal)
 
     proposal.withdraw!
     assert Ability.new(speaker).cannot?(:withdraw, proposal)
