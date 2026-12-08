@@ -43,19 +43,29 @@
     <%# Registration form %>
     <%= simple_form_for(resource, as: resource_name,
                         url: registration_path(resource_name),
-                        html: {
-                          data: { controller: "bot-detection", bot_detection_target: "form" },
-                          class: 'space-y-4'
-                        }) do |f| %>
+                        html: { class: 'space-y-4' }) do |f| %>
 
+      <% github_info = session.dig('devise.github_data', 'info') || {} %>
       <% oauth_user = session['devise.github_data'].present? %>
+
+      <% if oauth_user %>
+        <div class="flex items-start gap-3 p-4 bg-green-50 border border-green-200 rounded-xl">
+          <i class="fa-solid fa-circle-check text-green-500 mt-0.5 flex-shrink-0"></i>
+          <span class="text-green-700 text-sm font-medium">
+            <%= t('devise.views.registrations.new.github_notice', username: github_info['nickname'].presence || resource.name) %>
+            <% if github_info['email'].blank? %>
+              <%= t('devise.views.registrations.new.github_email_needed') %>
+            <% end %>
+          </span>
+        </div>
+      <% end %>
 
       <div>
         <label class="block text-sm font-semibold arc-text-base mb-1.5"><%= t('devise.views.registrations.new.email_label') %></label>
         <%= f.input :email,
                     placeholder: t('devise.views.registrations.new.email_placeholder'),
                     label: false, wrapper: false,
-                    input_html: { class: 'arc-input w-full', autocomplete: 'email', readonly: oauth_user } %>
+                    input_html: { class: 'arc-input w-full', autocomplete: 'email' } %>
       </div>
 
       <div>
@@ -63,16 +73,7 @@
         <%= f.input :name,
                     placeholder: t('devise.views.registrations.new.name_placeholder'),
                     label: false, wrapper: false,
-                    input_html: { class: 'arc-input w-full', autocomplete: 'name', readonly: oauth_user } %>
-      </div>
-
-      <div>
-        <label class="block text-sm font-semibold arc-text-base mb-1.5"><%= t('devise.views.registrations.new.phone_number_label') %></label>
-        <p class="arc-text-faint text-xs mb-1.5"><%= t('devise.views.registrations.new.phone_number_hint') %></p>
-        <%= f.input :phone_number,
-                    placeholder: t('devise.views.registrations.new.phone_number_placeholder'),
-                    label: false, wrapper: false,
-                    input_html: { class: 'arc-input w-full', autocomplete: 'phone_number' } %>
+                    input_html: { class: 'arc-input w-full', autocomplete: 'name' } %>
       </div>
 
       <div>
@@ -83,19 +84,6 @@
                          include_blank: false,
                          class: "arc-input w-full appearance-none pr-10" %>
           <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 arc-text-faint text-xs pointer-events-none"></i>
-        </div>
-      </div>
-
-      <div>
-        <label class="block text-sm font-semibold arc-text-base mb-1.5"><%= t('devise.views.registrations.new.github_username_label') %></label>
-        <% hint = oauth_user ? "Automatically filled from GitHub" : t('devise.views.registrations.new.github_username_hint') %>
-        <p class="arc-text-faint text-xs mb-1.5"><%= hint %></p>
-        <div class="relative">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 arc-text-faint text-sm pointer-events-none">@</span>
-          <%= f.input :github_username,
-                      placeholder: t('devise.views.registrations.new.github_username_placeholder'),
-                      label: false, wrapper: false,
-                      input_html: { class: 'arc-input w-full pl-8', autocomplete: 'github_username', readonly: oauth_user } %>
         </div>
       </div>
 
@@ -114,11 +102,6 @@
                       placeholder: t('devise.views.registrations.new.password_confirmation_placeholder'),
                       label: false, wrapper: false,
                       input_html: { class: 'arc-input w-full' } %>
-        </div>
-      <% else %>
-        <div class="flex items-start gap-3 p-4 bg-green-50 border border-green-200 rounded-xl">
-          <i class="fa-solid fa-circle-check text-green-500 mt-0.5 flex-shrink-0"></i>
-          <span class="text-green-700 text-sm font-medium">You're signing up with GitHub. No password needed.</span>
         </div>
       <% end %>
 

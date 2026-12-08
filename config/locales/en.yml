@@ -90,6 +90,13 @@ en:
     errors:
       registration_failed: 'Please complete the Turnstile challenge to create an account.'
       login_failed: 'Please complete the Turnstile challenge to sign in.'
+    client:
+      load_failed: "Verification couldn't load. Disable content blockers or reload the page."
+      expired: "Verification expired. Please complete it again."
+      error: "Verification failed. Please try again or reload the page."
+  rate_limit:
+    title: "Too many attempts"
+    message: "Too many requests came from your network. Please wait a few minutes and try again."
   
   # Landing page translations
   landing:

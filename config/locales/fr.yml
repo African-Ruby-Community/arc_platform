@@ -89,6 +89,13 @@ fr:
     errors:
       registration_failed: 'Veuillez compléter le défi Turnstile pour créer un compte.'
       login_failed: 'Veuillez compléter le défi Turnstile pour vous connecter.'
+    client:
+      load_failed: "La vérification n'a pas pu se charger. Désactivez les bloqueurs de contenu ou rechargez la page."
+      expired: "La vérification a expiré. Veuillez la refaire."
+      error: "La vérification a échoué. Réessayez ou rechargez la page."
+  rate_limit:
+    title: "Trop de tentatives"
+    message: "Trop de requêtes proviennent de votre réseau. Veuillez patienter quelques minutes puis réessayer."
   
   # Landing page translations
   landing:

@@ -35,8 +35,10 @@ class Rack::Attack
   end
 
   ### Prevent Registration Spam ###
-  # Throttle POST requests to /users by IP address
-  throttle('registrations/ip', limit: 3, period: 1.hour) do |req|
+  # Throttle POST requests to /users by IP address. Kept generous: at meetups and
+  # conferences everyone signs up from the venue Wi-Fi behind one public IP, and
+  # Turnstile already stops bots.
+  throttle('registrations/ip', limit: 20, period: 1.hour) do |req|
     if req.path == '/users' && req.post?
       req.ip
     end
@@ -60,10 +62,18 @@ class Rack::Attack
   end
 
   ### Custom Throttle Response ###
-  self.throttled_responder = lambda do |env|
-    [ 429,  # status
-      { 'Content-Type' => 'text/html' },
-      ["<html><body><h1>Too many requests</h1><p>Please try again later.</p></body></html>"]
-    ]
+  # Friendly, translated page instead of a bare HTML string.
+  self.throttled_responder = lambda do |request|
+    locale = [request.params['locale'], request.env['HTTP_ACCEPT_LANGUAGE'].to_s[0, 2]]
+             .find { |l| l.present? && I18n.available_locales.include?(l.to_sym) } || I18n.default_locale
+    body = I18n.with_locale(locale) do
+      ApplicationController.render(template: 'errors/too_many_requests', layout: false)
+    end
+    match_data = request.env['rack.attack.match_data'] || {}
+    retry_after = match_data[:period].to_i - (Time.now.to_i % match_data[:period].to_i) if match_data[:period]
+
+    headers = { 'Content-Type' => 'text/html; charset=utf-8' }
+    headers['Retry-After'] = retry_after.to_s if retry_after
+    [429, headers, [body]]
   end
 end

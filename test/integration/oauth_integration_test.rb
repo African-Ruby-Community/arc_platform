@@ -18,7 +18,7 @@ class OauthIntegrationTest < ActionDispatch::IntegrationTest
 
     # Check that the GitHub OAuth button is present
     assert_select 'a[href=?]', user_github_omniauth_authorize_path
-    assert_match 'Sign up with GitHub', response.body
+    assert_match I18n.t('devise.views.shared.links.github_sign_up'), response.body
   end
 
   test 'registration page handles OAuth users differently' do

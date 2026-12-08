@@ -13,6 +13,8 @@ sw:
       registrations:
         new:
           title: "Unda akaunti"
+          github_notice: "Unajisajili kwa GitHub kama @%{username}. Hakuna nywila inayohitajika."
+          github_email_needed: "GitHub haikushiriki anwani yako ya barua pepe, tafadhali weka moja. Tutakutumia kiungo cha uthibitisho."
           email_label: "Barua pepe"
           email_placeholder: "Ingiza anwani ya barua pepe"
           name_label: "Jina kamili"
@@ -29,6 +31,8 @@ sw:
           password_confirmation_label: "Thibitisha Nywila"
           password_confirmation_placeholder: "Thibitisha Nywila"
           submit_button: "Unda Akaunti"
+        edit:
+          current_password_hint: "Inahitajika tu unapobadilisha barua pepe au nywila yako"
       passwords:
         new:
           title: "Umesahau nywila yako?"
@@ -59,10 +63,10 @@ sw:
           sign_in_with: "Ingia kwa %{provider}"
           or_divider: "au"
           github_sign_in: "Ingia kwa GitHub"
-          github_sign_up: "Jisajili kwa GitHub"
+          github_sign_up: "Endelea na GitHub"
     confirmations:
       confirmed: "Anwani yako ya barua pepe imethibitishwa kwa ufanisi."
-      send_instructions: "Utapokea barua pepe yenye maagizo ya jinsi ya kuthibitisha anwani yako ya barua pepe katika dakika chache."
+      send_instructions: "Utapokea barua pepe yenye maagizo ya jinsi ya kuthibitisha anwani yako ya barua pepe katika dakika chache. Kumbuka kuangalia folda ya barua taka."
       send_paranoid_instructions: "Ikiwa anwani yako ya barua pepe ipo katika hifadhidata yetu, utapokea barua pepe yenye maagizo ya jinsi ya kuthibitisha anwani yako ya barua pepe katika dakika chache."
     failure:
       already_authenticated: "Tayari umeingia."
@@ -88,6 +92,8 @@ sw:
     omniauth_callbacks:
       failure: "Haikuweza kukuthibitisha kutoka %{kind} kwa sababu \"%{reason}\"."
       success: "Imethibitishwa kwa ufanisi kutoka akaunti ya %{kind}."
+      github_email_missing: "GitHub haikushiriki anwani yako ya barua pepe. Weka moja hapa chini ili kukamilisha usajili."
+      github_signup_incomplete: "Hatukuweza kukamilisha kuunda akaunti yako kutoka GitHub. Angalia maelezo hapa chini na ujaribu tena."
     passwords:
       message: "Tutatuma kiungo cha kuweka upya nenosiri lako ✉️"
       no_token: "Huwezi kufikia ukurasa huu bila kutoka barua pepe ya kuweka upya nywila. Ikiwa unakuja kutoka barua pepe ya kuweka upya nywila, tafadhali hakikisha umetumia URL kamili iliyotolewa."
@@ -100,7 +106,7 @@ sw:
       signed_up: "Karibu! Umejisajili kwa ufanisi."
       signed_up_but_inactive: "Umejisajili kwa ufanisi. Hata hivyo, hatukuweza kukuingia kwa sababu akaunti yako bado haijaamilishwa."
       signed_up_but_locked: "Umejisajili kwa ufanisi. Hata hivyo, hatukuweza kukuingia kwa sababu akaunti yako imefungwa."
-      signed_up_but_unconfirmed: "Ujumbe wenye kiungo cha uthibitisho umetumwa kwa anwani yako ya barua pepe. Tafadhali fuata kiungo ili kuamilisha akaunti yako."
+      signed_up_but_unconfirmed: "Karibu kumaliza! Tumetuma kiungo cha uthibitisho kwa barua pepe yako. Kifungue ili kuamilisha akaunti yako. Hukioni baada ya dakika chache? Angalia folda ya barua taka, au omba kiungo kipya hapa chini."
       update_needs_confirmation: "Umesasisha akaunti yako kwa ufanisi, lakini tunahitaji kuthibitisha anwani yako mpya ya barua pepe. Tafadhali angalia barua pepe yako na fuata kiungo cha uthibitisho ili kuthibitisha anwani yako mpya ya barua pepe."
       updated: "Akaunti yako imesasishwa kwa ufanisi."
       updated_but_not_signed_in: "Akaunti yako imesasishwa kwa ufanisi, lakini kwa kuwa nywila yako imebadilishwa, unahitaji kuingia tena."

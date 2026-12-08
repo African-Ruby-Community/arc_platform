@@ -114,4 +114,35 @@ class UserTest < ActiveSupport::TestCase
     assert_equal existing_user.id, user.id, 'Should return existing user'
     assert_equal existing_user.email, user.email
   end
+
+  test 'from_omniauth returns an unsaved user when GitHub shares no email' do
+    auth_data = OpenStruct.new(info: OpenStruct.new(email: nil, name: 'Private', nickname: 'private'))
+
+    assert_no_difference 'User.count' do
+      user = User.from_omniauth(auth_data)
+      assert_not user.persisted?
+      assert_equal 'Private', user.name
+    end
+  end
+
+  test 'from_omniauth marks the generated password' do
+    auth_data = OpenStruct.new(info: OpenStruct.new(email: 'gen@example.com', name: 'Gen', nickname: 'gen'))
+
+    assert User.from_omniauth(auth_data).generated_password?
+  end
+
+  test 'deleting a user removes their chapter memberships' do
+    user = users(:member)
+
+    assert_difference 'UsersChapter.count', -user.users_chapters.count do
+      user.destroy!
+    end
+  end
+
+  test 'mail delivery failure does not break sign up' do
+    ActionMailer::MessageDelivery.any_instance.stubs(:deliver_now).raises(StandardError, 'Brevo down')
+
+    user = User.create!(email: 'nomail@example.com', name: 'No Mail', password: 'password123')
+    assert user.persisted?
+  end
 end

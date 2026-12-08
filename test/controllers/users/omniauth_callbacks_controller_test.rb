@@ -93,7 +93,7 @@ module Users
       assert_response :redirect
       assert_redirected_to new_user_registration_url
       follow_redirect!
-      assert_match 'There was an error creating your account', response.body
+      assert_match CGI.escapeHTML(I18n.t('devise.omniauth_callbacks.github_email_missing')), response.body
     end
   end
 end

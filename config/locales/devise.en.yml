@@ -15,6 +15,8 @@ en:
       registrations:
         new:
           title: "Create an account"
+          github_notice: "You are signing up with GitHub as @%{username}. No password needed."
+          github_email_needed: "GitHub did not share your email address, so please enter one. We will send you a confirmation link."
 
           email_label: "Email"
           email_placeholder: "Enter email address"
@@ -32,6 +34,8 @@ en:
           password_confirmation_label: "Confirm Password"
           password_confirmation_placeholder: "Confirm Password"
           submit_button: "Create Account"
+        edit:
+          current_password_hint: "Only needed when changing your email or password"
       passwords:
         new:
           title: "Forgot your password?"
@@ -62,10 +66,10 @@ en:
           sign_in_with: "Sign in with %{provider}"
           or_divider: "or"
           github_sign_in: "Sign in with GitHub"
-          github_sign_up: "Sign up with GitHub"
+          github_sign_up: "Continue with GitHub"
     confirmations:
       confirmed: "Your email address has been successfully confirmed."
-      send_instructions: "You will receive an email with instructions for how to confirm your email address in a few minutes."
+      send_instructions: "You will receive an email with instructions for how to confirm your email address in a few minutes. Remember to check your spam folder."
       send_paranoid_instructions: "If your email address exists in our database, you will receive an email with instructions for how to confirm your email address in a few minutes."
     failure:
       already_authenticated: "You are already signed in."
@@ -91,6 +95,8 @@ en:
     omniauth_callbacks:
       failure: "Could not authenticate you from %{kind} because \"%{reason}\"."
       success: "Successfully authenticated from %{kind} account."
+      github_email_missing: "GitHub did not share your email address. Enter one below to finish signing up."
+      github_signup_incomplete: "We could not finish creating your account from GitHub. Check the details below and try again."
     passwords:
       message: "We'll send you a link to reset your password ✉️"
       no_token: "You can't access this page without coming from a password reset email. If you do come from a password reset email, please make sure you used the full URL provided."
@@ -103,7 +109,7 @@ en:
       signed_up: "Welcome! You have signed up successfully."
       signed_up_but_inactive: "You have signed up successfully. However, we could not sign you in because your account is not yet activated."
       signed_up_but_locked: "You have signed up successfully. However, we could not sign you in because your account is locked."
-      signed_up_but_unconfirmed: "A message with a confirmation link has been sent to your email address. Please follow the link to activate your account."
+      signed_up_but_unconfirmed: "Almost there! We sent a confirmation link to your email address. Open it to activate your account. Not there after a few minutes? Check your spam folder, or request a new link below."
       update_needs_confirmation: "You updated your account successfully, but we need to verify your new email address. Please check your email and follow the confirmation link to confirm your new email address."
       updated: "Your account has been updated successfully."
       updated_but_not_signed_in: "Your account has been updated successfully, but since your password was changed, you need to sign in again."
