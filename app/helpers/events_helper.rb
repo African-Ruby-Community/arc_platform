@@ -44,14 +44,35 @@ module EventsHelper
   end
 
   # Short plain-text summary for meta descriptions and link previews
+  # Plain text summary for meta tags and structured data. Descriptions are
+  # stored as HTML: keep a space between blocks ("<h2>A</h2><p>B</p>" is
+  # "A B", not "AB") and decode entities, so the meta tag escapes text once.
   def event_summary(event, length: 160)
-    text = strip_tags(event.description.to_s).squish
+    text = plain_text(event.description)
     text = t('seo.event_fallback', event: event.title, organizer: event.organizer_name) if text.blank?
-    truncate(text, length: length, separator: ' ')
+    # String#truncate, not the truncate helper: the result is plain text that
+    # content_for and the SEO partial escape exactly once
+    text.truncate(length, separator: ' ')
   end
 
+  BLOCK_TAGS = %r{</?(?:p|div|h[1-6]|li|ul|ol|br|blockquote|pre|tr|td|th|section|article|figure|figcaption)\b[^>]*>}i
+
+  def plain_text(html)
+    CGI.unescapeHTML(strip_tags(html.to_s.gsub(BLOCK_TAGS, ' '))).squish
+  end
+
+  # Absolute URL: link previews (WhatsApp, LinkedIn, X...) and search engines
+  # ignore image paths without the host
   def event_image_url(event)
-    event.image.attached? ? url_for(event.image) : image_url('conference.jpg')
+    event.image.attached? ? rails_blob_url(event.image) : image_url('conference.jpg')
+  end
+
+  # Width and height of the uploaded image, when known, so platforms can lay
+  # out the preview before downloading the image
+  def event_image_size(event)
+    return {} unless event.image.attached?
+
+    event.image.blob.metadata.slice('width', 'height').compact
   end
 
   # schema.org Event structured data, so search engines can show the event
