@@ -1,0 +1,25 @@
+fr:
+  navigation:
+    review_talks: "Évaluer les présentations"
+  review_inbox:
+    title: "Évaluer les présentations"
+    subtitle: "Tous les événements dont vous évaluez les propositions. Les événements avec de nouvelles propositions apparaissent en premier."
+    international: "International"
+    empty: "Aucune proposition à évaluer pour le moment."
+    new:
+      one: "%{count} nouvelle"
+      other: "%{count} nouvelles"
+    filters:
+      all_types: "Tous les types"
+      event_type: "Type d'événement"
+      cfp_label: "Appel à propositions"
+      include_past: "Inclure les événements passés"
+      cfp:
+        open: "Appels ouverts"
+        closed: "Appels clos"
+        all: "Tous les appels"
+    cfp:
+      open_until: "Appel ouvert jusqu'au %{date}"
+      opens: "Ouverture de l'appel le %{date}"
+      closed: "Appel clos"
+      none: "Pas d'appel à propositions"

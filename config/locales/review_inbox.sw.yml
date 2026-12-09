@@ -1,0 +1,25 @@
+sw:
+  navigation:
+    review_talks: "Kagua mawasilisho"
+  review_inbox:
+    title: "Kagua mawasilisho"
+    subtitle: "Matukio yote yenye mapendekezo ya mawasilisho unayoyakagua. Matukio yenye mapendekezo mapya huja kwanza."
+    international: "Kimataifa"
+    empty: "Bado hakuna mapendekezo ya kukagua."
+    new:
+      one: "%{count} jipya"
+      other: "%{count} mapya"
+    filters:
+      all_types: "Aina zote za matukio"
+      event_type: "Aina ya tukio"
+      cfp_label: "Wito wa mapendekezo"
+      include_past: "Jumuisha matukio yaliyopita"
+      cfp:
+        open: "Wito ulio wazi"
+        closed: "Wito uliofungwa"
+        all: "Wito wote"
+    cfp:
+      open_until: "Wito uko wazi hadi %{date}"
+      opens: "Wito utafunguliwa %{date}"
+      closed: "Wito umefungwa"
+      none: "Hakuna wito wa mapendekezo"

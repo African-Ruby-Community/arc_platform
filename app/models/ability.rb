@@ -64,15 +64,8 @@ class Ability
   # Any signed-in user can submit to an open CFP, no chapter needed. Speakers see
   # only their own proposals. They edit while still submitted and the CFP is
   # open, and can withdraw (even once accepted) until the event starts.
-  #
-  # Reviewers: admins of the event's chapter review meetup and workshop proposals.
-  # Conference proposals are reviewed by organization admins only (via :manage).
   def talk_proposal_abilities(user)
-    administered_chapter_ids = user.administered_chapter_ids
-    if administered_chapter_ids.any?
-      can %i[read review], TalkProposal,
-          event: { chapter_id: administered_chapter_ids, event_type: CHAPTER_REVIEWED_EVENT_TYPES }
-    end
+    reviewer_abilities(user)
 
     can :create, TalkProposal do |proposal|
       proposal.user_id == user.id && proposal.event&.cfp_open?
@@ -84,5 +77,17 @@ class Ability
     can :withdraw, TalkProposal do |proposal|
       proposal.user_id == user.id && proposal.withdrawable?
     end
+  end
+
+  # Reviewers: admins of the event's chapter review meetup and workshop proposals.
+  # Conference proposals are reviewed by organization admins only (via :manage).
+  def reviewer_abilities(user)
+    administered_chapter_ids = user.administered_chapter_ids
+    return if administered_chapter_ids.empty?
+
+    reviewed_events = { chapter_id: administered_chapter_ids, event_type: CHAPTER_REVIEWED_EVENT_TYPES }
+    can %i[read review], TalkProposal, event: reviewed_events
+    # The events whose proposals they review (the "Review talks" inbox)
+    can :review_proposals, Event, reviewed_events
   end
 end

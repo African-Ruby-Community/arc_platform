@@ -13,6 +13,9 @@ Rails.application.routes.draw do
     # Reviewers: /events/:event_id/proposals
     resources :reviews, controller: :proposal_reviews, path: 'proposals', only: %i[index show update]
   end
+  # Reviewers: every event with proposals to review
+  get 'proposals', to: 'review_inbox#index', as: :review_inbox
+
   # Member profiles: signed-in users only, public or private by member choice
   resources :members, only: %i[show], param: :slug
 
