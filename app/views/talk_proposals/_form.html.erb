@@ -52,6 +52,25 @@
                                      class: 'textarea textarea-bordered w-full' %>
   </div>
 
+  <%# Contact details: reviewers and the speaker only, never public %>
+  <fieldset class="rounded-xl border border-gray-200 p-4 space-y-4" id="contact-details">
+    <legend class="font-semibold px-1"><%= t('talk_proposals.form.contact_section') %></legend>
+    <p class="text-xs text-gray-500"><i class="fa-solid fa-lock mr-1"></i><%= t('talk_proposals.form.contact_privacy') %></p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="form-control">
+        <%= form.label :contact_email, t('talk_proposals.form.contact_email'), class: 'label font-semibold' %>
+        <%= form.email_field :contact_email, maxlength: TalkProposal::EMAIL_MAX, required: true, autocomplete: 'email',
+                                             class: 'input input-bordered w-full' %>
+      </div>
+      <div class="form-control">
+        <%= form.label :whatsapp_number, t('talk_proposals.form.whatsapp_number'), class: 'label font-semibold' %>
+        <%= form.telephone_field :whatsapp_number, autocomplete: 'tel', placeholder: '+254 712 345 678',
+                                                   aria: { describedby: 'whatsapp-hint' }, class: 'input input-bordered w-full' %>
+        <p class="text-xs text-gray-500 mt-1" id="whatsapp-hint"><%= t('talk_proposals.form.whatsapp_hint') %></p>
+      </div>
+    </div>
+  </fieldset>
+
   <div class="flex justify-end gap-3 pt-2">
     <%= link_to t('talk_proposals.form.cancel'), cancel_path, class: 'btn btn-ghost' %>
     <%= form.submit submit_label, class: 'btn btn-primary' %>

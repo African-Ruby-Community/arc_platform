@@ -131,4 +131,51 @@ class TalkProposalTest < ActiveSupport::TestCase
     past_speaker = Speaker.find_by!(event_id: past_event.id)
     assert_nil past_speaker.user_id
   end
+
+  # --- Contact details ---
+
+  test 'contact email is required and must be valid' do
+    proposal = open_cfp_event.talk_proposals.new(proposal_attributes(contact_email: '').merge(user: users(:member)))
+    assert_not proposal.valid?
+    assert proposal.errors.of_kind?(:contact_email, :blank)
+
+    proposal.contact_email = 'not-an-email'
+    assert_not proposal.valid?
+    assert proposal.errors.of_kind?(:contact_email, :invalid)
+
+    proposal.contact_email = '  Speaker@Example.COM '
+    assert proposal.valid?
+    assert_equal 'speaker@example.com', proposal.contact_email
+  end
+
+  test 'WhatsApp is optional, normalized, and needs the country code' do
+    proposal = open_cfp_event.talk_proposals.new(proposal_attributes.merge(user: users(:member)))
+    assert proposal.valid?
+    assert_nil proposal.whatsapp_number
+
+    proposal.whatsapp_number = '+254 712-345 (678)'
+    assert proposal.valid?
+    assert_equal '+254712345678', proposal.whatsapp_number
+    assert_equal 'https://wa.me/254712345678', proposal.whatsapp_url
+
+    proposal.whatsapp_number = '0712 345 678' # no country code
+    assert_not proposal.valid?
+    assert proposal.errors.of_kind?(:whatsapp_number, :invalid)
+
+    proposal.whatsapp_number = '   '
+    assert proposal.valid?
+    assert_nil proposal.whatsapp_number
+  end
+
+  test 'contact defaults come from the account, then from the last proposal' do
+    user = users(:member) # phone_number 2547111111111 (no +)
+    assert_equal({ contact_email: user.email, whatsapp_number: '+2547111111111' }, TalkProposal.contact_defaults_for(user))
+
+    user.update_columns(phone_number: '0711 111 111') # rubocop:disable Rails/SkipsModelValidations
+    assert_nil TalkProposal.contact_defaults_for(user)[:whatsapp_number], 'no guessing of country codes'
+
+    create_proposal(event: open_cfp_event, user: user, contact_email: 'talks@example.com', whatsapp_number: '+255700000000')
+    assert_equal({ contact_email: 'talks@example.com', whatsapp_number: '+255700000000' },
+                 TalkProposal.contact_defaults_for(user))
+  end
 end

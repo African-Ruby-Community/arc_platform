@@ -16,9 +16,11 @@ class TalkProposalsTest < ApplicationSystemTestCase
     select I18n.t('talk_proposals.levels.beginner'), from: I18n.t('talk_proposals.form.level')
     select I18n.t('talk_proposals.deliveries.online'), from: I18n.t('talk_proposals.form.delivery')
     fill_in I18n.t('talk_proposals.form.speaker_bio'), with: 'Rubyist.'
+    fill_in I18n.t('talk_proposals.form.whatsapp_number'), with: '+254 712 345 678'
     click_on I18n.t('talk_proposals.new.submit')
 
     assert_text I18n.t('talk_proposals.flash.submitted')
+    assert_text '+254712345678'
     assert_text I18n.t('talk_proposals.statuses.submitted')
 
     click_on I18n.t('talk_proposals.show.edit')

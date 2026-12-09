@@ -32,6 +32,11 @@ sw:
       delivery: "Jinsi ya kuwasilisha"
       speaker_bio: "Wasifu wa mzungumzaji"
       speaker_bio_hint: "Mistari michache kukuhusu. Itaonyeshwa hadharani mada yako ikikubaliwa."
+      contact_section: "Jinsi ya kukufikia"
+      contact_privacy: "Ni waandaaji wanaokagua pendekezo lako pekee wanaoweza kuona maelezo haya. Hayaonyeshwi hadharani kamwe."
+      contact_email: "Barua pepe ya mawasiliano"
+      whatsapp_number: "Nambari ya WhatsApp (si lazima)"
+      whatsapp_hint: "Weka msimbo wa nchi, k.m. +254 712 345 678"
       cancel: "Ghairi"
     new:
       title: "Pendekeza mada"
@@ -89,6 +94,8 @@ sw:
       none: "Hakuna mapendekezo yanayolingana na vichujio hivi."
     show:
       chapter: "Sura: %{chapter}"
+      contact: "Mawasiliano"
+      no_whatsapp: "Hakuna nambari ya WhatsApp"
       decision: "Uamuzi"
       note: "Ujumbe kwa mzungumzaji"
       note_hint: "Si lazima. Utajumuishwa kwenye barua pepe na kuonyeshwa kwenye pendekezo lake."
@@ -131,6 +138,8 @@ sw:
         level: "Kiwango"
         delivery: "Jinsi ya kuwasilisha"
         speaker_bio: "Wasifu wa mzungumzaji"
+        contact_email: "Barua pepe ya mawasiliano"
+        whatsapp_number: "Nambari ya WhatsApp"
       event:
         cfp_opens_at: "Kufunguliwa kwa mwito"
         cfp_closes_at: "Kufungwa kwa mwito"
@@ -140,6 +149,8 @@ sw:
           attributes:
             base:
               cfp_closed: "Mwito wa mapendekezo kwa tukio hili umefungwa"
+            whatsapp_number:
+              invalid: "lazima iwe na msimbo wa nchi, k.m. +254712345678"
         event:
           attributes:
             cfp_closes_at:

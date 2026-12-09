@@ -58,6 +58,22 @@
         <div class="text-sm text-gray-700"><%= simple_format(@proposal.speaker_bio) %></div>
       </section>
 
+      <section class="rounded-xl border border-gray-200 p-4 space-y-2 text-sm" id="speaker-contact">
+        <h2 class="font-bold"><%= t('proposal_reviews.show.contact') %></h2>
+        <p>
+          <i class="fa-regular fa-envelope mr-1"></i>
+          <%= mail_to @proposal.contact_email, @proposal.contact_email, class: 'link' %>
+        </p>
+        <p>
+          <i class="fa-brands fa-whatsapp mr-1"></i>
+          <% if @proposal.whatsapp_url %>
+            <%= link_to @proposal.whatsapp_number, @proposal.whatsapp_url, target: '_blank', rel: 'noopener', class: 'link' %>
+          <% else %>
+            <span class="text-gray-500"><%= t('proposal_reviews.show.no_whatsapp') %></span>
+          <% end %>
+        </p>
+      </section>
+
       <% if @proposal.reviewable? %>
         <section class="rounded-xl border border-gray-200 p-4" id="decision">
           <h2 class="font-bold mb-3"><%= t('proposal_reviews.show.decision') %></h2>

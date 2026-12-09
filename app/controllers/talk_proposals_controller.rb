@@ -23,7 +23,8 @@ class TalkProposalsController < ApplicationController
 
   # GET /events/:event_id/talk_proposals/new
   def new
-    @proposal = @event.talk_proposals.new(user: current_user, speaker_bio: TalkProposal.last_bio_for(current_user))
+    @proposal = @event.talk_proposals.new(user: current_user, speaker_bio: TalkProposal.last_bio_for(current_user),
+                                          **TalkProposal.contact_defaults_for(current_user))
     authorize! :create, @proposal
   end
 
@@ -80,6 +81,7 @@ class TalkProposalsController < ApplicationController
   end
 
   def proposal_params
-    params.expect(talk_proposal: %i[title abstract details format level speaker_bio delivery])
+    params.expect(talk_proposal: %i[title abstract details format level speaker_bio delivery
+                                    contact_email whatsapp_number])
   end
 end

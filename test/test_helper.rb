@@ -77,7 +77,7 @@ module TalkProposalTestHelpers
   def proposal_attributes(**attrs)
     { title: 'Ractors in production', abstract: 'What we learned running Ractors.',
       details: 'Outline: ...', format: 'talk', level: 'intermediate',
-      speaker_bio: 'Rubyist from Nairobi.', delivery: 'online' }.merge(attrs)
+      speaker_bio: 'Rubyist from Nairobi.', delivery: 'online', contact_email: 'speaker@example.com' }.merge(attrs)
   end
 
   def create_proposal(event:, user:, **attrs)

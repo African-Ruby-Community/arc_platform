@@ -15,6 +15,9 @@ class TalkProposal < ApplicationRecord
   DETAILS_MAX = 5_000
   BIO_MAX = 1_000
   NOTE_MAX = 2_000
+  EMAIL_MAX = 254
+  # International format: + then 8 to 15 digits, no leading zero
+  WHATSAPP_FORMAT = /\A\+[1-9]\d{7,14}\z/
 
   # Associations
   belongs_to :event
@@ -32,10 +35,17 @@ class TalkProposal < ApplicationRecord
   validates :delivery, inclusion: { in: DELIVERIES }
   validates :status, inclusion: { in: STATUSES }
   validates :decision_note, length: { maximum: NOTE_MAX }
+  validates :contact_email, presence: true, length: { maximum: EMAIL_MAX },
+                            format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }
+  validates :whatsapp_number, format: { with: WHATSAPP_FORMAT, allow_blank: true }
   validate :cfp_must_be_open, on: :create
 
   # Callbacks
   before_create -> { self.submitted_at ||= Time.current }
+
+  normalizes :contact_email, with: ->(email) { email.strip.downcase }
+  # Keep + and digits only: "+254 712-345 (678)" -> "+254712345678"
+  normalizes :whatsapp_number, with: ->(number) { number.gsub(/[^\d+]/, '').presence }
 
   # Scopes
   scope :recent_first, -> { order(created_at: :desc) }
@@ -88,6 +98,21 @@ class TalkProposal < ApplicationRecord
   # Bio from the speaker's most recent proposal, to prefill the next one
   def self.last_bio_for(user)
     where(user: user).recent_first.pick(:speaker_bio)
+  end
+
+  # Contact details for a new proposal: from the speaker's last proposal, else
+  # from the account (the profile phone number is asked "with country code",
+  # often without the +)
+  def self.contact_defaults_for(user)
+    email, whatsapp = where(user: user).recent_first.pick(:contact_email, :whatsapp_number)
+    phone = user.phone_number.to_s.gsub(/[^\d+]/, '')
+    phone = "+#{phone}" unless phone.start_with?('+')
+    { contact_email: email || user.email, whatsapp_number: whatsapp || phone[WHATSAPP_FORMAT] }
+  end
+
+  # wa.me link for organizers (digits only)
+  def whatsapp_url
+    "https://wa.me/#{whatsapp_number.delete('+')}" if whatsapp_number.present?
   end
 
   private
