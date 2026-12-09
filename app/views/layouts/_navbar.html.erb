@@ -89,6 +89,7 @@
             </button>
             <ul tabindex="0" class="menu dropdown-content p-2 shadow-lg bg-white border border-gray-100 rounded-xl w-52 mt-3">
               <li class="menu-title px-3 py-1 text-xs text-gray-400 truncate max-w-full"><%= current_user.email %></li>
+              <li><%= link_to t('navigation.my_profile'), member_profile_path(current_user), class: "text-sm" %></li>
               <li><%= link_to t('navigation.update_profile'), edit_user_registration_path, class: "text-sm" %></li>
               <li><%= link_to t('navigation.my_chapters'), memberships_path, class: "text-sm" %></li>
               <li><%= link_to t('navigation.my_talks'), talk_proposals_path, class: "text-sm" %></li>
@@ -155,6 +156,7 @@
 <!--            <li class="divider my-1"></li>-->
 
             <% if user_signed_in? %>
+              <li><%= link_to t('navigation.my_profile'), member_profile_path(current_user), class: "rounded-xl font-medium" %></li>
               <li><%= link_to t('navigation.update_profile'), edit_user_registration_path, class: "rounded-xl font-medium" %></li>
               <li><%= link_to t('navigation.my_chapters'), memberships_path, class: "rounded-xl font-medium" %></li>
               <li><%= link_to t('navigation.my_talks'), talk_proposals_path, class: "rounded-xl font-medium" %></li>

@@ -1,0 +1,90 @@
+<% content_for :title, @member.name %>
+<% content_for :robots, 'noindex, nofollow' %>
+<% own_profile = @member == current_user %>
+
+<div class="max-w-3xl mx-auto px-4 py-12 sm:px-6">
+  <% unless @member.profile_public? %>
+    <div class="p-4 mb-8 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 text-sm" id="private-profile-notice">
+      <i class="fa-solid fa-lock mr-1"></i>
+      <%= own_profile ? t('members.show.private_own') : t('members.show.private_admin') %>
+    </div>
+  <% end %>
+
+  <%# Header: avatar, name, GitHub, bio. Never email or phone. %>
+  <div class="flex flex-wrap items-start gap-5 mb-10" id="member-header">
+    <% if @member.avatar_url %>
+      <%= image_tag @member.avatar_url, alt: '', class: 'w-24 h-24 rounded-full object-cover border-2 border-ruby-100' %>
+    <% else %>
+      <div class="w-24 h-24 rounded-full bg-ruby-600 flex items-center justify-center">
+        <span class="text-white font-bold text-3xl"><%= @member.name.to_s.first.upcase %></span>
+      </div>
+    <% end %>
+    <div class="flex-1 min-w-0">
+      <h1 class="text-3xl font-extrabold arc-text-base"><%= @member.name %></h1>
+      <% if @member.github_username.present? %>
+        <%= link_to "https://github.com/#{@member.github_username}", target: '_blank', rel: 'noopener',
+                                                                       class: 'inline-flex items-center gap-1 text-ruby-600 hover:underline text-sm mt-1' do %>
+          <i class="fa-brands fa-github"></i> @<%= @member.github_username %>
+        <% end %>
+      <% end %>
+      <% if @member.bio.present? %>
+        <div class="arc-text-base mt-4 space-y-2" id="member-bio"><%= simple_format(@member.bio) %></div>
+      <% end %>
+    </div>
+    <% if own_profile %>
+      <%= link_to t('members.show.edit'), edit_user_registration_path, class: 'btn btn-outline btn-sm' %>
+    <% end %>
+  </div>
+
+  <section class="mb-10" id="member-chapters">
+    <h2 class="text-xl font-bold arc-text-base mb-4"><%= t('members.show.chapters') %></h2>
+    <% if @memberships.any? %>
+      <ul class="flex flex-wrap gap-2">
+        <% @memberships.each do |membership| %>
+          <li>
+            <%= link_to chapter_path(membership.chapter), class: 'arc-badge arc-badge-ruby inline-flex items-center gap-1' do %>
+              <%= membership.chapter.name %>
+              <% if membership.main_chapter? %>
+                <span class="opacity-75">· <%= t('memberships.main_badge') %></span>
+              <% end %>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="arc-text-faint text-sm"><%= t('members.show.no_chapters') %></p>
+    <% end %>
+  </section>
+
+  <section class="mb-10" id="member-talks">
+    <h2 class="text-xl font-bold arc-text-base mb-4"><%= t('members.show.talks') %></h2>
+    <% if @accepted_talks.any? %>
+      <ul class="divide-y divide-gray-100 dark:divide-slate-700 rounded-xl border border-gray-200 dark:border-slate-700">
+        <% @accepted_talks.each do |talk| %>
+          <li class="p-4">
+            <p class="font-semibold arc-text-base"><%= talk.title %></p>
+            <p class="text-sm arc-text-faint">
+              <%= link_to talk.event.title, event_path(talk.event), class: 'hover:underline' %>
+              · <%= event_time(talk.event, :start_datetime, :date) %>
+            </p>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="arc-text-faint text-sm"><%= t('members.show.no_talks') %></p>
+    <% end %>
+  </section>
+
+  <section id="member-projects">
+    <h2 class="text-xl font-bold arc-text-base mb-4"><%= t('members.show.projects') %></h2>
+    <% if @projects.any? %>
+      <ul class="flex flex-wrap gap-2">
+        <% @projects.each do |project| %>
+          <li><%= link_to project.name, project_path(project), class: 'arc-badge inline-flex' %></li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p class="arc-text-faint text-sm"><%= t('members.show.no_projects') %></p>
+    <% end %>
+  </section>
+</div>

@@ -2,7 +2,7 @@
   <div class="card-body">
     <h3 class="card-title text-lg"><%= event.title %></h3>
     <div class="space-y-2 text-sm text-gray-600">
-      <p><strong><%= event_time(event, :start_datetime, :date) %></strong></p>
+      <p><strong><%= event_date_range(event) %></strong></p>
       <p><%= event.location_name || "Location TBA" %></p>
       <p><%= event_time(event, :start_datetime, :time) %> - <%= event_time(event, :end_datetime, :time) %></p>
       <p class="text-gray-400"><%= event_time(event, :start_datetime, :zone) %></p>

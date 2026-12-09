@@ -33,4 +33,48 @@ class EventTimesHelperTest < ActionView::TestCase
     assert_equal '', viewer_time_hint(@event, :cfp_opens_at)
     assert_nil cfp_deadline(@event, :cfp_opens_at)
   end
+
+  # --- Date ranges ---
+
+  def text(html) = Nokogiri::HTML.fragment(html).text
+
+  def ends_on(*) = @event.end_datetime = Time.utc(*)
+
+  test 'event_date_range is the single date for a one-day event' do
+    assert_equal 'March 01, 2027', text(event_date_range(@event))
+    assert_equal 'Monday, March 1, 2027', text(event_date_range(@event, :long))
+    assert_equal '1', event_badge_day(@event)
+    assert_equal 'Mar', event_badge_month(@event)
+  end
+
+  test 'event_date_range covers every day of a multi-day event' do
+    ends_on(2027, 3, 2, 15)
+    assert_equal 'March 1 – 2, 2027', text(event_date_range(@event))
+    assert_equal 'Monday, March 1 – Tuesday, March 2, 2027', text(event_date_range(@event, :long))
+    assert_equal '1–2', event_badge_day(@event)
+    assert_equal 'Mar', event_badge_month(@event)
+    assert_select_in event_date_range(@event), 'time[datetime=?]', '2027-03-02T17:00:00+02:00'
+  end
+
+  test 'event_date_range across months and years' do
+    ends_on(2027, 4, 1, 15)
+    assert_equal 'March 1 – April 1, 2027', text(event_date_range(@event))
+    assert_equal '1–1', event_badge_day(@event), 'two days, even with the same day number'
+    assert_equal 'Mar–Apr', event_badge_month(@event)
+
+    @event.start_datetime = Time.utc(2026, 12, 30, 8)
+    ends_on(2027, 1, 2, 15)
+    assert_equal 'December 30, 2026 – January 02, 2027', text(event_date_range(@event))
+  end
+
+  test 'event_date_range uses the event zone to decide the days' do
+    # 23:30 UTC on March 1 is already March 2 in Johannesburg: one day, not two
+    @event.start_datetime = Time.utc(2027, 3, 1, 23, 30)
+    ends_on(2027, 3, 2, 10)
+    assert_equal 'March 02, 2027', text(event_date_range(@event))
+  end
+
+  def assert_select_in(html, *selector)
+    assert_not_empty Nokogiri::HTML.fragment(html).css(selector.first.sub('?', %("#{selector.last}"))), selector.inspect
+  end
 end

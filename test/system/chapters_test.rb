@@ -27,6 +27,15 @@ class ChaptersTest < ApplicationSystemTestCase
     assert_no_text @nairuby.name
   end
 
+  test 'clicking a chapter card opens the chapter page' do
+    visit chapters_url
+
+    find("#card_chapter_#{@nairuby.id}").click
+
+    assert_current_path chapter_path(@nairuby)
+    assert_selector 'h1', text: @nairuby.name
+  end
+
   test 'showing a chapter' do
     visit chapter_url(@nairuby)
 

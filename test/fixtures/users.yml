@@ -41,6 +41,8 @@
 # below each fixture, per the syntax in the comments below
 #
 member:
+  profile_slug: john-smith1
+  profile_public: true
   email: user1@example.com
   role: member
   name: John Smith1
@@ -50,6 +52,8 @@ member:
   confirmed_at: <%= Time.current %>
 
 chapter_admin:
+  profile_slug: john-doe
+  profile_public: false
   email: user2@example.com
   role: member
   name: John Doe
@@ -59,6 +63,8 @@ chapter_admin:
   confirmed_at: <%= Time.current %>
 
 organization_admin:
+  profile_slug: jane-doe
+  profile_public: false
   email: user3@example.com
   role: organization_admin
   name: Jane Doe

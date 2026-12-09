@@ -16,6 +16,9 @@ Rails.application.routes.draw do
   # Reviewers: every event with proposals to review
   get 'proposals', to: 'review_inbox#index', as: :review_inbox
 
+  # Member profiles: signed-in users only, public or private by member choice
+  resources :members, only: %i[show], param: :slug
+
   # "My talks": the speaker's own proposals
   resources :talk_proposals, only: %i[index show edit update] do
     member { patch :withdraw }
