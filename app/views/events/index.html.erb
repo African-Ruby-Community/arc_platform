@@ -95,8 +95,8 @@
                 <%= render 'events/cover', event: event, rounded: 'rounded-none', zoom: true do %>
                   <%# Date badge %>
                   <div class="arc-date-badge">
-                    <span class="day"><%= event_time(event, :start_datetime, :day) %></span>
-                    <span class="month"><%= event_time(event, :start_datetime, :month) %></span>
+                    <span class="day"><%= event_badge_day(event) %></span>
+                    <span class="month"><%= event_badge_month(event) %></span>
                   </div>
 
                   <%# Payment badge %>

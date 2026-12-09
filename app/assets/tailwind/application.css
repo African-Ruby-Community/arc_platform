@@ -657,6 +657,17 @@
   }
 
   /* ── Date badge on event cards ── */
+  /* Event images: a fixed light backdrop in both themes. Logos and posters with
+     transparent backgrounds (often dark text) would fade into a dark one.
+     Plain colours, not .bg-white / .bg-gray-100, which dark mode remaps. */
+  .event-cover {
+    background-color: #f3f4f6;
+  }
+
+  .event-cover-veil {
+    background-color: rgb(255 255 255 / 0.7);
+  }
+
   .arc-date-badge {
     position: absolute;
     top: 0.75rem;

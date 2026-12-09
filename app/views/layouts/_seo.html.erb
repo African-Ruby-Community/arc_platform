@@ -1,6 +1,8 @@
 <%# Title, description and link previews (Open Graph / Twitter) for search engines
     and social platforms. Pages set :title, :description, and optionally :og_image,
-    :og_type, :canonical, :json_ld (structured data) and :robots (e.g. noindex). %>
+    :og_image_alt, :og_image_width, :og_image_height, :og_type, :canonical,
+    :json_ld (structured data) and :robots (e.g. noindex). Values are plain text:
+    they are escaped here. %>
 <% site_name = t('seo.site_name') %>
 <% page_title = content_for?(:title) ? "#{yield(:title)} | #{site_name}" : "#{site_name} – #{t('seo.tagline')}" %>
 <% description = content_for?(:description) ? yield(:description) : t('seo.default_description') %>
@@ -18,6 +20,14 @@
 <meta property="og:description" content="<%= description %>">
 <meta property="og:url" content="<%= canonical %>">
 <meta property="og:image" content="<%= og_image %>">
+<% if content_for?(:og_image_alt) %>
+<meta property="og:image:alt" content="<%= yield(:og_image_alt) %>">
+<meta name="twitter:image:alt" content="<%= yield(:og_image_alt) %>">
+<% end %>
+<% if content_for?(:og_image_width) && content_for?(:og_image_height) %>
+<meta property="og:image:width" content="<%= yield(:og_image_width) %>">
+<meta property="og:image:height" content="<%= yield(:og_image_height) %>">
+<% end %>
 <meta property="og:locale" content="<%= I18n.locale %>">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@ruby_african">
