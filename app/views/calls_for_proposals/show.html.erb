@@ -31,7 +31,7 @@
       <h1 class="text-3xl md:text-4xl font-bold arc-text-base leading-tight"><%= @event.title %></h1>
 
       <ul class="space-y-1.5 arc-text-muted">
-        <li><i class="fa-regular fa-calendar w-5 mr-2 text-center arc-text-faint"></i><%= event_time(@event, :start_datetime, :long_date) %></li>
+        <li><i class="fa-regular fa-calendar w-5 mr-2 text-center arc-text-faint"></i><%= event_date_range(@event, :long) %></li>
         <li><i class="fa-solid fa-location-dot w-5 mr-2 text-center arc-text-faint"></i><%= @event.location_name.presence || t('events.show.location_tba') %></li>
         <li><i class="fa-solid fa-users w-5 mr-2 text-center arc-text-faint"></i><%= @event.organizer_name %></li>
       </ul>

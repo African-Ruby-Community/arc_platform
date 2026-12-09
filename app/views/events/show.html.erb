@@ -18,7 +18,7 @@
         </div>
         <h1 class="text-3xl md:text-4xl font-bold arc-text-base leading-tight"><%= @event.title %></h1>
         <p class="arc-text-faint flex flex-wrap gap-x-5 gap-y-1">
-          <span><i class="fa-regular fa-calendar mr-1.5"></i><%= event_time(@event, :start_datetime, :long_date) %></span>
+          <span><i class="fa-regular fa-calendar mr-1.5"></i><%= event_date_range(@event, :long) %></span>
           <span><i class="fa-regular fa-clock mr-1.5"></i><%= event_time_range(@event) %></span>
           <span><i class="fa-solid fa-location-dot mr-1.5"></i><%= @event.location_name.presence || t('events.show.location_tba') %></span>
           <%= viewer_time_hint(@event, :start_datetime, :end_datetime, css: 'w-full text-sm arc-text-faint') %>
@@ -32,7 +32,7 @@
         <dl class="text-sm">
           <div class="flex justify-between gap-4 py-3 border-b arc-border last:border-b-0">
             <dt class="arc-text-faint"><%= t('events.show.date') %></dt>
-            <dd class="font-semibold arc-text-base text-right"><%= event_time(@event, :start_datetime, :date) %></dd>
+            <dd class="font-semibold arc-text-base text-right"><%= event_date_range(@event) %></dd>
           </div>
           <div class="flex justify-between gap-4 py-3 border-b arc-border last:border-b-0">
             <dt class="arc-text-faint"><%= t('events.show.time') %></dt>

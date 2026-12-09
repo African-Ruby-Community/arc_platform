@@ -33,11 +33,14 @@ module EventsHelper
 
   # Whole event image inside a fixed-size (relative, overflow-hidden) box:
   # object-contain over a blurred copy, so nothing is cropped or stretched
+  # The image sits on a light backdrop in both themes, not a theme colour:
+  # logos and posters with transparent backgrounds (often dark text) are made
+  # for light backgrounds and would fade into a dark one.
   def fitted_event_image(event, image_class: '')
     safe_join([
                 image_tag(event.image, alt: '', aria: { hidden: true },
                                        class: 'absolute inset-0 w-full h-full object-cover scale-125 blur-3xl'),
-                tag.div(class: 'absolute inset-0 arc-bg-card opacity-60'), # softens the blur, follows the theme
+                tag.div(class: 'absolute inset-0 event-cover-veil'), # softens the blur, same in light and dark
                 image_tag(event.image, alt: event.title, loading: 'lazy',
                                        class: "relative w-full h-full object-contain #{image_class}")
               ])
