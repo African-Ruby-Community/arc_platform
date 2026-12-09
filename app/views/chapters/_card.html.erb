@@ -1,0 +1,45 @@
+<%# One chapter in the /chapters grid: the whole card links to the chapter page %>
+<%= link_to chapter_path(chapter),
+            class: 'arc-card group block focus:outline-none focus-visible:ring-2 focus-visible:ring-ruby-500 focus-visible:ring-offset-2',
+            id: dom_id(chapter, :card) do %>
+  <div class="relative overflow-hidden" style="height: 200px;">
+    <%= image_tag(chapter.image.attached? ? chapter.image.url : image_path('chapter.jpg'),
+                  alt: '',
+                  class: 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500') %>
+    <div class="absolute inset-0 bg-gradient-to-t from-gray-950/70 via-transparent to-transparent group-hover:from-ruby-900/75 transition-all duration-300"></div>
+    <% if member %>
+      <span class="absolute top-3 right-3 arc-badge arc-badge-ruby"><%= t('chapters.index.card.your_chapter') %></span>
+    <% end %>
+    <div class="absolute bottom-4 left-4 right-4">
+      <h3 class="text-white font-bold text-xl group-hover:text-ruby-200 transition-colors"><%= chapter.name %></h3>
+    </div>
+  </div>
+
+  <div class="p-4 space-y-2 text-sm">
+    <p class="flex items-center gap-2 arc-text-base">
+      <% if (flag = country_icon(chapter.country&.name)) %>
+        <%= image_tag flag, alt: '', class: 'w-5 h-4 object-contain' %>
+      <% else %>
+        <i class="fa-solid fa-location-dot text-ruby-400 text-xs w-5 text-center"></i>
+      <% end %>
+      <span class="truncate"><%= [chapter.location, chapter.country&.name].compact_blank.uniq.join(', ') %></span>
+    </p>
+
+    <p class="flex items-center gap-2 arc-text-faint">
+      <i class="fa-solid fa-users text-ruby-400 text-xs w-5 text-center"></i>
+      <span><%= t('chapters.index.card.members', count: member_count) %></span>
+    </p>
+
+    <p class="flex items-start gap-2 arc-text-faint">
+      <i class="fa-regular fa-calendar text-ruby-400 text-xs w-5 text-center mt-1"></i>
+      <% if next_event %>
+        <span class="line-clamp-2">
+          <%= t('chapters.index.card.next_event') %>
+          <%= event_time(next_event, :start_datetime, :date) %> · <%= next_event.title %>
+        </span>
+      <% else %>
+        <span><%= t('chapters.index.card.no_upcoming_events') %></span>
+      <% end %>
+    </p>
+  </div>
+<% end %>

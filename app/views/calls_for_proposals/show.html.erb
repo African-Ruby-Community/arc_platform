@@ -2,6 +2,8 @@
 <% content_for :title, t('cfps.show.title', event: @event.title) %>
 <% content_for :description, t('cfps.show.meta_description', event: @event.title, date: cfp_deadline(@event)) %>
 <% content_for :og_image, event_image_url(@event) %>
+<% content_for :og_image_alt, @event.title %>
+<% event_image_size(@event).each do |key, value| %><% content_for :"og_image_#{key}", value.to_s %><% end %>
 <% content_for :canonical, cfp_url(@event) %>
 
 <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
@@ -29,7 +31,7 @@
       <h1 class="text-3xl md:text-4xl font-bold arc-text-base leading-tight"><%= @event.title %></h1>
 
       <ul class="space-y-1.5 arc-text-muted">
-        <li><i class="fa-regular fa-calendar w-5 mr-2 text-center arc-text-faint"></i><%= event_time(@event, :start_datetime, :long_date) %></li>
+        <li><i class="fa-regular fa-calendar w-5 mr-2 text-center arc-text-faint"></i><%= event_date_range(@event, :long) %></li>
         <li><i class="fa-solid fa-location-dot w-5 mr-2 text-center arc-text-faint"></i><%= @event.location_name.presence || t('events.show.location_tba') %></li>
         <li><i class="fa-solid fa-users w-5 mr-2 text-center arc-text-faint"></i><%= @event.organizer_name %></li>
       </ul>

@@ -237,6 +237,11 @@ sw:
       page_title: "Sura"
       mini_title: "Matawi ya Eneo"
       page_description: "Maonyesho ya jumuiya mbalimbali za ruby zilizotawanyika katika eneo la Afrika Mashariki."
+      card:
+        your_chapter: "Sura yako"
+        members: {one: "Mwanachama %{count}", other: "Wanachama %{count}"}
+        next_event: "Linalofuata:"
+        no_upcoming_events: "Hakuna matukio yanayokuja"
     show:
       title: "Sura"
       subtitle: "Jiunge na sura yako ya ndani na uunganishe na wabunifu wa Ruby katika eneo lako."
@@ -245,6 +250,7 @@ sw:
       view_members: "Ona Wanachama"
       learn_more: "Jifunze Zaidi"
       leaders_organizers: "Viongozi na Waandaaji wa Sura"
+      no_organizers: "Waandaaji watatangazwa hivi karibuni."
       upcoming_events: "Matukio Yanayokuja ya Sura"
       past_events: "Matukio Yaliyopita ya Sura"
       no_upcoming_events: "Hakuna matukio yanayokuja yaliyopangwa kwa sasa. Angalia tena hivi karibuni!"

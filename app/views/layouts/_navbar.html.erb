@@ -89,9 +89,20 @@
             </button>
             <ul tabindex="0" class="menu dropdown-content p-2 shadow-lg bg-white border border-gray-100 rounded-xl w-52 mt-3">
               <li class="menu-title px-3 py-1 text-xs text-gray-400 truncate max-w-full"><%= current_user.email %></li>
+              <li><%= link_to t('navigation.my_profile'), member_profile_path(current_user), class: "text-sm" %></li>
               <li><%= link_to t('navigation.update_profile'), edit_user_registration_path, class: "text-sm" %></li>
               <li><%= link_to t('navigation.my_chapters'), memberships_path, class: "text-sm" %></li>
               <li><%= link_to t('navigation.my_talks'), talk_proposals_path, class: "text-sm" %></li>
+              <% if reviewer? %>
+                <li>
+                  <%= link_to review_inbox_path, class: "text-sm flex items-center justify-between gap-2", id: 'nav-review-inbox' do %>
+                    <%= t('navigation.review_talks') %>
+                    <% if new_proposals_to_review_count.positive? %>
+                      <span class="badge badge-error badge-sm text-white"><%= new_proposals_to_review_count %></span>
+                    <% end %>
+                  <% end %>
+                </li>
+              <% end %>
               <li>
                 <%= button_to t('navigation.sign_out'), destroy_user_session_path, method: :delete,
                               class: "text-sm text-red-600 font-medium w-full text-left px-3 py-2 hover:bg-red-50 rounded-lg" %>
@@ -145,9 +156,20 @@
 <!--            <li class="divider my-1"></li>-->
 
             <% if user_signed_in? %>
+              <li><%= link_to t('navigation.my_profile'), member_profile_path(current_user), class: "rounded-xl font-medium" %></li>
               <li><%= link_to t('navigation.update_profile'), edit_user_registration_path, class: "rounded-xl font-medium" %></li>
               <li><%= link_to t('navigation.my_chapters'), memberships_path, class: "rounded-xl font-medium" %></li>
               <li><%= link_to t('navigation.my_talks'), talk_proposals_path, class: "rounded-xl font-medium" %></li>
+              <% if reviewer? %>
+                <li>
+                  <%= link_to review_inbox_path, class: "rounded-xl font-medium flex items-center justify-between gap-2", id: 'nav-review-inbox-mobile' do %>
+                    <%= t('navigation.review_talks') %>
+                    <% if new_proposals_to_review_count.positive? %>
+                      <span class="badge badge-error badge-sm text-white"><%= new_proposals_to_review_count %></span>
+                    <% end %>
+                  <% end %>
+                </li>
+              <% end %>
               <li><%= button_to t('navigation.sign_out'), destroy_user_session_path, method: :delete, class: "rounded-xl font-medium text-red-600" %></li>
             <% else %>
               <li><%= link_to t('navigation.sign_in'), new_user_session_path, class: "rounded-xl font-medium" %></li>

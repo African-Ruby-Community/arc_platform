@@ -240,6 +240,11 @@ en:
       page_title: "Chapters"
       mini_title: "Local Chapters"
       page_description: "A showcase of the different ruby communities spread across the East African region."
+      card:
+        your_chapter: "Your chapter"
+        members: {one: "%{count} member", other: "%{count} members"}
+        next_event: "Next:"
+        no_upcoming_events: "No upcoming events"
     show:
       title: "Chapters"
       subtitle: "Join your local chapter and connect with Ruby developers in your region."
@@ -248,6 +253,7 @@ en:
       view_members: "View Members"
       learn_more: "Learn More"
       leaders_organizers: "Chapter Leaders & Organizers"
+      no_organizers: "Organizers coming soon."
       upcoming_events: "Upcoming Chapter Events"
       past_events: "Past Chapter Events"
       no_upcoming_events: "No upcoming events scheduled at this time. Check back soon!"

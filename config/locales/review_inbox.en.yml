@@ -1,0 +1,25 @@
+en:
+  navigation:
+    review_talks: "Review talks"
+  review_inbox:
+    title: "Review talks"
+    subtitle: "Every event with talk proposals for you to review. Events with new proposals come first."
+    international: "International"
+    empty: "No proposals to review yet."
+    new:
+      one: "%{count} new"
+      other: "%{count} new"
+    filters:
+      all_types: "All event types"
+      event_type: "Event type"
+      cfp_label: "Call for proposals"
+      include_past: "Include past events"
+      cfp:
+        open: "Open calls"
+        closed: "Closed calls"
+        all: "All calls"
+    cfp:
+      open_until: "Call open until %{date}"
+      opens: "Call opens %{date}"
+      closed: "Call closed"
+      none: "No call for proposals"

@@ -4,8 +4,8 @@
 <%= link_to href, class: 'arc-card group block overflow-hidden h-full', id: local_assigns[:id] do %>
   <%= render 'events/cover', event: event, rounded: 'rounded-none', zoom: true do %>
     <div class="arc-date-badge">
-      <span class="day"><%= event_time(event, :start_datetime, :day) %></span>
-      <span class="month"><%= event_time(event, :start_datetime, :month) %></span>
+      <span class="day"><%= event_badge_day(event) %></span>
+      <span class="month"><%= event_badge_month(event) %></span>
     </div>
   <% end %>
   <div class="p-5 space-y-2">
@@ -30,8 +30,8 @@
       </p>
     <% else %>
       <p class="text-sm arc-text-faint">
-        <i class="fa-regular fa-clock mr-1"></i><%= event_time(event, :start_datetime, :time_zone) %>
-        <%= viewer_time_hint(event, :start_datetime, css: 'block text-xs mt-1') %>
+        <i class="fa-regular fa-clock mr-1"></i><%= event_time_range(event) %>
+        <%= viewer_time_hint(event, :start_datetime, :end_datetime, css: 'block text-xs mt-1') %>
       </p>
     <% end %>
   </div>
