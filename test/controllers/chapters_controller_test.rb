@@ -43,7 +43,80 @@ class ChaptersControllerTest < ActionDispatch::IntegrationTest
     assert_no_member_contact_details(viewer: users(:member))
   end
 
+  test 'chapter cards link to the chapter page and show real details' do
+    @chapter.update!(country: @country, location: 'Nairobi')
+    get chapters_url(country: @country.id)
+
+    assert_select "a#card_chapter_#{@chapter.id}[href=?]", chapter_path(@chapter) do
+      assert_select 'h3', text: @chapter.name
+      assert_select 'span', text: 'Nairobi, Kenya'
+      assert_select 'span', text: I18n.t('chapters.index.card.members', count: @chapter.users.count)
+      assert_select 'span', text: /#{Regexp.escape(events(:published_upcoming).title)}/
+    end
+    assert_no_match 'Find your local Ruby community and connect with developers in your city.', response.body
+  end
+
+  test 'chapter cards without upcoming events say so' do
+    chapters(:two).update!(country: @country)
+    get chapters_url(country: @country.id)
+
+    assert_select "a#card_chapter_#{chapters(:two).id}" do
+      assert_select 'span', text: I18n.t('chapters.index.card.no_upcoming_events')
+    end
+  end
+
+  test 'chapter cards mark the chapters a signed in user belongs to' do
+    [@chapter, chapters(:two)].each { |chapter| chapter.update!(country: @country) }
+    sign_in users(:chapter_admin)
+    get chapters_url(country: @country.id)
+
+    your_chapter = I18n.t('chapters.index.card.your_chapter')
+    assert_select "a#card_chapter_#{@chapter.id} span", text: your_chapter
+    # chapter_admin is also a member of chapter two
+    assert_select "a#card_chapter_#{chapters(:two).id} span", text: your_chapter
+
+    sign_in users(:organization_admin)
+    get chapters_url(country: @country.id)
+    assert_select 'span', text: your_chapter, count: 0
+  end
+
+  test 'the chapters grid uses the same number of queries however many chapters it shows' do
+    @chapter.update!(country: @country)
+    queries_for_one = count_queries { get chapters_url(country: @country.id) }
+
+    3.times do |i|
+      chapter = Chapter.create!(name: "Extra #{i}", location: 'Mombasa', description: 'Extra', country: @country)
+      chapter.events.create!(title: "Extra event #{i}", description: 'Meetup', status: 'published',
+                             event_type: 'meetup', payment_status: 'free',
+                             start_datetime: 3.days.from_now, end_datetime: 3.days.from_now + 2.hours)
+      UsersChapter.create!(chapter: chapter, user: users(:organization_admin))
+    end
+    queries_for_four = count_queries { get chapters_url(country: @country.id) }
+
+    assert_select 'a[id^=card_chapter_]', count: 4
+    assert_equal queries_for_one, queries_for_four
+  end
+
+  test 'chapter page shows its location, country and description' do
+    @chapter.update!(country: @country, location: 'Nairobi', description: "Monthly meetups.\n\nAll welcome.")
+    get chapter_url(@chapter)
+
+    assert_select '#chapter-location', text: 'Nairobi, Kenya'
+    assert_select '#chapter-description p', text: 'Monthly meetups.'
+    assert_select '#chapter-description p', text: 'All welcome.'
+  end
+
   private
+
+  def count_queries(&)
+    ActiveRecord::Base.connection.clear_query_cache
+    count = 0
+    counter = lambda do |*, payload|
+      count += 1 unless payload[:name].in?(%w[SCHEMA TRANSACTION]) || payload[:cached]
+    end
+    ActiveSupport::Notifications.subscribed(counter, 'sql.active_record', &)
+    count
+  end
 
   # The navbar shows signed-in users their own email, so only other members count
   def assert_no_member_contact_details(viewer: nil)

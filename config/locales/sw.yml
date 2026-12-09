@@ -237,6 +237,11 @@ sw:
       page_title: "Sura"
       mini_title: "Matawi ya Eneo"
       page_description: "Maonyesho ya jumuiya mbalimbali za ruby zilizotawanyika katika eneo la Afrika Mashariki."
+      card:
+        your_chapter: "Sura yako"
+        members: {one: "Mwanachama %{count}", other: "Wanachama %{count}"}
+        next_event: "Linalofuata:"
+        no_upcoming_events: "Hakuna matukio yanayokuja"
     show:
       title: "Sura"
       subtitle: "Jiunge na sura yako ya ndani na uunganishe na wabunifu wa Ruby katika eneo lako."
