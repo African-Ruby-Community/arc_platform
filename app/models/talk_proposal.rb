@@ -3,6 +3,8 @@
 # A talk submitted by a signed-in user to an event's call for proposals.
 # Anyone with an account can submit; no chapter membership is needed.
 class TalkProposal < ApplicationRecord
+  include SpeakerPhoto
+
   FORMATS = %w[lightning talk workshop].freeze
   LEVELS = %w[beginner intermediate advanced].freeze
   DELIVERIES = %w[in_person online].freeze
@@ -18,19 +20,12 @@ class TalkProposal < ApplicationRecord
   EMAIL_MAX = 254
   # International format: + then 8 to 15 digits, no leading zero
   WHATSAPP_FORMAT = /\A\+[1-9]\d{7,14}\z/
-  PHOTO_CONTENT_TYPES = %w[image/jpeg image/png image/webp].freeze
-  PHOTO_MAX_SIZE = 10.megabytes
 
   # Associations
   belongs_to :event
   belongs_to :user
   # The event speaker created when the proposal is accepted
   has_one :speaker, dependent: :nullify
-  # High-resolution photo, asked for once the talk is accepted. Uploaded straight
-  # to storage; the site shows the :display variant, made once in the background.
-  has_one_attached :speaker_photo do |attachable|
-    attachable.variant :display, resize_to_limit: [600, 600], format: :webp, preprocessed: true
-  end
 
   # Validations
   validates :title, presence: true, length: { maximum: TITLE_MAX }
@@ -45,7 +40,6 @@ class TalkProposal < ApplicationRecord
   validates :contact_email, presence: true, length: { maximum: EMAIL_MAX },
                             format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }
   validates :whatsapp_number, format: { with: WHATSAPP_FORMAT, allow_blank: true }
-  validates :speaker_photo, content_type: PHOTO_CONTENT_TYPES, size: { less_than_or_equal_to: PHOTO_MAX_SIZE }
   validate :cfp_must_be_open, on: :create
 
   # Callbacks
@@ -81,16 +75,6 @@ class TalkProposal < ApplicationRecord
       speaker&.destroy!
     end
     speaker_photo.purge_later if speaker_photo.attached?
-  end
-
-  # Accepted speakers add or replace their photo until the event ends
-  def photo_editable?
-    accepted? && event.end_datetime > Time.current
-  end
-
-  # Still to do after acceptance
-  def photo_missing?
-    accepted? && !speaker_photo.attached?
   end
 
   # Reviewers can decide on anything the speaker hasn't withdrawn

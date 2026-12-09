@@ -13,7 +13,6 @@ class Speaker < ApplicationRecord
   def display_photo
     return photo if photo.attached?
 
-    proposal_photo = talk_proposal&.speaker_photo
-    proposal_photo.variant(:display) if proposal_photo&.attached?
+    talk_proposal&.speaker_photo_for_display
   end
 end

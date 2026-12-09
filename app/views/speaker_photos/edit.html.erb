@@ -11,7 +11,7 @@
   <% if @proposal.speaker_photo.attached? && @proposal.speaker_photo.persisted? %>
     <div class="mb-6" id="current-photo">
       <p class="text-sm font-semibold mb-2"><%= t('speaker_photos.edit.current') %></p>
-      <%= image_tag @proposal.speaker_photo.variant(:display), alt: '', class: 'w-40 h-40 rounded-xl object-cover border' %>
+      <%= image_tag @proposal.speaker_photo_for_display, alt: '', class: 'w-40 h-40 rounded-xl object-cover border' %>
     </div>
   <% end %>
 

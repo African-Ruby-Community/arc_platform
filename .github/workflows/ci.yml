@@ -44,6 +44,9 @@ jobs:
           cache: 'yarn'
           cache-dependency-path: yarn.lock
 
+      - name: Install libvips (image variants)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libvips
+
       - name: Install packages
         run: yarn install --frozen-lockfile
 

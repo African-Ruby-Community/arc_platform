@@ -22,7 +22,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4 mb-8 <%= @proposal.photo_missing? ? 'border-amber-200 bg-amber-50' : 'border-gray-200' %>" id="speaker-photo">
       <div class="flex items-center gap-3">
         <% if @proposal.speaker_photo.attached? %>
-          <%= image_tag @proposal.speaker_photo.variant(:display), alt: '', class: 'w-14 h-14 rounded-full object-cover' %>
+          <%= image_tag @proposal.speaker_photo_for_display, alt: '', class: 'w-14 h-14 rounded-full object-cover' %>
           <p class="text-sm"><%= t('speaker_photos.show.added') %></p>
         <% else %>
           <div>

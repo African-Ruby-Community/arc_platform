@@ -63,7 +63,7 @@
           <h2 class="font-bold"><%= t('speaker_photos.review.title') %></h2>
           <% photo = @proposal.speaker_photo %>
           <% if photo.attached? %>
-            <%= image_tag photo.variant(:display), alt: '', class: 'w-32 h-32 rounded-xl object-cover' %>
+            <%= image_tag @proposal.speaker_photo_for_display, alt: '', class: 'w-32 h-32 rounded-xl object-cover' %>
             <p class="text-gray-500">
               <% if photo.metadata[:width] %><%= photo.metadata[:width] %> × <%= photo.metadata[:height] %> px · <% end %>
               <%= number_to_human_size(photo.byte_size) %>

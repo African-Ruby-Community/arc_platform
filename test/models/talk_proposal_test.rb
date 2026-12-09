@@ -242,4 +242,16 @@ class TalkProposalTest < ActiveSupport::TestCase
     speaker.photo.attach(photo_upload('speaker.png', 'image/png'))
     assert_equal speaker.photo, speaker.display_photo
   end
+
+  test 'without an image library the original photo is shown instead of a broken variant' do
+    proposal = accepted_proposal
+    assert_nil proposal.speaker_photo_for_display
+
+    proposal.speaker_photo.attach(photo_upload)
+    proposal.save!
+    assert_kind_of ActiveStorage::VariantWithRecord, proposal.speaker_photo_for_display
+
+    ActiveStorage.stubs(:variant_transformer).returns(nil)
+    assert_equal proposal.speaker_photo, proposal.speaker_photo_for_display
+  end
 end
