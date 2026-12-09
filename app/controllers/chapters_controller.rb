@@ -10,7 +10,8 @@ class ChaptersController < ApplicationController
   def index
     @countries = Country.joins(:chapters).distinct.order(:name)
     @country_param = determine_country_param
-    @chapters = filter_chapters_by_country
+    @chapters = filter_chapters_by_country.includes(:country, image_attachment: :blob).order(:name).to_a
+    load_card_details
     load_country_data if @country_param
   end
 
@@ -40,6 +41,24 @@ class ChaptersController < ApplicationController
     @country_param ? chapters.where(country_id: @country_param) : chapters
   end
 
+  # Member counts, next event and the viewer's memberships for every card,
+  # in a fixed number of queries
+  def load_card_details
+    chapter_ids = @chapters.map(&:id)
+    @member_counts = UsersChapter.where(chapter_id: chapter_ids).group(:chapter_id).count
+    @next_events = next_events_for(chapter_ids)
+    @my_chapter_ids = user_signed_in? ? current_user.users_chapters.pluck(:chapter_id).to_set : Set.new
+  end
+
+  # The soonest upcoming published event per chapter, keyed by chapter id
+  def next_events_for(chapter_ids)
+    Event.published.upcoming
+         .where(chapter_id: chapter_ids)
+         .select('DISTINCT ON (events.chapter_id) events.*')
+         .order(:chapter_id, :start_datetime)
+         .index_by(&:chapter_id)
+  end
+
   def load_country_data
     @upcoming_events = load_upcoming_events
   end
@@ -50,6 +69,7 @@ class ChaptersController < ApplicationController
       .upcoming
       .joins(:chapter)
       .where(chapters: { country_id: @country_param })
+      .includes(image_attachment: :blob)
       .order(:start_datetime)
   end
 end

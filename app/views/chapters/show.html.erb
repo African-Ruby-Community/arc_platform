@@ -6,7 +6,17 @@
       <%= t('chapters.show.title') %>
     </div>
     <h1 class="text-white font-extrabold text-4xl lg:text-5xl mb-2"><%= @chapter.name %> <%= t('chapters.show.chapter') %></h1>
-    <p class="text-white/70 text-lg"><%= @chapter.location.presence || @chapter.country&.name || 'East Africa' %></p>
+    <p class="text-white/70 text-lg flex items-center gap-2" id="chapter-location">
+      <% if (flag = country_icon(@chapter.country&.name)) %>
+        <%= image_tag flag, alt: '', class: 'w-6 h-5 object-contain' %>
+      <% end %>
+      <%= [@chapter.location, @chapter.country&.name].compact_blank.uniq.join(', ') %>
+    </p>
+    <% if @chapter.description.present? %>
+      <div class="text-white/85 text-base max-w-3xl mt-4 space-y-2" id="chapter-description">
+        <%= simple_format(@chapter.description) %>
+      </div>
+    <% end %>
 
     <%# Stats strip %>
     <div class="flex flex-wrap gap-4 mt-8">

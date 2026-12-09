@@ -237,6 +237,11 @@ fr:
       page_title: "Chapitres"
       mini_title: "Chapitres locaux"
       page_description: "Une vitrine des différentes communautés ruby réparties dans la région d'Afrique de l'Est."
+      card:
+        your_chapter: "Votre chapitre"
+        members: {one: "%{count} membre", other: "%{count} membres"}
+        next_event: "Prochain :"
+        no_upcoming_events: "Aucun événement à venir"
     show:
       title: "Chapitres"
       subtitle: "Rejoignez votre chapitre local et connectez-vous avec les développeurs Ruby de votre région."
