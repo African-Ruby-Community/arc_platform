@@ -17,7 +17,7 @@
       </p>
       <h1 class="text-4xl md:text-5xl font-bold mb-4"><%= @featured_conference.title %></h1>
       <p class="text-red-100 mb-1">
-        <strong><%= event_time(@featured_conference, :start_datetime, :date) %></strong>
+        <strong><%= event_date_range(@featured_conference) %></strong>
         • <%= @featured_conference.location_name || t('events.show.location_tba') %>
       </p>
       <p class="text-red-100 mb-6">
@@ -60,7 +60,7 @@
             <div class="card bg-white shadow-md border-t-4 border-red-600 transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl">
               <div class="card-body p-4">
                 <h3 class="card-title text-base text-gray-900"><%= conf.title %></h3>
-                <p class="text-sm text-gray-700"><strong><%= event_time(conf, :start_datetime, :date) %></strong></p>
+                <p class="text-sm text-gray-700"><strong><%= event_date_range(conf) %></strong></p>
                 <p class="text-sm text-gray-700"><%= conf.location_name || t('events.show.location_tba') %></p>
                 <% if (from = lowest_ticket_price(conf)) %>
                   <p class="text-xs text-gray-600"><%= t('conferences.index.tickets_from', price: from) %></p>
@@ -98,7 +98,7 @@
               <div class="card-body p-3 md:p-4">
                 <h3 class="card-title text-base mt-1 text-gray-900"><%= conf.title %></h3>
                 <div class="text-sm text-gray-700 space-y-1">
-                  <p class="text-gray-700"><strong><%= event_time(conf, :start_datetime, :date) %></strong></p>
+                  <p class="text-gray-700"><strong><%= event_date_range(conf) %></strong></p>
                   <p class="text-gray-700"><%= conf.location_name || t('events.show.location_tba') %></p>
                 </div>
                 <% if conf.speakers.any? %>
@@ -133,7 +133,7 @@
               <div class="card-body p-3 md:p-4">
                 <h3 class="card-title text-base mt-1 text-gray-900"><%= conf.title %></h3>
                 <div class="text-sm text-gray-700 space-y-1">
-                  <p class="text-gray-700"><strong><%= event_time(conf, :start_datetime, :date) %></strong></p>
+                  <p class="text-gray-700"><strong><%= event_date_range(conf) %></strong></p>
                   <p class="text-gray-700"><%= conf.location_name || t('events.show.location_tba') %></p>
                 </div>
               </div>

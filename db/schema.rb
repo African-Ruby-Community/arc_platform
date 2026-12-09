@@ -396,6 +396,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_090000) do
   end
 
   create_table "users", force: :cascade do |t|
+    t.text "bio"
     t.datetime "confirmation_sent_at"
     t.string "confirmation_token"
     t.datetime "confirmed_at"
@@ -412,6 +413,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_090000) do
     t.datetime "locked_at"
     t.string "name"
     t.string "phone_number"
+    t.boolean "profile_public", default: false, null: false
+    t.string "profile_slug", null: false
     t.string "provider"
     t.datetime "remember_created_at"
     t.datetime "reset_password_sent_at"
@@ -425,6 +428,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_090000) do
     t.index ["confirmation_token"], name: "index_users_on_confirmation_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["github_username"], name: "index_users_on_github_username", unique: true
+    t.index ["profile_slug"], name: "index_users_on_profile_slug", unique: true
     t.index ["provider", "uid"], name: "index_users_on_provider_and_uid", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["unlock_token"], name: "index_users_on_unlock_token", unique: true

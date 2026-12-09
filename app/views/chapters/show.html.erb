@@ -6,7 +6,17 @@
       <%= t('chapters.show.title') %>
     </div>
     <h1 class="text-white font-extrabold text-4xl lg:text-5xl mb-2"><%= @chapter.name %> <%= t('chapters.show.chapter') %></h1>
-    <p class="text-white/70 text-lg"><%= @chapter.location.presence || @chapter.country&.name || 'East Africa' %></p>
+    <p class="text-white/70 text-lg flex items-center gap-2" id="chapter-location">
+      <% if (flag = country_icon(@chapter.country&.name)) %>
+        <%= image_tag flag, alt: '', class: 'w-6 h-5 object-contain' %>
+      <% end %>
+      <%= [@chapter.location, @chapter.country&.name].compact_blank.uniq.join(', ') %>
+    </p>
+    <% if @chapter.description.present? %>
+      <div class="text-white/85 text-base max-w-3xl mt-4 space-y-2" id="chapter-description">
+        <%= simple_format(@chapter.description) %>
+      </div>
+    <% end %>
 
     <%# Stats strip %>
     <div class="flex flex-wrap gap-4 mt-8">
@@ -38,28 +48,30 @@
       <h2 class="font-bold arc-text-base text-2xl"><%= t('chapters.show.leaders_organizers') %></h2>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <% if @chapter.users.any? %>
-        <% @chapter.users.limit(4).each do |user| %>
+    <% if @organizers.any? %>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="chapter-organizers">
+        <%# Name and GitHub only: never show members' email or phone on this public page %>
+        <% @organizers.each do |user| %>
           <div class="arc-card p-6 flex items-start gap-4 !transform-none !translate-y-0">
             <div class="w-12 h-12 rounded-full bg-ruby-600 flex items-center justify-center flex-shrink-0">
               <span class="text-white font-bold text-lg"><%= user.name.to_s.first.upcase %></span>
             </div>
             <div class="flex-1 min-w-0">
-              <p class="font-bold arc-text-base text-base"><%= user.name %></p>
-              <p class="arc-text-faint text-sm truncate"><%= user.email %></p>
-              <div class="flex gap-3 mt-2">
-                <% if user.github_username.present? %>
+              <p class="font-bold arc-text-base text-base"><%= member_name(user, class: 'hover:underline') %></p>
+              <% if user.github_username.present? %>
+                <div class="flex gap-3 mt-2">
                   <a href="https://github.com/<%= user.github_username %>" target="_blank" rel="noopener" class="text-ruby-600 hover:text-ruby-700 text-sm flex items-center gap-1 font-medium">
                     <i class="fa-brands fa-github text-sm"></i> GitHub
                   </a>
-                <% end %>
-              </div>
+                </div>
+              <% end %>
             </div>
           </div>
         <% end %>
-      <% end %>
-    </div>
+      </div>
+    <% else %>
+      <p class="arc-text-faint"><%= t('chapters.show.no_organizers') %></p>
+    <% end %>
   </div>
 
   <%# ── UPCOMING EVENTS ── %>
@@ -83,8 +95,8 @@
                 <% end %>
                 <div class="absolute inset-0 bg-gradient-to-t from-gray-950/50 to-transparent"></div>
                 <div class="arc-date-badge">
-                  <span class="day"><%= event_time(event, :start_datetime, :day) %></span>
-                  <span class="month"><%= event_time(event, :start_datetime, :month) %></span>
+                  <span class="day"><%= event_badge_day(event) %></span>
+                  <span class="month"><%= event_badge_month(event) %></span>
                 </div>
                 <% if event.payment_status == 'free' %>
                   <div class="absolute top-3 right-3"><span class="arc-badge arc-badge-green"><%= t('chapters.show.free') %></span></div>
@@ -97,7 +109,7 @@
               <%= link_to event_path(event) do %>
                 <h3 class="font-bold text-gray-900 text-sm line-clamp-2 mb-2 group-hover:text-ruby-600 transition-colors"><%= event.title %></h3>
               <% end %>
-              <p class="text-xs text-gray-500 mb-1"><%= event_time(event, :start_datetime, :date) %></p>
+              <p class="text-xs text-gray-500 mb-1"><%= event_date_range(event) %></p>
               <% if event.location_name.present? %>
                 <div class="flex items-center gap-1.5 text-xs text-gray-400">
                   <i class="fa-solid fa-location-dot text-ruby-400"></i>
@@ -139,7 +151,7 @@
             <% end %>
             <div class="p-4">
               <h3 class="font-semibold text-gray-700 text-sm line-clamp-2 mb-1"><%= event.title %></h3>
-              <p class="text-xs text-gray-400"><%= event_time(event, :start_datetime, :date) %></p>
+              <p class="text-xs text-gray-400"><%= event_date_range(event) %></p>
               <% if event.location_name.present? %>
                 <div class="flex items-center gap-1.5 text-xs text-gray-400 mt-1">
                   <i class="fa-solid fa-location-dot text-xs"></i>

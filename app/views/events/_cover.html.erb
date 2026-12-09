@@ -4,7 +4,8 @@
     locals: event:, ratio: (Tailwind aspect class, default aspect-video), rounded: (default rounded-2xl), zoom: (hover zoom, default false) %>
 <% ratio = local_assigns.fetch(:ratio, 'aspect-video') %>
 <% rounded = local_assigns.fetch(:rounded, 'rounded-2xl') %>
-<div class="relative w-full <%= ratio %> <%= rounded %> overflow-hidden arc-bg-muted">
+<%# Fixed light backdrop (not arc-bg-muted): images look the same in light and dark themes %>
+<div class="relative w-full <%= ratio %> <%= rounded %> overflow-hidden event-cover">
   <% if event.image.attached? %>
     <%= fitted_event_image(event, image_class: local_assigns[:zoom] ? 'transition-transform duration-500 group-hover:scale-[1.03]' : '') %>
   <% else %>

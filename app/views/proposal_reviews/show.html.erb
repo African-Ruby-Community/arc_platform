@@ -47,7 +47,7 @@
 
     <aside class="space-y-6">
       <section class="rounded-xl border border-gray-200 p-4 space-y-2" id="speaker">
-        <h2 class="font-bold"><%= speaker.name %></h2>
+        <h2 class="font-bold"><%= member_name(speaker, class: 'hover:underline') %></h2>
         <% if speaker.github_username.present? %>
           <%= link_to "@#{speaker.github_username}", "https://github.com/#{speaker.github_username}",
                       target: '_blank', rel: 'noopener', class: 'link text-sm' %>

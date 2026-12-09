@@ -51,10 +51,10 @@ class EventsControllerPropertyTest < ActionDispatch::IntegrationTest
       assert_match event.description, response.body,
                    'Event description should be displayed on show page'
 
-      # 3. Date should be displayed (formatted)
-      formatted_date = event.start_datetime.strftime('%B %d, %Y')
-      assert_match formatted_date, response.body,
-                   "Event date '#{formatted_date}' should be displayed on show page"
+      # 3. Date should be displayed (formatted; both dates when it ends after midnight)
+      formatted_date = Nokogiri::HTML.fragment(ApplicationController.helpers.event_date_range(event)).text
+      assert_includes Nokogiri::HTML(response.body).text, formatted_date,
+                      "Event date '#{formatted_date}' should be displayed on show page"
 
       # 4. Start time should be displayed
       formatted_start_time = event.start_datetime.strftime('%I:%M %p')

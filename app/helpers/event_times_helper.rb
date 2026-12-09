@@ -37,9 +37,55 @@ module EventTimesHelper
     end
   end
 
+  # The event's dates, all of them for multi-day events (in the event's zone):
+  #   :short  "May 21, 2027" · "May 21 – 22, 2027" · "May 30 – June 1, 2027"
+  #   :long   "Friday, May 21, 2027" · "Friday, May 21 – Saturday, May 22, 2027"
+  # Different years give the full date on both sides.
+  DATE_RANGE_FORMATS = {
+    short: { single: :date, month: ['%B %-d', '%-d, %Y'], year: ['%B %-d', '%B %-d, %Y'] },
+    long: { single: :long_date, month: ['%A, %B %-d', '%A, %B %-d, %Y'], year: ['%A, %B %-d', '%A, %B %-d, %Y'] }
+  }.freeze
+
+  def event_date_range(event, style = :short)
+    formats = DATE_RANGE_FORMATS.fetch(style)
+    start = event_local(event, :start_datetime)
+    finish = event_local(event, :end_datetime)
+    return '' unless start
+    return event_time(event, :start_datetime, formats[:single]) if finish.nil? || start.to_date == finish.to_date
+
+    first, last = date_range_formats(formats, start, finish)
+    safe_join([tag.time(start.strftime(first), datetime: start.iso8601), ' – ',
+               tag.time(finish.strftime(last), datetime: finish.iso8601)])
+  end
+
+  # Date badge on event cards: "21" / "MAY", or "21–22" / "MAY" for a
+  # multi-day event, "30–1" / "MAY–JUN" across months
+  def event_badge_day(event)
+    event_badge_dates(event).map { |date| date.strftime('%-d') }.join('–')
+  end
+
+  def event_badge_month(event)
+    months = event_badge_dates(event).map { |date| date.strftime('%b') }
+    months.uniq.join('–')
+  end
+
   # Plain text deadline for sentences, emails and meta tags: "2027-01-30 07:01 EAT"
   def cfp_deadline(event, attribute = :cfp_closes_at)
     event_local(event, attribute)&.strftime(EVENT_TIME_FORMATS[:deadline])
+  end
+
+  def date_range_formats(formats, start, finish)
+    return [formats[:single], formats[:single]].map { |key| EVENT_TIME_FORMATS.fetch(key) } if start.year != finish.year
+
+    start.month == finish.month ? formats[:month] : formats[:year]
+  end
+
+  def event_badge_dates(event)
+    start = event_local(event, :start_datetime)
+    finish = event_local(event, :end_datetime) || start
+    return [] unless start
+
+    start.to_date == finish.to_date ? [start] : [start, finish]
   end
 
   # Hidden placeholder the browser fills with the visitor's own time, only when

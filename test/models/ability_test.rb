@@ -129,4 +129,44 @@ class AbilityTest < ActiveSupport::TestCase
     assert_not_includes TalkProposal.accessible_by(ability, :review), conference
     assert Ability.new(users(:organization_admin)).can?(:review, conference)
   end
+
+  test 'review inbox: chapter admins review proposals for their chapter meetups and workshops only' do
+    ability = Ability.new(users(:chapter_admin)) # admin of chapter one
+    meetup = events(:published_upcoming)        # chapter one meetup
+    conference = events(:upcoming_conference)   # chapter one conference
+    other_chapter = events(:draft_event)        # chapter two workshop
+
+    assert ability.can?(:review_proposals, Event)
+    assert ability.can?(:review_proposals, meetup)
+    assert ability.cannot?(:review_proposals, conference)
+    assert ability.cannot?(:review_proposals, other_chapter)
+    assert_includes Event.accessible_by(ability, :review_proposals), meetup
+    assert_not_includes Event.accessible_by(ability, :review_proposals), conference
+
+    assert Ability.new(users(:member)).cannot?(:review_proposals, Event)
+    assert Ability.new(nil).cannot?(:review_proposals, Event)
+    assert Ability.new(users(:organization_admin)).can?(:review_proposals, conference)
+  end
+
+  test 'member profiles: public ones for signed-in users, private ones for the owner and org admins' do
+    public_member = users(:member) # profile_public: true
+    private_member = users(:chapter_admin) # profile_public: false
+
+    guest = Ability.new(nil)
+    assert guest.cannot?(:read, public_member)
+    assert guest.cannot?(:read, private_member)
+
+    other = User.create!(name: 'Other Member', email: 'other-member@example.com', password: 'password123')
+    signed_in = Ability.new(other)
+    assert signed_in.can?(:read, public_member)
+    assert signed_in.cannot?(:read, private_member)
+
+    assert Ability.new(private_member).can?(:read, private_member)
+    assert Ability.new(users(:organization_admin)).can?(:read, private_member)
+    # Works as a query too: public profiles plus your own
+    readable = User.accessible_by(Ability.new(private_member))
+    assert_includes readable, public_member
+    assert_includes readable, private_member
+    assert_not_includes readable, users(:organization_admin)
+  end
 end

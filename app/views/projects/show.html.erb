@@ -89,7 +89,7 @@
                   <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
                 </svg>
               </div>
-              <h3 class="font-bold text-sm sm:text-base mb-2 text-gray-900"><%= contributor.name %></h3>
+              <h3 class="font-bold text-sm sm:text-base mb-2 text-gray-900"><%= member_name(contributor, class: 'hover:underline') %></h3>
               <% if contributor.github_username.present? %>
                 <%= link_to "https://github.com/#{contributor.github_username}", target: "_blank", rel: "noopener", class: "inline-flex items-center gap-1 text-xs sm:text-sm text-gray-900 hover:text-red-600 transition-colors" do %>
                   <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20">

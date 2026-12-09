@@ -1,6 +1,5 @@
 <% content_for(:title, t('chapters.index.page_title')) %>
 <% content_for(:description, t('chapters.index.page_description')) %>
-<% require 'digest' %>
 
 <%# ── HERO STRIP ── %>
 <div class="arc-hero-ruby py-14 px-6 lg:px-8">
@@ -10,7 +9,7 @@
       <%= t('chapters.index.mini_title') %>
     </div>
     <h1 class="text-white font-extrabold text-4xl lg:text-5xl mb-3"><%= t('chapters.index.title') %></h1>
-    <p class="text-white/70 text-lg max-w-xl"><%= t('chapters.index.page_description') %>Find your local Ruby community and connect with developers in your city.</p>
+    <p class="text-white/70 text-lg max-w-xl"><%= t('chapters.index.page_description') %></p>
   </div>
 </div>
 
@@ -49,54 +48,14 @@
 <div class="max-w-7xl mx-auto px-6 lg:px-8 py-12 arc-bg-base">
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
     <% @chapters.each do |chapter| %>
-      <div class="arc-card group cursor-pointer">
-        <%# Image area %>
-        <div class="relative overflow-hidden" style="height: 200px;">
-          <%= image_tag(chapter.image.attached? ? chapter.image.url : image_path('chapter.jpg'),
-              alt: chapter.name,
-              class: "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500") %>
-          <div class="absolute inset-0 bg-gradient-to-t from-gray-950/70 via-transparent to-transparent group-hover:from-ruby-900/75 transition-all duration-300"></div>
-          <div class="absolute bottom-4 left-4 right-4">
-            <h3 class="text-white font-bold text-xl group-hover:text-ruby-200 transition-colors"><%= chapter.name %></h3>
-          </div>
-        </div>
-        <%# Card footer %>
-        <div class="p-4 flex items-center justify-between">
-          <div class="flex items-center gap-2 text-gray-500 text-sm">
-            <i class="fa-solid fa-users text-ruby-400 text-xs"></i>
-            <span>Members</span>
-          </div>
-          <span class="arc-badge arc-badge-ruby">Active</span>
-        </div>
-      </div>
+      <%= render 'chapters/card', chapter: chapter,
+                                  member_count: @member_counts.fetch(chapter.id, 0),
+                                  next_event: @next_events[chapter.id],
+                                  member: @my_chapter_ids.include?(chapter.id) %>
     <% end %>
   </div>
 
   <% if @country_param.present? %>
-    <%# Featured Members — hidden by design but structure preserved %>
-    <div class="mt-16" style="display: none">
-      <h2 class="text-2xl font-bold mb-6">Featured members</h2>
-      <% if @featured_members.present? %>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <% @featured_members.each do |member| %>
-            <div class="arc-card p-6">
-              <% gravatar = "https://www.gravatar.com/avatar/#{Digest::MD5.hexdigest(member.email.to_s.downcase)}?s=120&d=identicon" %>
-              <img src="<%= gravatar %>" alt="<%= member.name %>" class="w-20 h-20 rounded-full object-cover mb-3 border-2 border-ruby-100">
-              <p class="font-semibold text-gray-900"><%= member.name %></p>
-              <p class="text-sm text-gray-500">Member of the community</p>
-              <% if member.github_username.present? %>
-                <a href="https://github.com/<%= member.github_username %>" target="_blank" rel="noopener" class="text-ruby-600 text-sm hover:underline mt-2 inline-flex items-center gap-1">
-                  <i class="fa-brands fa-github text-sm"></i> GitHub
-                </a>
-              <% end %>
-            </div>
-          <% end %>
-        </div>
-      <% else %>
-        <div class="bg-ruby-50 rounded-xl p-6 text-gray-600">No featured members found for this country.</div>
-      <% end %>
-    </div>
-
     <%# Upcoming Events from that country — hidden by design but structure preserved %>
     <div class="mt-16" style="display: none">
       <h2 class="text-2xl font-bold mb-6">Upcoming events</h2>
@@ -114,14 +73,14 @@
                     </div>
                   <% end %>
                   <div class="arc-date-badge">
-                    <span class="day"><%= event_time(event, :start_datetime, :day) %></span>
-                    <span class="month"><%= event_time(event, :start_datetime, :month) %></span>
+                    <span class="day"><%= event_badge_day(event) %></span>
+                    <span class="month"><%= event_badge_month(event) %></span>
                   </div>
                 </div>
               <% end %>
               <div class="p-4">
                 <h3 class="font-bold text-gray-900 text-sm line-clamp-2 mb-1"><%= event.title %></h3>
-                <p class="text-xs text-gray-500"><%= event_time(event, :start_datetime, :date) %></p>
+                <p class="text-xs text-gray-500"><%= event_date_range(event) %></p>
               </div>
             </div>
           <% end %>

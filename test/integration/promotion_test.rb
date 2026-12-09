@@ -89,6 +89,16 @@ class PromotionTest < ActionDispatch::IntegrationTest
     assert_select '#home-events', text: /Nairobi Ruby Night/
   end
 
+  test 'CFP page and cards show every day of a multi-day conference' do
+    @cfp_event.update!(start_datetime: Time.zone.local(2027, 5, 21, 9), end_datetime: Time.zone.local(2027, 5, 22, 17))
+
+    get cfp_path(@cfp_event)
+    assert_select 'li', text: 'Friday, May 21 – Saturday, May 22, 2027'
+
+    get cfps_path
+    assert_select '.arc-date-badge .day', text: '21–22'
+  end
+
   # --- SEO ---
 
   test 'event page has its own title, description and schema.org data with ticket offers' do
@@ -99,7 +109,7 @@ class PromotionTest < ActionDispatch::IntegrationTest
     get event_path(@cfp_event)
     assert_select 'title', text: 'Nairobi Ruby Night | African Ruby Community'
     assert_select 'meta[name=description][content=?]', 'An evening of Ruby talks in Nairobi.'
-    assert_select 'meta[property="og:type"][content=event]'
+    assert_select 'meta[property="og:type"][content=website]'
 
     data = JSON.parse(css_select('script[type="application/ld+json"]').first.text)
     assert_equal 'Event', data['@type']
@@ -108,6 +118,39 @@ class PromotionTest < ActionDispatch::IntegrationTest
     assert_equal({ 'name' => 'Student', 'price' => '500.00', 'priceCurrency' => 'KES',
                    'url' => 'https://tickets.example.com/nrn' },
                  data['offers'].first.slice('name', 'price', 'priceCurrency', 'url'))
+  end
+
+  test 'shared event and CFP links get an absolute image URL, image alt and size' do
+    @cfp_event.image.attach(io: Rails.root.join('app/assets/images/conference.jpg').open,
+                            filename: 'cover.jpg', content_type: 'image/jpeg',
+                            metadata: { 'analyzed' => true, 'width' => 1200, 'height' => 630 })
+
+    [event_path(@cfp_event), cfp_path(@cfp_event)].each do |path|
+      get path
+      image = css_select('meta[property="og:image"]').first['content']
+      assert_match %r{\Ahttp://www\.example\.com/rails/active_storage/blobs/}, image, path
+      assert_match(/\Ahttp/, css_select('meta[name="twitter:image"]').first['content'])
+      assert_select 'meta[property="og:image:alt"][content=?]', 'Nairobi Ruby Night'
+      assert_select 'meta[property="og:image:width"][content="1200"]'
+      assert_select 'meta[property="og:image:height"][content="630"]'
+    end
+
+    get event_path(@cfp_event)
+    data = JSON.parse(css_select('script[type="application/ld+json"]').first.text)
+    assert_match(/\Ahttp/, data['image'].first)
+  end
+
+  test 'event descriptions become clean plain text in link previews' do
+    @cfp_event.update!(description: "<h2>Welcome to RubyConf</h2><p>This year&#39;s theme: Tom &amp; Jerry's \"code\"</p>")
+
+    get event_path(@cfp_event)
+    expected = %(Welcome to RubyConf This year's theme: Tom & Jerry's "code")
+    assert_select 'meta[name=description][content=?]', expected
+    assert_select 'meta[property="og:description"][content=?]', expected
+    assert_select 'meta[name="twitter:description"][content=?]', expected
+    # Escaped exactly once in the HTML
+    assert_includes response.body, 'This year&#39;s theme: Tom &amp; Jerry&#39;s &quot;code&quot;'
+    assert_not_includes response.body, '&amp;#39;'
   end
 
   test 'structured data cannot break out of its script tag' do

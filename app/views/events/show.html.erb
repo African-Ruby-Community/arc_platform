@@ -1,7 +1,8 @@
 <% content_for :title, @event.title %>
 <% content_for :description, event_summary(@event) %>
 <% content_for :og_image, event_image_url(@event) %>
-<% content_for :og_type, 'event' %>
+<% content_for :og_image_alt, @event.title %>
+<% event_image_size(@event).each do |key, value| %><% content_for :"og_image_#{key}", value.to_s %><% end %>
 <% content_for :json_ld, event_json_ld(@event) %>
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -17,7 +18,7 @@
         </div>
         <h1 class="text-3xl md:text-4xl font-bold arc-text-base leading-tight"><%= @event.title %></h1>
         <p class="arc-text-faint flex flex-wrap gap-x-5 gap-y-1">
-          <span><i class="fa-regular fa-calendar mr-1.5"></i><%= event_time(@event, :start_datetime, :long_date) %></span>
+          <span><i class="fa-regular fa-calendar mr-1.5"></i><%= event_date_range(@event, :long) %></span>
           <span><i class="fa-regular fa-clock mr-1.5"></i><%= event_time_range(@event) %></span>
           <span><i class="fa-solid fa-location-dot mr-1.5"></i><%= @event.location_name.presence || t('events.show.location_tba') %></span>
           <%= viewer_time_hint(@event, :start_datetime, :end_datetime, css: 'w-full text-sm arc-text-faint') %>
@@ -31,7 +32,7 @@
         <dl class="text-sm">
           <div class="flex justify-between gap-4 py-3 border-b arc-border last:border-b-0">
             <dt class="arc-text-faint"><%= t('events.show.date') %></dt>
-            <dd class="font-semibold arc-text-base text-right"><%= event_time(@event, :start_datetime, :date) %></dd>
+            <dd class="font-semibold arc-text-base text-right"><%= event_date_range(@event) %></dd>
           </div>
           <div class="flex justify-between gap-4 py-3 border-b arc-border last:border-b-0">
             <dt class="arc-text-faint"><%= t('events.show.time') %></dt>
@@ -87,7 +88,7 @@
         <section>
           <h2 class="text-2xl font-bold arc-text-base mb-6"><%= t('events.show.speakers') %></h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            <% @event.speakers.includes(photo_attachment: :blob, talk_proposal: { speaker_photo_attachment: :blob }).each do |speaker| %>
+            <% @event.speakers.includes(:user, photo_attachment: :blob, talk_proposal: { speaker_photo_attachment: :blob }).each do |speaker| %>
               <div class="arc-card p-5 text-center">
                 <% if (photo = speaker.display_photo) %>
                   <%= image_tag photo, class: "w-20 h-20 rounded-full mx-auto mb-3 object-cover", alt: speaker.name %>
@@ -96,7 +97,7 @@
                     <span class="text-2xl font-bold text-ruby-600"><%= speaker.name.to_s.first.upcase %></span>
                   </div>
                 <% end %>
-                <p class="font-semibold arc-text-base"><%= speaker.name %></p>
+                <p class="font-semibold arc-text-base"><%= member_name(speaker.user, speaker.name, class: 'hover:underline') %></p>
                 <p class="text-sm arc-text-faint mt-1"><%= truncate(speaker.bio, length: 100) %></p>
               </div>
             <% end %>
