@@ -4,5 +4,6 @@ Disallow: /profile/
 Disallow: /talk_proposals
 Disallow: /admin
 Disallow: /events/*/proposals
+Disallow: /proposals
 
 Sitemap: https://rubycommunity.africa/sitemap.xml

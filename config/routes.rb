@@ -13,6 +13,9 @@ Rails.application.routes.draw do
     # Reviewers: /events/:event_id/proposals
     resources :reviews, controller: :proposal_reviews, path: 'proposals', only: %i[index show update]
   end
+  # Reviewers: every event with proposals to review
+  get 'proposals', to: 'review_inbox#index', as: :review_inbox
+
   # "My talks": the speaker's own proposals
   resources :talk_proposals, only: %i[index show edit update] do
     member { patch :withdraw }

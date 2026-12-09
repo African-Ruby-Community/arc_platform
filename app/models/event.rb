@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Event < ApplicationRecord
+  EVENT_TYPES = %w[meetup conference workshop].freeze
+
   # Associations
   # Times are stored in UTC; the event's time zone (IANA name) is used to read
   # form input and to display them (see EventTimesHelper)
@@ -32,7 +34,7 @@ class Event < ApplicationRecord
   # Validations
   validates :title, :description, :start_datetime, :end_datetime, :status, :event_type, presence: true
   validates :status, inclusion: { in: %w[draft published archived] }
-  validates :event_type, inclusion: { in: %w[meetup conference workshop] }
+  validates :event_type, inclusion: { in: EVENT_TYPES }
   validates :payment_status, inclusion: { in: %w[free paid] }
   validates :slug, presence: true, uniqueness: true
   validates :chapter, presence: { message: :required }, unless: :international? # "must exist", as belongs_to
