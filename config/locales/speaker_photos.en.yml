@@ -1,0 +1,31 @@
+en:
+  speaker_photos:
+    edit:
+      title: "Your speaker photo"
+      intro: "We use it on the event page, posters and social media. A clear, well-lit headshot works best. Please upload the highest resolution you have."
+      current: "Current photo"
+      label: "Photo"
+      hint: "JPEG, PNG or WebP, up to %{max} MB."
+      uploading: "Uploading…"
+      submit: "Save photo"
+    show:
+      added: "Thanks, we have your photo."
+      missing_title: "Add your speaker photo"
+      missing_body: "The organizers need it for the event page and promotion."
+      replace: "Replace photo"
+      add: "Add your speaker photo"
+    review:
+      title: "Speaker photo"
+      download: "Download original"
+      missing: "No photo yet."
+    mailer:
+      heading: "One more thing: your speaker photo"
+      body: "Please add a high-resolution photo for the event page and promotion."
+    flash:
+      saved: "Your photo was saved."
+      missing: "Choose a photo to upload."
+    errors:
+      type: "Please choose a JPEG, PNG or WebP image."
+      size: "This photo is larger than %{max} MB. Please choose a smaller one."
+      upload: "The upload failed. Check your connection and try again."
+      invalid_file: "Photos must be JPEG, PNG or WebP and at most %{max} MB."

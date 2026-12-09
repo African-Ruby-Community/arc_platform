@@ -3,6 +3,8 @@
 # A talk submitted by a signed-in user to an event's call for proposals.
 # Anyone with an account can submit; no chapter membership is needed.
 class TalkProposal < ApplicationRecord
+  include SpeakerPhoto
+
   FORMATS = %w[lightning talk workshop].freeze
   LEVELS = %w[beginner intermediate advanced].freeze
   DELIVERIES = %w[in_person online].freeze
@@ -72,6 +74,7 @@ class TalkProposal < ApplicationRecord
       update!(status: 'withdrawn')
       speaker&.destroy!
     end
+    speaker_photo.purge_later if speaker_photo.attached?
   end
 
   # Reviewers can decide on anything the speaker hasn't withdrawn
@@ -91,6 +94,8 @@ class TalkProposal < ApplicationRecord
       update!(status: decision, decision_note: note.presence, decided_at: Time.current)
       decision == 'accepted' ? sync_speaker! : speaker&.destroy!
     end
+    # Photos are only kept for speakers who are on the programme
+    speaker_photo.purge_later if decision == 'rejected' && speaker_photo.attached?
 
     TalkProposalMailer.deliver_safely(TalkProposalMailer.with(proposal: self).status_changed)
   end

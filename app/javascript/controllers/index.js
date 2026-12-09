@@ -24,3 +24,6 @@ application.register("share", ShareController)
 
 import LocalTimeController from "./local_time_controller.js"
 application.register("local-time", LocalTimeController)
+
+import PhotoUploadController from "./photo_upload_controller.js"
+application.register("photo-upload", PhotoUploadController)

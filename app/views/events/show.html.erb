@@ -88,10 +88,10 @@
         <section>
           <h2 class="text-2xl font-bold arc-text-base mb-6"><%= t('events.show.speakers') %></h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            <% @event.speakers.includes(:user, photo_attachment: :blob).each do |speaker| %>
+            <% @event.speakers.includes(:user, photo_attachment: :blob, talk_proposal: { speaker_photo_attachment: :blob }).each do |speaker| %>
               <div class="arc-card p-5 text-center">
-                <% if speaker.photo.attached? %>
-                  <%= image_tag speaker.photo, class: "w-20 h-20 rounded-full mx-auto mb-3 object-cover", alt: speaker.name %>
+                <% if (photo = speaker.display_photo) %>
+                  <%= image_tag photo, class: "w-20 h-20 rounded-full mx-auto mb-3 object-cover", alt: speaker.name %>
                 <% else %>
                   <div class="w-20 h-20 rounded-full mx-auto mb-3 flex items-center justify-center arc-bg-muted border arc-border">
                     <span class="text-2xl font-bold text-ruby-600"><%= speaker.name.to_s.first.upcase %></span>

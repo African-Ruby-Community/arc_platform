@@ -1,0 +1,58 @@
+<% content_for :title, t('speaker_photos.edit.title') %>
+<% max_mb = TalkProposal::PHOTO_MAX_SIZE / 1.megabyte %>
+
+<div class="max-w-2xl mx-auto px-4 py-12 sm:px-6">
+  <p class="text-sm text-gray-500 mb-1">
+    <%= link_to @proposal.title, talk_proposal_path(@proposal), class: 'link' %> · <%= @proposal.event.title %>
+  </p>
+  <h1 class="text-3xl font-extrabold mb-2"><%= t('speaker_photos.edit.title') %></h1>
+  <p class="text-gray-600 mb-6"><%= t('speaker_photos.edit.intro') %></p>
+
+  <% if @proposal.speaker_photo.attached? && @proposal.speaker_photo.persisted? %>
+    <div class="mb-6" id="current-photo">
+      <p class="text-sm font-semibold mb-2"><%= t('speaker_photos.edit.current') %></p>
+      <%= image_tag @proposal.speaker_photo_for_display, alt: '', class: 'w-40 h-40 rounded-xl object-cover border' %>
+    </div>
+  <% end %>
+
+  <% if @proposal.errors[:speaker_photo].any? %>
+    <div class="alert alert-error mb-4" role="alert">
+      <ul class="list-disc list-inside">
+        <% @proposal.errors.full_messages_for(:speaker_photo).each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @proposal, url: talk_proposal_speaker_photo_path(@proposal), method: :patch, class: 'space-y-4',
+                data: { controller: 'photo-upload',
+                        photo_upload_types_value: TalkProposal::PHOTO_CONTENT_TYPES.to_json,
+                        photo_upload_max_bytes_value: TalkProposal::PHOTO_MAX_SIZE,
+                        photo_upload_type_error_value: t('speaker_photos.errors.type'),
+                        photo_upload_size_error_value: t('speaker_photos.errors.size', max: max_mb),
+                        photo_upload_upload_error_value: t('speaker_photos.errors.upload') } do |form| %>
+    <div class="form-control">
+      <%= form.label :speaker_photo, t('speaker_photos.edit.label'), class: 'label font-semibold' %>
+      <%# Uploaded by the browser straight to storage, through the checked endpoint %>
+      <%= form.file_field :speaker_photo, accept: TalkProposal::PHOTO_CONTENT_TYPES.join(','),
+                                          class: 'file-input file-input-bordered w-full',
+                                          aria: { describedby: 'photo-hint' },
+                                          data: { direct_upload_url: talk_proposal_speaker_photo_uploads_url(@proposal),
+                                                  photo_upload_target: 'input', action: 'change->photo-upload#check' } %>
+      <p class="text-xs text-gray-500 mt-1" id="photo-hint"><%= t('speaker_photos.edit.hint', max: max_mb) %></p>
+    </div>
+
+    <p class="text-sm text-red-600" data-photo-upload-target="error" role="alert" hidden></p>
+    <div data-photo-upload-target="progress" hidden>
+      <progress class="progress progress-primary w-full" max="100" value="0" data-photo-upload-target="bar"></progress>
+      <p class="text-xs text-gray-500"><%= t('speaker_photos.edit.uploading') %></p>
+    </div>
+
+    <div class="flex justify-end gap-3">
+      <%= link_to t('talk_proposals.form.cancel'), talk_proposal_path(@proposal), class: 'btn btn-ghost' %>
+      <%= form.submit t('speaker_photos.edit.submit'), class: 'btn btn-primary', disabled: true,
+                                                       data: { photo_upload_target: 'submit' } %>
+    </div>
+  <% end %>
+</div>

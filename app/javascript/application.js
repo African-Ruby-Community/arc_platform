@@ -1,6 +1,10 @@
 // Entry point for the build script in your package.json
 import "@hotwired/turbo-rails"
+import * as ActiveStorage from "@rails/activestorage"
 import "./controllers"
+
+// Direct uploads (speaker photos go straight from the browser to storage)
+ActiveStorage.start()
 
 // Page transitions
 document.addEventListener("turbo:before-visit", () => {

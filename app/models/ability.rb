@@ -66,7 +66,11 @@ class Ability
   # open, and can withdraw (even once accepted) until the event starts.
   def talk_proposal_abilities(user)
     reviewer_abilities(user)
+    speaker_abilities(user)
+  end
 
+  # Speakers: their own proposals, and the photo once accepted
+  def speaker_abilities(user)
     can :create, TalkProposal do |proposal|
       proposal.user_id == user.id && proposal.event&.cfp_open?
     end
@@ -76,6 +80,9 @@ class Ability
     end
     can :withdraw, TalkProposal do |proposal|
       proposal.user_id == user.id && proposal.withdrawable?
+    end
+    can :update_photo, TalkProposal do |proposal|
+      proposal.user_id == user.id && proposal.photo_editable?
     end
   end
 
