@@ -59,6 +59,13 @@
     <div class="prose max-w-none text-gray-700"><%= simple_format(@proposal.speaker_bio) %></div>
   </section>
 
+  <section class="mb-8" id="contact-details">
+    <h2 class="text-lg font-bold mb-2"><%= t('talk_proposals.form.contact_section') %></h2>
+    <p class="text-gray-700"><%= @proposal.contact_email %></p>
+    <p class="text-gray-700"><%= @proposal.whatsapp_number.presence || t('proposal_reviews.show.no_whatsapp') %></p>
+    <p class="text-xs text-gray-500 mt-1"><%= t('talk_proposals.form.contact_privacy') %></p>
+  </section>
+
   <% if @proposal.submitted? && !can?(:update, @proposal) %>
     <p class="text-sm text-gray-500 mb-3"><%= t('talk_proposals.show.locked') %></p>
   <% end %>

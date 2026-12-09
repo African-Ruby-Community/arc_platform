@@ -32,6 +32,11 @@ en:
       delivery: "Delivery"
       speaker_bio: "Speaker bio"
       speaker_bio_hint: "A few lines about you. Shown publicly if your talk is accepted."
+      contact_section: "How we can reach you"
+      contact_privacy: "Only the organizers reviewing your talk can see these details. They are never shown publicly."
+      contact_email: "Contact email"
+      whatsapp_number: "WhatsApp number (optional)"
+      whatsapp_hint: "Include the country code, e.g. +254 712 345 678"
       cancel: "Cancel"
     new:
       title: "Submit a talk"
@@ -89,6 +94,8 @@ en:
       none: "No proposals match these filters."
     show:
       chapter: "Chapter: %{chapter}"
+      contact: "Contact"
+      no_whatsapp: "No WhatsApp number given"
       decision: "Decision"
       note: "Message to the speaker"
       note_hint: "Optional. Included in the email and shown on their proposal."
@@ -131,6 +138,8 @@ en:
         level: "Level"
         delivery: "Delivery"
         speaker_bio: "Speaker bio"
+        contact_email: "Contact email"
+        whatsapp_number: "WhatsApp number"
       event:
         cfp_opens_at: "CFP opening"
         cfp_closes_at: "CFP closing"
@@ -140,6 +149,8 @@ en:
           attributes:
             base:
               cfp_closed: "The call for proposals for this event is closed"
+            whatsapp_number:
+              invalid: "must include the country code, e.g. +254712345678"
         event:
           attributes:
             cfp_closes_at:

@@ -201,4 +201,23 @@ class ProposalReviewsControllerTest < ActionDispatch::IntegrationTest
     get talk_proposal_path(@proposal)
     assert_select '#decision-note', text: /Great topic/
   end
+
+  # --- Contact details ---
+
+  test 'reviewers can email or WhatsApp the speaker' do
+    @proposal.update!(contact_email: 'reach-me@example.com', whatsapp_number: '+254711222333')
+    sign_in @reviewer
+    get event_review_path(@event, @proposal)
+
+    assert_select '#speaker-contact a[href=?]', 'mailto:reach-me@example.com'
+    assert_select '#speaker-contact a[href=?]', 'https://wa.me/254711222333'
+  end
+
+  test 'reviewers see when no WhatsApp number was given' do
+    sign_in @reviewer
+    get event_review_path(@event, @proposal)
+
+    assert_select '#speaker-contact', text: /#{I18n.t('proposal_reviews.show.no_whatsapp')}/
+    assert_select '#speaker-contact a[href^="https://wa.me"]', count: 0
+  end
 end

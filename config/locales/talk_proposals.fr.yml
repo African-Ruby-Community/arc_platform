@@ -32,6 +32,11 @@ fr:
       delivery: "Modalité"
       speaker_bio: "Biographie"
       speaker_bio_hint: "Quelques lignes sur vous. Affichées publiquement si votre talk est accepté."
+      contact_section: "Comment vous joindre"
+      contact_privacy: "Seuls les organisateurs qui évaluent votre proposition voient ces informations. Elles ne sont jamais publiées."
+      contact_email: "E-mail de contact"
+      whatsapp_number: "Numéro WhatsApp (facultatif)"
+      whatsapp_hint: "Avec l'indicatif du pays, par ex. +254 712 345 678"
       cancel: "Annuler"
     new:
       title: "Proposer un talk"
@@ -89,6 +94,8 @@ fr:
       none: "Aucune proposition ne correspond à ces filtres."
     show:
       chapter: "Chapitre : %{chapter}"
+      contact: "Contact"
+      no_whatsapp: "Pas de numéro WhatsApp"
       decision: "Décision"
       note: "Message à l'intervenant"
       note_hint: "Facultatif. Inclus dans l'email et affiché sur sa proposition."
@@ -131,6 +138,8 @@ fr:
         level: "Niveau"
         delivery: "Modalité"
         speaker_bio: "Biographie"
+        contact_email: "E-mail de contact"
+        whatsapp_number: "Numéro WhatsApp"
       event:
         cfp_opens_at: "Ouverture de l'appel"
         cfp_closes_at: "Clôture de l'appel"
@@ -140,6 +149,8 @@ fr:
           attributes:
             base:
               cfp_closed: "L'appel à propositions pour cet événement est fermé"
+            whatsapp_number:
+              invalid: "doit inclure l'indicatif du pays, par ex. +254712345678"
         event:
           attributes:
             cfp_closes_at:

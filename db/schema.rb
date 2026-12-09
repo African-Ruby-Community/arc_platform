@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -363,6 +363,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_120000) do
 
   create_table "talk_proposals", force: :cascade do |t|
     t.text "abstract", null: false
+    t.string "contact_email", null: false
     t.datetime "created_at", null: false
     t.datetime "decided_at"
     t.text "decision_note"
@@ -377,6 +378,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_120000) do
     t.string "title", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
+    t.string "whatsapp_number"
     t.index ["event_id", "status"], name: "index_talk_proposals_on_event_id_and_status"
     t.index ["user_id"], name: "index_talk_proposals_on_user_id"
   end

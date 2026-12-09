@@ -206,4 +206,55 @@ class TalkProposalsControllerTest < ActionDispatch::IntegrationTest
     assert_difference('Speaker.count', -1) { patch withdraw_talk_proposal_path(proposal) }
     assert proposal.reload.withdrawn?
   end
+
+  # --- Contact details ---
+
+  test 'the form asks for contact details, prefilled from the account' do
+    @speaker.update_columns(phone_number: '254700111222') # rubocop:disable Rails/SkipsModelValidations
+    sign_in @speaker
+    get new_event_talk_proposal_path(@event)
+
+    assert_select '#contact-details' do
+      assert_select 'input[name=?][value=?][required]', 'talk_proposal[contact_email]', @speaker.email
+      assert_select 'input[name=?][value=?]:not([required])', 'talk_proposal[whatsapp_number]', '+254700111222'
+    end
+  end
+
+  test 'submitting saves contact details; the speaker sees their own' do
+    sign_in @speaker
+    post event_talk_proposals_path(@event), params: {
+      talk_proposal: proposal_attributes(contact_email: 'me@example.com', whatsapp_number: '+254 700 111 222')
+    }
+
+    proposal = TalkProposal.last
+    assert_equal 'me@example.com', proposal.contact_email
+    assert_equal '+254700111222', proposal.whatsapp_number
+
+    get talk_proposal_path(proposal)
+    assert_select '#contact-details', text: /me@example.com/
+    assert_select '#contact-details', text: /\+254700111222/
+  end
+
+  test 'an invalid WhatsApp number shows the form again with the error' do
+    sign_in @speaker
+    assert_no_difference 'TalkProposal.count' do
+      post event_talk_proposals_path(@event), params: { talk_proposal: proposal_attributes(whatsapp_number: '0712345678') }
+    end
+
+    assert_response :unprocessable_content
+    assert_includes response.body, I18n.t('activerecord.errors.models.talk_proposal.attributes.whatsapp_number.invalid')
+  end
+
+  test 'contact details never appear on public pages, even once the talk is accepted' do
+    proposal = create_proposal(event: @event, user: @speaker, contact_email: 'private-contact@example.com',
+                               whatsapp_number: '+254799888777')
+    proposal.decide!('accepted')
+
+    [event_path(@event), events_path, cfps_path, cfp_path(@event), conferences_path].each do |path|
+      get path
+      assert_response :success
+      assert_not_includes response.body, 'private-contact@example.com', "#{path} shows the contact email"
+      assert_not_includes response.body, '254799888777', "#{path} shows the WhatsApp number"
+    end
+  end
 end
