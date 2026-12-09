@@ -39,6 +39,10 @@ class Ability
 
     return unless user.persisted?
 
+    # Member profiles: signed-in users see public profiles, and always their own
+    can :read, User, profile_public: true
+    can :read, User, id: user.id
+
     talk_proposal_abilities(user)
 
     if user.organization_admin?

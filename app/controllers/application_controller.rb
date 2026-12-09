@@ -26,6 +26,6 @@ class ApplicationController < ActionController::Base
   def configure_permitted_parameters
     keys = %i[name phone_number github_username]
     devise_parameter_sanitizer.permit(:sign_up, keys: keys)
-    devise_parameter_sanitizer.permit(:account_update, keys: keys)
+    devise_parameter_sanitizer.permit(:account_update, keys: keys + %i[bio profile_public])
   end
 end

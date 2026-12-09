@@ -184,4 +184,29 @@ class UserTest < ActiveSupport::TestCase
     assert signed_in.valid_password?('my-own-pass')
     assert_equal '123', signed_in.uid
   end
+
+  test 'profile slug comes from the name, is unique and stays the same after a rename' do
+    first = User.create!(name: 'Wanjiru Kamau', email: 'wk1@example.com', password: 'password123')
+    second = User.create!(name: 'Wanjiru Kamau', email: 'wk2@example.com', password: 'password123')
+
+    assert_equal 'wanjiru-kamau', first.profile_slug
+    assert_equal 'wanjiru-kamau-1', second.profile_slug
+
+    first.update!(name: 'Wanjiru K.')
+    assert_equal 'wanjiru-kamau', first.reload.profile_slug
+  end
+
+  test 'profiles start private' do
+    user = User.create!(name: 'New Member', email: 'new-member@example.com', password: 'password123')
+
+    assert_not user.profile_public?
+  end
+
+  test 'bio is limited in length' do
+    user = users(:member)
+    user.bio = 'a' * (User::BIO_MAX_LENGTH + 1)
+
+    assert_not user.valid?
+    assert user.errors.of_kind?(:bio, :too_long)
+  end
 end

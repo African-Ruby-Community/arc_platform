@@ -59,12 +59,16 @@ class User < ApplicationRecord
   has_many :contributed_projects, through: :project_contributors, source: :project
 
   # Callbacks
+  before_validation :generate_profile_slug, if: -> { profile_slug.blank? }
+  before_save :generate_profile_slug, if: -> { profile_slug.blank? } # also when saved without validation
   before_save :clear_generated_password_flag
   before_create :set_defaults # Set model defaults before create
   # Speaker slots on events still to come go with the account; past ones stay
   # (as a name, no longer linked to the user). Prepended: runs before the
   # associations above nullify them.
   before_destroy -> { speakers.joins(:event).merge(Event.upcoming).destroy_all }, prepend: true
+
+  BIO_MAX_LENGTH = 500
 
   # Enums
   enum :role, { member: 0, chapter_admin: 1, organization_admin: 2 }
@@ -75,6 +79,8 @@ class User < ApplicationRecord
   # Validations
   validates :email, :name, presence: true
   validates :github_username, :phone_number, uniqueness: true, allow_blank: true
+  validates :bio, length: { maximum: BIO_MAX_LENGTH }
+  validates :profile_slug, presence: true, uniqueness: true
 
   # Validate that the GitHub account exists
   validate :github_account_exists,
@@ -91,6 +97,17 @@ class User < ApplicationRecord
   rescue ActiveRecord::RecordNotUnique
     # Two joins at the same moment: one main chapter (and one membership) per user
     users_chapters.find_by(chapter: chapter) || users_chapters.create(chapter: chapter, role: :member)
+  end
+
+  # GitHub avatar for profiles (nil without a GitHub username)
+  def avatar_url
+    "https://github.com/#{github_username}.png?size=200" if github_username.present?
+  end
+
+  # Talks accepted for published events, newest event first
+  def accepted_talks
+    talk_proposals.where(status: 'accepted').joins(:event).merge(Event.published)
+                  .includes(:event).order('events.start_datetime DESC')
   end
 
   # Gives the account a random password the user never sees (GitHub sign up).
@@ -125,6 +142,18 @@ class User < ApplicationRecord
   # :member.
   def set_defaults
     self.role ||= :member
+  end
+
+  # Stable profile URL from the name: set once, so links keep working after a rename
+  def generate_profile_slug
+    base = name.to_s.parameterize.presence || 'member'
+    candidate = base
+    counter = 1
+    while User.where(profile_slug: candidate).where.not(id: id).exists?
+      candidate = "#{base}-#{counter}"
+      counter += 1
+    end
+    self.profile_slug = candidate
   end
 
   # Once the user sets a password of their own (reset or profile), they know it.

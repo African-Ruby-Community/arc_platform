@@ -1,13 +1,17 @@
 <%# Title, description and link previews (Open Graph / Twitter) for search engines
     and social platforms. Pages set :title, :description, and optionally :og_image,
-    :og_image_alt, :og_image_width, :og_image_height, :og_type, :canonical and
-    :json_ld (structured data). Values are plain text: they are escaped here. %>
+    :og_image_alt, :og_image_width, :og_image_height, :og_type, :canonical,
+    :json_ld (structured data) and :robots (e.g. noindex). Values are plain text:
+    they are escaped here. %>
 <% site_name = t('seo.site_name') %>
 <% page_title = content_for?(:title) ? "#{yield(:title)} | #{site_name}" : "#{site_name} – #{t('seo.tagline')}" %>
 <% description = content_for?(:description) ? yield(:description) : t('seo.default_description') %>
 <% canonical = content_for?(:canonical) ? yield(:canonical) : "#{request.base_url}#{request.path}" %>
 <% og_image = content_for?(:og_image) ? yield(:og_image) : image_url('hero-community.jpg') %>
 <title><%= page_title %></title>
+<% if content_for?(:robots) %>
+  <meta name="robots" content="<%= yield(:robots) %>">
+<% end %>
 <meta name="description" content="<%= description %>">
 <link rel="canonical" href="<%= canonical %>">
 <meta property="og:site_name" content="<%= site_name %>">
