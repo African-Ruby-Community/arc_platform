@@ -13,6 +13,9 @@ Rails.application.routes.draw do
     # Reviewers: /events/:event_id/proposals
     resources :reviews, controller: :proposal_reviews, path: 'proposals', only: %i[index show update]
   end
+  # Member profiles: signed-in users only, public or private by member choice
+  resources :members, only: %i[show], param: :slug
+
   # "My talks": the speaker's own proposals
   resources :talk_proposals, only: %i[index show edit update] do
     member { patch :withdraw }

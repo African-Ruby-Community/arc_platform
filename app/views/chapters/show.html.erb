@@ -57,7 +57,7 @@
               <span class="text-white font-bold text-lg"><%= user.name.to_s.first.upcase %></span>
             </div>
             <div class="flex-1 min-w-0">
-              <p class="font-bold arc-text-base text-base"><%= user.name %></p>
+              <p class="font-bold arc-text-base text-base"><%= member_name(user, class: 'hover:underline') %></p>
               <% if user.github_username.present? %>
                 <div class="flex gap-3 mt-2">
                   <a href="https://github.com/<%= user.github_username %>" target="_blank" rel="noopener" class="text-ruby-600 hover:text-ruby-700 text-sm flex items-center gap-1 font-medium">

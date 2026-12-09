@@ -1,0 +1,21 @@
+en:
+  navigation:
+    my_profile: "View my profile"
+  members:
+    show:
+      edit: "Edit profile"
+      private_own: "Your profile is private: only you can see it. Make it public in your profile settings to let signed-in members see it."
+      private_admin: "This profile is private. You can see it because you are an organization admin."
+      chapters: "Chapters"
+      no_chapters: "Not a member of any chapter yet."
+      talks: "Talks"
+      no_talks: "No accepted talks yet."
+      projects: "Projects"
+      no_projects: "Not contributing to any projects yet."
+    settings:
+      bio: "Bio"
+      bio_placeholder: "A few words about you, what you work on, what you like about Ruby…"
+      bio_hint: "Shown on your profile. Up to %{count} characters."
+      profile_public: "Make my profile public"
+      profile_public_hint: "Signed-in members can see your name, bio, GitHub, chapters, accepted talks and projects. Your email and phone number are never shown."
+      view_profile: "View my profile"

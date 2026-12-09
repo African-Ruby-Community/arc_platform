@@ -87,7 +87,7 @@
         <section>
           <h2 class="text-2xl font-bold arc-text-base mb-6"><%= t('events.show.speakers') %></h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            <% @event.speakers.each do |speaker| %>
+            <% @event.speakers.includes(:user, photo_attachment: :blob).each do |speaker| %>
               <div class="arc-card p-5 text-center">
                 <% if speaker.photo.attached? %>
                   <%= image_tag speaker.photo, class: "w-20 h-20 rounded-full mx-auto mb-3 object-cover", alt: speaker.name %>
@@ -96,7 +96,7 @@
                     <span class="text-2xl font-bold text-ruby-600"><%= speaker.name.to_s.first.upcase %></span>
                   </div>
                 <% end %>
-                <p class="font-semibold arc-text-base"><%= speaker.name %></p>
+                <p class="font-semibold arc-text-base"><%= member_name(speaker.user, speaker.name, class: 'hover:underline') %></p>
                 <p class="text-sm arc-text-faint mt-1"><%= truncate(speaker.bio, length: 100) %></p>
               </div>
             <% end %>

@@ -1,0 +1,21 @@
+sw:
+  navigation:
+    my_profile: "Ona wasifu wangu"
+  members:
+    show:
+      edit: "Hariri wasifu"
+      private_own: "Wasifu wako ni wa faragha: ni wewe tu unayeweza kuuona. Ufanye wa umma katika mipangilio ya wasifu ili wanachama walioingia waweze kuuona."
+      private_admin: "Wasifu huu ni wa faragha. Unaweza kuuona kwa sababu wewe ni msimamizi wa shirika."
+      chapters: "Sura"
+      no_chapters: "Bado si mwanachama wa sura yoyote."
+      talks: "Mawasilisho"
+      no_talks: "Bado hakuna mawasilisho yaliyokubaliwa."
+      projects: "Miradi"
+      no_projects: "Bado hachangii mradi wowote."
+    settings:
+      bio: "Wasifu mfupi"
+      bio_placeholder: "Maneno machache kukuhusu, unachofanyia kazi, unachopenda kuhusu Ruby…"
+      bio_hint: "Huonyeshwa kwenye wasifu wako. Hadi herufi %{count}."
+      profile_public: "Fanya wasifu wangu kuwa wa umma"
+      profile_public_hint: "Wanachama walioingia wanaweza kuona jina lako, wasifu, GitHub, sura, mawasilisho yaliyokubaliwa na miradi. Barua pepe na nambari yako ya simu hazionyeshwi kamwe."
+      view_profile: "Ona wasifu wangu"
