@@ -20,6 +20,7 @@ class ChaptersController < ApplicationController
     @past_events = @chapter.past_events
     @featured_projects = @chapter.projects.featured.to_a
     @member_count = @chapter.member_count
+    @organizers = @chapter.organizers.order(:name)
   end
 
   private
@@ -40,16 +41,7 @@ class ChaptersController < ApplicationController
   end
 
   def load_country_data
-    @featured_members = load_featured_members
     @upcoming_events = load_upcoming_events
-  end
-
-  def load_featured_members
-    User
-      .joins(:chapters)
-      .where(chapters: { country_id: @country_param })
-      .distinct
-      .limit(3)
   end
 
   def load_upcoming_events

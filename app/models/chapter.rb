@@ -26,6 +26,10 @@ class Chapter < ApplicationRecord
   has_many :projects, dependent: :nullify
   has_many :users_chapters, dependent: :destroy
   has_many :users, through: :users_chapters
+  # Chapter admins, shown publicly as the chapter's leaders and organizers
+  has_many :organizer_memberships, -> { role_admin }, class_name: 'UsersChapter', inverse_of: :chapter,
+                                                      dependent: nil # removed with users_chapters
+  has_many :organizers, through: :organizer_memberships, source: :user
   has_many :events, dependent: :destroy
 
   # Validations

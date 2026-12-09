@@ -38,28 +38,30 @@
       <h2 class="font-bold arc-text-base text-2xl"><%= t('chapters.show.leaders_organizers') %></h2>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <% if @chapter.users.any? %>
-        <% @chapter.users.limit(4).each do |user| %>
+    <% if @organizers.any? %>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5" id="chapter-organizers">
+        <%# Name and GitHub only: never show members' email or phone on this public page %>
+        <% @organizers.each do |user| %>
           <div class="arc-card p-6 flex items-start gap-4 !transform-none !translate-y-0">
             <div class="w-12 h-12 rounded-full bg-ruby-600 flex items-center justify-center flex-shrink-0">
               <span class="text-white font-bold text-lg"><%= user.name.to_s.first.upcase %></span>
             </div>
             <div class="flex-1 min-w-0">
               <p class="font-bold arc-text-base text-base"><%= user.name %></p>
-              <p class="arc-text-faint text-sm truncate"><%= user.email %></p>
-              <div class="flex gap-3 mt-2">
-                <% if user.github_username.present? %>
+              <% if user.github_username.present? %>
+                <div class="flex gap-3 mt-2">
                   <a href="https://github.com/<%= user.github_username %>" target="_blank" rel="noopener" class="text-ruby-600 hover:text-ruby-700 text-sm flex items-center gap-1 font-medium">
                     <i class="fa-brands fa-github text-sm"></i> GitHub
                   </a>
-                <% end %>
-              </div>
+                </div>
+              <% end %>
             </div>
           </div>
         <% end %>
-      <% end %>
-    </div>
+      </div>
+    <% else %>
+      <p class="arc-text-faint"><%= t('chapters.show.no_organizers') %></p>
+    <% end %>
   </div>
 
   <%# ── UPCOMING EVENTS ── %>
