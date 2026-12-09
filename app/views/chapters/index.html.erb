@@ -1,6 +1,5 @@
 <% content_for(:title, t('chapters.index.page_title')) %>
 <% content_for(:description, t('chapters.index.page_description')) %>
-<% require 'digest' %>
 
 <%# ── HERO STRIP ── %>
 <div class="arc-hero-ruby py-14 px-6 lg:px-8">
@@ -73,30 +72,6 @@
   </div>
 
   <% if @country_param.present? %>
-    <%# Featured Members — hidden by design but structure preserved %>
-    <div class="mt-16" style="display: none">
-      <h2 class="text-2xl font-bold mb-6">Featured members</h2>
-      <% if @featured_members.present? %>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <% @featured_members.each do |member| %>
-            <div class="arc-card p-6">
-              <% gravatar = "https://www.gravatar.com/avatar/#{Digest::MD5.hexdigest(member.email.to_s.downcase)}?s=120&d=identicon" %>
-              <img src="<%= gravatar %>" alt="<%= member.name %>" class="w-20 h-20 rounded-full object-cover mb-3 border-2 border-ruby-100">
-              <p class="font-semibold text-gray-900"><%= member.name %></p>
-              <p class="text-sm text-gray-500">Member of the community</p>
-              <% if member.github_username.present? %>
-                <a href="https://github.com/<%= member.github_username %>" target="_blank" rel="noopener" class="text-ruby-600 text-sm hover:underline mt-2 inline-flex items-center gap-1">
-                  <i class="fa-brands fa-github text-sm"></i> GitHub
-                </a>
-              <% end %>
-            </div>
-          <% end %>
-        </div>
-      <% else %>
-        <div class="bg-ruby-50 rounded-xl p-6 text-gray-600">No featured members found for this country.</div>
-      <% end %>
-    </div>
-
     <%# Upcoming Events from that country — hidden by design but structure preserved %>
     <div class="mt-16" style="display: none">
       <h2 class="text-2xl font-bold mb-6">Upcoming events</h2>
