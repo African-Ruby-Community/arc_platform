@@ -13,6 +13,11 @@
             <%= simple_format(@proposal.decision_note) %>
           <% end %>
           <p><%= link_to t('talk_proposal_mailer.submitted.view'), talk_proposal_url(@proposal) %></p>
+          <% if @proposal.photo_missing? %>
+            <p><strong><%= t('speaker_photos.mailer.heading') %></strong></p>
+            <p><%= t('speaker_photos.mailer.body') %></p>
+            <p><%= link_to t('speaker_photos.show.add'), edit_talk_proposal_speaker_photo_url(@proposal) %></p>
+          <% end %>
           <% if @proposal.accepted? %>
             <p><strong><%= t('sharing.speaking_heading') %></strong></p>
             <p>

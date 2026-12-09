@@ -1,0 +1,31 @@
+fr:
+  speaker_photos:
+    edit:
+      title: "Votre photo d'intervenant"
+      intro: "Nous l'utilisons sur la page de l'événement, les affiches et les réseaux sociaux. Un portrait net et bien éclairé est idéal. Envoyez la meilleure résolution dont vous disposez."
+      current: "Photo actuelle"
+      label: "Photo"
+      hint: "JPEG, PNG ou WebP, %{max} Mo maximum."
+      uploading: "Envoi en cours…"
+      submit: "Enregistrer la photo"
+    show:
+      added: "Merci, nous avons votre photo."
+      missing_title: "Ajoutez votre photo d'intervenant"
+      missing_body: "Les organisateurs en ont besoin pour la page de l'événement et la promotion."
+      replace: "Remplacer la photo"
+      add: "Ajouter votre photo d'intervenant"
+    review:
+      title: "Photo de l'intervenant"
+      download: "Télécharger l'original"
+      missing: "Pas encore de photo."
+    mailer:
+      heading: "Encore une chose : votre photo d'intervenant"
+      body: "Merci d'ajouter une photo en haute résolution pour la page de l'événement et la promotion."
+    flash:
+      saved: "Votre photo a été enregistrée."
+      missing: "Choisissez une photo à envoyer."
+    errors:
+      type: "Choisissez une image JPEG, PNG ou WebP."
+      size: "Cette photo dépasse %{max} Mo. Choisissez-en une plus légère."
+      upload: "L'envoi a échoué. Vérifiez votre connexion et réessayez."
+      invalid_file: "Les photos doivent être au format JPEG, PNG ou WebP et faire au plus %{max} Mo."

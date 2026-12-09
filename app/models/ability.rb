@@ -70,6 +70,11 @@ class Ability
           event: { chapter_id: administered_chapter_ids, event_type: CHAPTER_REVIEWED_EVENT_TYPES }
     end
 
+    speaker_abilities(user)
+  end
+
+  # Speakers: their own proposals, and the photo once accepted
+  def speaker_abilities(user)
     can :create, TalkProposal do |proposal|
       proposal.user_id == user.id && proposal.event&.cfp_open?
     end
@@ -79,6 +84,9 @@ class Ability
     end
     can :withdraw, TalkProposal do |proposal|
       proposal.user_id == user.id && proposal.withdrawable?
+    end
+    can :update_photo, TalkProposal do |proposal|
+      proposal.user_id == user.id && proposal.photo_editable?
     end
   end
 end

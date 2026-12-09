@@ -18,6 +18,24 @@
     </div>
   <% end %>
 
+  <% if can?(:update_photo, @proposal) %>
+    <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border p-4 mb-8 <%= @proposal.photo_missing? ? 'border-amber-200 bg-amber-50' : 'border-gray-200' %>" id="speaker-photo">
+      <div class="flex items-center gap-3">
+        <% if @proposal.speaker_photo.attached? %>
+          <%= image_tag @proposal.speaker_photo.variant(:display), alt: '', class: 'w-14 h-14 rounded-full object-cover' %>
+          <p class="text-sm"><%= t('speaker_photos.show.added') %></p>
+        <% else %>
+          <div>
+            <p class="font-semibold text-amber-900"><%= t('speaker_photos.show.missing_title') %></p>
+            <p class="text-sm text-amber-800"><%= t('speaker_photos.show.missing_body') %></p>
+          </div>
+        <% end %>
+      </div>
+      <%= link_to (@proposal.speaker_photo.attached? ? t('speaker_photos.show.replace') : t('speaker_photos.show.add')),
+                  edit_talk_proposal_speaker_photo_path(@proposal), class: 'btn btn-sm btn-primary' %>
+    </div>
+  <% end %>
+
   <% if @proposal.accepted? %>
     <div class="rounded-xl border border-green-200 bg-green-50 p-4 mb-8 space-y-2" id="share-acceptance">
       <p class="font-semibold text-green-800"><%= t('sharing.speaking_heading') %></p>

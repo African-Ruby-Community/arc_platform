@@ -58,6 +58,24 @@
         <div class="text-sm text-gray-700"><%= simple_format(@proposal.speaker_bio) %></div>
       </section>
 
+      <% if @proposal.accepted? %>
+        <section class="rounded-xl border border-gray-200 p-4 space-y-2 text-sm" id="speaker-photo">
+          <h2 class="font-bold"><%= t('speaker_photos.review.title') %></h2>
+          <% photo = @proposal.speaker_photo %>
+          <% if photo.attached? %>
+            <%= image_tag photo.variant(:display), alt: '', class: 'w-32 h-32 rounded-xl object-cover' %>
+            <p class="text-gray-500">
+              <% if photo.metadata[:width] %><%= photo.metadata[:width] %> × <%= photo.metadata[:height] %> px · <% end %>
+              <%= number_to_human_size(photo.byte_size) %>
+            </p>
+            <%= link_to t('speaker_photos.review.download'), rails_blob_path(photo, disposition: 'attachment'),
+                        class: 'btn btn-outline btn-sm', id: 'download-original' %>
+          <% else %>
+            <p class="text-gray-500"><%= t('speaker_photos.review.missing') %></p>
+          <% end %>
+        </section>
+      <% end %>
+
       <section class="rounded-xl border border-gray-200 p-4 space-y-2 text-sm" id="speaker-contact">
         <h2 class="font-bold"><%= t('proposal_reviews.show.contact') %></h2>
         <p>

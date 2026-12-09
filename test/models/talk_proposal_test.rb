@@ -178,4 +178,68 @@ class TalkProposalTest < ActiveSupport::TestCase
     assert_equal({ contact_email: 'talks@example.com', whatsapp_number: '+255700000000' },
                  TalkProposal.contact_defaults_for(user))
   end
+
+  # --- Speaker photo ---
+
+  def accepted_proposal
+    create_proposal(event: open_cfp_event, user: users(:member)).tap { |proposal| proposal.decide!('accepted') }
+  end
+
+  def photo_upload(name = 'speaker.jpg', type = 'image/jpeg')
+    { io: file_fixture(name).open, filename: name, content_type: type }
+  end
+
+  test 'speaker photos must be JPEG, PNG or WebP up to 10 MB' do
+    proposal = accepted_proposal
+
+    proposal.speaker_photo.attach(photo_upload)
+    assert proposal.valid?
+
+    proposal.speaker_photo.attach(photo_upload('not_an_image.txt', 'text/plain'))
+    assert_not proposal.valid?
+    assert proposal.errors[:speaker_photo].any?
+
+    too_big = ActiveStorage::Blob.create_and_upload!(**photo_upload)
+    too_big.update_columns(byte_size: TalkProposal::PHOTO_MAX_SIZE + 1) # rubocop:disable Rails/SkipsModelValidations
+    proposal.speaker_photo.attach(too_big)
+    assert_not proposal.valid?
+    assert proposal.errors[:speaker_photo].any?
+  end
+
+  test 'photos can be added while accepted and until the event ends' do
+    proposal = create_proposal(event: open_cfp_event, user: users(:member))
+    assert_not proposal.photo_editable?
+
+    proposal.decide!('accepted')
+    assert proposal.photo_editable?
+    assert proposal.photo_missing?
+
+    proposal.event.update_columns(start_datetime: 2.days.ago, end_datetime: 1.day.ago) # rubocop:disable Rails/SkipsModelValidations
+    assert_not proposal.reload.photo_editable?
+  end
+
+  test 'the photo is removed when the proposal is withdrawn or rejected' do
+    [->(p) { p.withdraw! }, ->(p) { p.decide!('rejected') }].each do |remove|
+      proposal = accepted_proposal
+      proposal.speaker_photo.attach(photo_upload)
+      proposal.save!
+
+      perform_enqueued_jobs { remove.call(proposal) }
+
+      assert_not proposal.reload.speaker_photo.attached?
+    end
+  end
+
+  test 'event speakers show the proposal photo unless organizers set one' do
+    proposal = accepted_proposal
+    speaker = proposal.speaker
+    assert_nil speaker.display_photo
+
+    proposal.speaker_photo.attach(photo_upload)
+    proposal.save!
+    assert_kind_of ActiveStorage::VariantWithRecord, speaker.reload.display_photo
+
+    speaker.photo.attach(photo_upload('speaker.png', 'image/png'))
+    assert_equal speaker.photo, speaker.display_photo
+  end
 end

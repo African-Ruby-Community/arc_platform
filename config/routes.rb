@@ -16,6 +16,9 @@ Rails.application.routes.draw do
   # "My talks": the speaker's own proposals
   resources :talk_proposals, only: %i[index show edit update] do
     member { patch :withdraw }
+    # Accepted speakers: high-resolution photo, uploaded straight to storage
+    resource :speaker_photo, only: %i[edit update]
+    resources :speaker_photo_uploads, only: %i[create]
   end
   resources :conferences, only: %i[index]
   # Public calls for proposals: /cfp lists them, /cfp/:id is the page to share

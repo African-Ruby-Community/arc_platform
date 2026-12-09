@@ -1,0 +1,31 @@
+sw:
+  speaker_photos:
+    edit:
+      title: "Picha yako ya mzungumzaji"
+      intro: "Tunaitumia kwenye ukurasa wa tukio, mabango na mitandao ya kijamii. Picha ya uso iliyo wazi na yenye mwanga mzuri ni bora. Tafadhali pakia picha yenye ubora wa juu zaidi ulionao."
+      current: "Picha ya sasa"
+      label: "Picha"
+      hint: "JPEG, PNG au WebP, hadi MB %{max}."
+      uploading: "Inapakia…"
+      submit: "Hifadhi picha"
+    show:
+      added: "Asante, tumepokea picha yako."
+      missing_title: "Ongeza picha yako ya mzungumzaji"
+      missing_body: "Waandaaji wanaihitaji kwa ukurasa wa tukio na matangazo."
+      replace: "Badilisha picha"
+      add: "Ongeza picha yako ya mzungumzaji"
+    review:
+      title: "Picha ya mzungumzaji"
+      download: "Pakua picha asili"
+      missing: "Bado hakuna picha."
+    mailer:
+      heading: "Jambo moja zaidi: picha yako ya mzungumzaji"
+      body: "Tafadhali ongeza picha yenye ubora wa juu kwa ukurasa wa tukio na matangazo."
+    flash:
+      saved: "Picha yako imehifadhiwa."
+      missing: "Chagua picha ya kupakia."
+    errors:
+      type: "Tafadhali chagua picha ya JPEG, PNG au WebP."
+      size: "Picha hii ni kubwa kuliko MB %{max}. Tafadhali chagua ndogo zaidi."
+      upload: "Upakiaji umeshindwa. Angalia muunganisho wako kisha ujaribu tena."
+      invalid_file: "Picha lazima ziwe JPEG, PNG au WebP na zisizidi MB %{max}."

@@ -8,6 +8,12 @@
 <% end %>
 
 <%= t('talk_proposal_mailer.submitted.view') %>: <%= talk_proposal_url(@proposal) %>
+<% if @proposal.photo_missing? %>
+
+<%= t('speaker_photos.mailer.heading') %>
+<%= t('speaker_photos.mailer.body') %>
+<%= t('speaker_photos.show.add') %>: <%= edit_talk_proposal_speaker_photo_url(@proposal) %>
+<% end %>
 <% if @proposal.accepted? %>
 
 <%= t('sharing.speaking_heading') %>
