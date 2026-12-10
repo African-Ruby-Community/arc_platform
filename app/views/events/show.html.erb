@@ -6,6 +6,9 @@
 <% content_for :json_ld, event_json_ld(@event) %>
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <% if can?(:update, @event) %>
+    <div class="mb-6"><%= render 'events/manage_bar', event: @event %></div>
+  <% end %>
   <%# Phones: header, sidebar, body. Large screens: sidebar sticks on the right next to everything %>
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-x-10 items-start">
 
