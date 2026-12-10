@@ -304,4 +304,17 @@ class EventTest < ActiveSupport::TestCase
     event.cfp_closes_at = event.start_datetime - 1.day
     assert event.valid?, event.errors.full_messages.to_sentence
   end
+
+  test 'price_known? is false only for a paid event without an amount' do
+    event = events(:published_upcoming)
+    assert event.price_known?, 'free'
+
+    event.assign_attributes(payment_status: 'paid', price_cents: 5000)
+    assert event.price_known?
+
+    event.price_cents = 0
+    assert_not event.price_known?
+    event.price_cents = nil
+    assert_not event.price_known?
+  end
 end
