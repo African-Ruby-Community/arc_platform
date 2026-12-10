@@ -28,7 +28,7 @@
         <i class="fa-solid fa-chevron-down text-xs"></i>
       </label>
       <ul tabindex="0" class="dropdown-content menu p-2 shadow-xl bg-white border border-gray-100 rounded-2xl w-56 mt-2 z-20">
-        <li><%= link_to "All Countries", chapters_path, class: "rounded-lg text-sm #{@country_param.blank? ? 'font-bold text-ruby-600' : ''}" %></li>
+        <li><%= link_to "All Countries", chapters_path(country: ChaptersController::ALL_COUNTRIES), class: "rounded-lg text-sm #{@country_param.blank? ? 'font-bold text-ruby-600' : ''}" %></li>
         <% @countries.each do |country| %>
           <li>
             <%= link_to chapters_path(country: country.id), class: "rounded-lg flex items-center gap-2 text-sm #{@country_param == country.id.to_s ? 'font-bold text-ruby-600' : ''}" do %>
