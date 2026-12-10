@@ -1,0 +1,13 @@
+en:
+  privacy:
+    page_title: "Privacy notice"
+    title: "Privacy notice"
+    badge: "Your data"
+    page_description: "What personal data the African Ruby Community collects, why, who can see it, and your rights."
+    last_updated: "Last updated: %{date}"
+    english_only: ""
+    link: "privacy notice"
+    read_notice: "Read our privacy notice."
+    signup_notice_html: "By creating an account you agree to our %{code_of_conduct}. Our %{privacy} explains how we use your details."
+  footer:
+    privacy: "Privacy"

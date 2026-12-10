@@ -1,0 +1,13 @@
+sw:
+  privacy:
+    page_title: "Taarifa ya faragha"
+    title: "Taarifa ya faragha"
+    badge: "Data yako"
+    page_description: "Data binafsi ambazo African Ruby Community hukusanya, kwa nini, nani anaweza kuziona, na haki zako."
+    last_updated: "Ilisasishwa mwisho: %{date}"
+    english_only: "Taarifa hii inapatikana kwa Kiingereza pekee kwa sasa. Kwa maswali, andika kwa organisers@rubycommunity.africa."
+    link: "taarifa ya faragha"
+    read_notice: "Soma taarifa yetu ya faragha."
+    signup_notice_html: "Kwa kufungua akaunti unakubali %{code_of_conduct} zetu. Soma %{privacy} ili kujua jinsi tunavyotumia taarifa zako."
+  footer:
+    privacy: "Faragha"

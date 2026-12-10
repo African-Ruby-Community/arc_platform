@@ -1,0 +1,13 @@
+fr:
+  privacy:
+    page_title: "Avis de confidentialité"
+    title: "Avis de confidentialité"
+    badge: "Vos données"
+    page_description: "Quelles données personnelles l'African Ruby Community collecte, pourquoi, qui peut les voir, et vos droits."
+    last_updated: "Dernière mise à jour : %{date}"
+    english_only: "Cet avis n'est disponible qu'en anglais pour le moment. Pour toute question, écrivez à organisers@rubycommunity.africa."
+    link: "avis de confidentialité"
+    read_notice: "Lire notre avis de confidentialité."
+    signup_notice_html: "En créant un compte, vous acceptez notre %{code_of_conduct}. Notre %{privacy} explique comment nous utilisons vos informations."
+  footer:
+    privacy: "Confidentialité"

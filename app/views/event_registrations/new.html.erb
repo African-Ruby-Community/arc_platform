@@ -61,7 +61,10 @@
 
       <label class="flex items-start gap-3 cursor-pointer">
         <%= form.check_box :consent, { required: true, class: 'checkbox checkbox-sm mt-0.5' }, 'true', 'false' %>
-        <span class="text-sm arc-text-base"><%= t('event_registrations.form.consent') %></span>
+        <span class="text-sm arc-text-base">
+          <%= t('event_registrations.form.consent') %>
+          <%= link_to t('privacy.read_notice'), landing_privacy_path, target: '_blank', class: 'text-ruby-600 hover:underline', id: 'registration-privacy-link' %>
+        </span>
       </label>
       <label class="flex items-start gap-3 cursor-pointer">
         <%= form.check_box :future_events_opt_in, { class: 'checkbox checkbox-sm mt-0.5' }, 'true', 'false' %>

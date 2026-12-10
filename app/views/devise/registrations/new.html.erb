@@ -113,6 +113,11 @@
 
       <%= render "shared/cloudflare_turnstile" %>
 
+      <p class="text-xs text-base-content/60 text-center" id="signup-privacy">
+        <%= t('privacy.signup_notice_html', privacy: link_to(t('privacy.link'), landing_privacy_path, class: 'underline'),
+                                            code_of_conduct: link_to(t('footer.code_of_conduct'), landing_code_of_conduct_path, class: 'underline')) %>
+      </p>
+
       <div class="pt-2">
         <%= f.button :button, t('devise.views.registrations.new.submit_button'),
                      class: 'w-full justify-center text-base py-3.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
