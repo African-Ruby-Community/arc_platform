@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_130000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -74,6 +74,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_090000) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "event_registrations", force: :cascade do |t|
+    t.datetime "cancelled_at"
+    t.datetime "consented_at", null: false
+    t.datetime "created_at", null: false
+    t.string "email", null: false
+    t.bigint "event_id", null: false
+    t.boolean "future_events_opt_in", default: false, null: false
+    t.string "name", null: false
+    t.string "status", default: "registered", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id"
+    t.index ["event_id", "email"], name: "index_event_registrations_on_event_id_and_email", unique: true
+    t.index ["event_id", "status"], name: "index_event_registrations_on_event_id_and_status"
+    t.index ["event_id"], name: "index_event_registrations_on_event_id"
+    t.index ["user_id"], name: "index_event_registrations_on_user_id"
+  end
+
   create_table "events", force: :cascade do |t|
     t.datetime "cfp_closes_at"
     t.text "cfp_description"
@@ -89,6 +106,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_090000) do
     t.decimal "longitude", precision: 11, scale: 8
     t.string "payment_status", default: "free"
     t.integer "price_cents", default: 0
+    t.integer "registration_capacity"
+    t.datetime "registration_closes_at"
+    t.boolean "registration_enabled", default: false, null: false
+    t.text "registration_intro"
+    t.datetime "registration_opens_at"
     t.string "slug"
     t.datetime "start_datetime", null: false
     t.string "status", default: "draft", null: false
@@ -449,6 +471,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_090000) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "event_registrations", "events"
+  add_foreign_key "event_registrations", "users"
   add_foreign_key "events", "chapters"
   add_foreign_key "motor_alert_locks", "motor_alerts", column: "alert_id"
   add_foreign_key "motor_alerts", "motor_queries", column: "query_id"

@@ -1,0 +1,102 @@
+en:
+  event_registrations:
+    new:
+      title: "Register for %{event}"
+      description: "Register to attend %{event} with Africa Ruby Community."
+      heading: "Register"
+    spots_left:
+      one: "1 spot left"
+      other: "%{count} spots left"
+    state:
+      full: "This event is full."
+      not_yet_open: "Registration opens %{date}."
+      closed: "Registration for this event is closed."
+      "off": "This event doesn't take registrations here."
+    form:
+      name: "Name"
+      email: "Email"
+      email_from_account: "Your account's email. We'll send your confirmation there."
+      consent: "I agree that Africa Ruby Community uses my name and email to organize this event and to send me information about it, such as my confirmation, a reminder and the event materials. (required)"
+      future_events_opt_in: "Also send me news about future events and content from Africa Ruby Community. (optional)"
+      submit: "Register"
+      no_account_needed: "No account needed. You'll get a confirmation email with a calendar invite."
+    card:
+      title: "Registration"
+      registered: "You're registered."
+      registered_hint: "Your confirmation email has a link to view or cancel your registration."
+      register: "Register"
+      closes: "Closes %{date}"
+    flash:
+      registered: "Check your inbox: we've sent the confirmation to %{email}."
+      turnstile_failed: "We couldn't verify that you're human. Please try again."
+    manage:
+      title: "Your registration for %{event}"
+      heading: "Your registration"
+      registered: "You're registered."
+      cancelled: "This registration is cancelled."
+      cancel: "Cancel my registration"
+      cancel_confirm: "Cancel your registration? Your spot goes to someone else."
+      cancelled_notice: "Your registration is cancelled."
+      register_again: "Register again"
+  event_attendees:
+    title: "Registrations for %{event}"
+    heading: "Registrations"
+    event_link:
+      one: "Registrations (%{count})"
+      other: "Registrations (%{count})"
+    counts: "%{registered} registered, %{cancelled} cancelled"
+    capacity: "capacity %{capacity}"
+    form_link: "Registration form"
+    download_csv: "Download CSV"
+    privacy: "Attendees' details are only for organizing this event. Only this chapter's admins and organization admins can see this page. Don't share the list or the CSV."
+    registered_at: "Registered"
+    status: "Status"
+    opt_in: "Future events"
+    member: "Member"
+    "yes": "Yes"
+    none: "Nobody has registered yet. Share the registration form to get started."
+    statuses:
+      registered: "Registered"
+      cancelled: "Cancelled"
+  event_registration_mailer:
+    confirmation:
+      subject: "You're registered: %{event}"
+      greeting: "Hi %{name},"
+      body: "You're registered for %{event}. See you there!"
+      when: "When"
+      where: "Where"
+      details: "Event details"
+      calendar: "We've attached a calendar invite (.ics) you can add to your calendar."
+      manage: "View or cancel your registration"
+  events:
+    form:
+      registration_section: "Registration"
+      registration_hint: "Let people register on this site. No account needed: they give a name and email, and get a confirmation email. For paid events, keep using the ticketing site."
+      registration_enabled: "Take registrations on this site"
+      registration_opens_at: "Opens (optional)"
+      registration_closes_at: "Closes (optional)"
+      registration_capacity: "Capacity (optional)"
+      registration_capacity_placeholder: "No limit"
+      registration_intro: "Message on the registration form (optional)"
+      registration_intro_placeholder: "E.g. Bring a laptop with Ruby 3.3 or later installed."
+  activerecord:
+    attributes:
+      event:
+        registration_closes_at: "Registration closing date"
+        registration_capacity: "Registration capacity"
+      event_registration:
+        consent: "Consent"
+    errors:
+      models:
+        event:
+          attributes:
+            registration_closes_at:
+              registration_after_opens: "must be after the opening date"
+              registration_before_event_ends: "must be before the event ends"
+        event_registration:
+          attributes:
+            base:
+              registration_closed: "Registration for this event is closed"
+              event_full: "This event is full"
+            consent:
+              accepted: "is needed to register: tick the box to agree"

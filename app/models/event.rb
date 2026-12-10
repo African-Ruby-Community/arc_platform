@@ -1,13 +1,16 @@
 # frozen_string_literal: true
 
 class Event < ApplicationRecord
+  include EventRegistrationSettings
+
   EVENT_TYPES = %w[meetup conference workshop].freeze
 
   # Associations
   # Times are stored in UTC; the event's time zone (IANA name) is used to read
   # form input and to display them (see EventTimesHelper)
   DEFAULT_TIME_ZONE = 'Africa/Nairobi'
-  TIME_ATTRIBUTES = %i[start_datetime end_datetime cfp_opens_at cfp_closes_at].freeze
+  TIME_ATTRIBUTES = (%i[start_datetime end_datetime cfp_opens_at cfp_closes_at] +
+                     EventRegistrationSettings::REGISTRATION_TIMES).freeze
 
   # Zone for an IANA name ("Africa/Lagos"), falling back to Nairobi
   def self.time_zone_for(name)

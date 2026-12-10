@@ -1,0 +1,11 @@
+<%= t('event_registration_mailer.confirmation.greeting', name: @registration.name) %>
+
+<%= t('event_registration_mailer.confirmation.body', event: @event.title) %>
+
+<%= t('event_registration_mailer.confirmation.when') %>: <%= strip_tags(event_date_range(@event, :long)) %>, <%= strip_tags(event_time_range(@event)) %>
+<%= t('event_registration_mailer.confirmation.where') %>: <%= @event.location_name.presence || t('events.show.location_tba') %>
+<%= t('event_registration_mailer.confirmation.details') %>: <%= @event_url %>
+
+<%= t('event_registration_mailer.confirmation.calendar') %>
+
+<%= t('event_registration_mailer.confirmation.manage') %>: <%= @manage_url %>

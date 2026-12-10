@@ -1,0 +1,31 @@
+<%# Registration card in the event sidebar, when the event takes registrations %>
+<% state = event.registration_state %>
+<% unless state == :off %>
+  <div class="arc-card p-5 space-y-3" id="event-registration">
+    <p class="font-semibold arc-text-base"><i class="fa-solid fa-ticket text-ruby-600 mr-1.5"></i><%= t('event_registrations.card.title') %></p>
+    <% if user_signed_in? && event.registrations.active.exists?(user: current_user) %>
+      <p class="text-sm font-semibold text-green-700" id="already-registered"><i class="fa-solid fa-circle-check mr-1"></i><%= t('event_registrations.card.registered') %></p>
+      <p class="text-xs arc-text-faint"><%= t('event_registrations.card.registered_hint') %></p>
+    <% elsif state == :open && !event.registration_full? %>
+      <% if (spots = event.spots_left) %>
+        <p class="text-sm text-ruby-600 font-semibold"><%= t('event_registrations.spots_left', count: spots) %></p>
+      <% end %>
+      <% if event.registration_closes_at %>
+        <p class="text-sm arc-text-faint"><i class="fa-regular fa-clock mr-1"></i><%= t('event_registrations.card.closes', date: cfp_deadline(event, :registration_closes_at)) %></p>
+      <% end %>
+      <%= link_to t('event_registrations.card.register'), event_register_path(event), class: 'arc-btn-ruby w-full justify-center', id: 'register-button' %>
+    <% elsif state == :open %>
+      <p class="text-sm arc-text-faint"><%= t('event_registrations.state.full') %></p>
+    <% elsif state == :not_yet_open %>
+      <p class="text-sm arc-text-faint"><%= t('event_registrations.state.not_yet_open', date: cfp_deadline(event, :registration_opens_at)) %></p>
+    <% else %>
+      <p class="text-sm arc-text-faint"><%= t('event_registrations.state.closed') %></p>
+    <% end %>
+  </div>
+<% end %>
+
+<%# Organizers' link to the attendee list %>
+<% if user_signed_in? && can?(:update, event) && (event.registration_enabled? || event.registrations.exists?) %>
+  <%= link_to t('event_attendees.event_link', count: event.registered_count), event_attendees_path(event),
+              class: 'arc-btn-outline w-full justify-center', id: 'event-attendees-link' %>
+<% end %>

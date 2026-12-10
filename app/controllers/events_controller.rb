@@ -121,6 +121,7 @@ class EventsController < ApplicationController
               :status, :event_type, :location_name,
               :payment_status, :price_cents, :chapter_id, :image,
               :cfp_opens_at, :cfp_closes_at, :cfp_description, :international, :ticket_url, :timezone,
+              *EventRegistrationSettings::FORM_ATTRIBUTES,
               # [[...]]: nested rows arrive as a numbered hash; a plain %i[] silently drops them
               { speakers_attributes: [%i[id name bio photo _destroy]],
                 ticket_tiers_attributes: [%i[id name price currency description position _destroy]] }]

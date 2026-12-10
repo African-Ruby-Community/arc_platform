@@ -1,0 +1,48 @@
+# frozen_string_literal: true
+
+require 'csv'
+
+# Who registered for an event, for the people who can edit it (the chapter's
+# admins and organization admins): /events/:event_id/attendees(.csv)
+class EventAttendeesController < ApplicationController
+  CSV_COLUMNS = %w[name email status registered_at cancelled_at future_events_opt_in member].freeze
+
+  before_action :set_event
+  before_action { authorize! :update, @event }
+
+  # GET /events/:event_id/attendees
+  def index
+    @registrations = @event.registrations.includes(:user)
+                           .in_order_of(:status, EventRegistration::STATUSES).order(:created_at)
+    respond_to do |format|
+      format.html { @counts = @event.registrations.group(:status).count }
+      format.csv do
+        send_data attendees_csv, type: 'text/csv; charset=utf-8',
+                                 filename: "#{@event.slug}-attendees-#{Date.current.iso8601}.csv"
+      end
+    end
+  end
+
+  private
+
+  def set_event
+    @event = Event.find_by!(slug: params[:event_id])
+  end
+
+  def attendees_csv
+    CSV.generate do |csv|
+      csv << CSV_COLUMNS
+      @registrations.each do |registration|
+        csv << [registration.name, registration.email, registration.status, registration.created_at.iso8601,
+                registration.cancelled_at&.iso8601, registration.future_events_opt_in?, registration.user_id.present?]
+               .map { |value| spreadsheet_safe(value) }
+      end
+    end
+  end
+
+  # Names are typed by the public: a leading = + - @ would run as a formula in
+  # Excel or Sheets, so prefix it with a quote
+  def spreadsheet_safe(value)
+    value.is_a?(String) && value.start_with?('=', '+', '-', '@', "\t", "\r") ? "'#{value}" : value
+  end
+end
