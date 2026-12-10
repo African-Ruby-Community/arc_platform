@@ -12,21 +12,10 @@
 
   <%# Header: avatar, name, GitHub, bio. Never email or phone. %>
   <div class="flex flex-wrap items-start gap-5 mb-10" id="member-header">
-    <% if @member.avatar_url %>
-      <%= image_tag @member.avatar_url, alt: '', class: 'w-24 h-24 rounded-full object-cover border-2 border-ruby-100' %>
-    <% else %>
-      <div class="w-24 h-24 rounded-full bg-ruby-600 flex items-center justify-center">
-        <span class="text-white font-bold text-3xl"><%= @member.name.to_s.first.upcase %></span>
-      </div>
-    <% end %>
+    <%= member_avatar(@member, size: 'w-24 h-24', text: 'text-3xl', class: 'border-2 border-ruby-100') %>
     <div class="flex-1 min-w-0">
       <h1 class="text-3xl font-extrabold arc-text-base"><%= @member.name %></h1>
-      <% if @member.github_username.present? %>
-        <%= link_to "https://github.com/#{@member.github_username}", target: '_blank', rel: 'noopener',
-                                                                       class: 'inline-flex items-center gap-1 text-ruby-600 hover:underline text-sm mt-1' do %>
-          <i class="fa-brands fa-github"></i> @<%= @member.github_username %>
-        <% end %>
-      <% end %>
+      <%= github_link(@member, class: 'text-ruby-600 hover:underline text-sm mt-1') %>
       <% if @member.bio.present? %>
         <div class="arc-text-base mt-4 space-y-2" id="member-bio"><%= simple_format(@member.bio) %></div>
       <% end %>

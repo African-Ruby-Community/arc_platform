@@ -32,6 +32,10 @@ class UsersChapter < ApplicationRecord
   # Per-chapter role. Admins manage the chapter's events; members don't.
   enum :role, { member: 0, admin: 1 }, prefix: true, default: :member
 
+  # Organizers run the chapter on the ground and are listed on its page. This
+  # is independent of the role: an organizer gets no extra platform rights.
+  scope :organizers, -> { where(organizer: true) }
+
   # Validations
   validates :chapter_id, uniqueness: { scope: :user_id }
 

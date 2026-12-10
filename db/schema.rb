@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_10_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -438,10 +438,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_090000) do
     t.bigint "chapter_id", null: false
     t.datetime "created_at", null: false
     t.boolean "main_chapter", default: false
+    t.boolean "organizer", default: false, null: false
     t.integer "role", default: 0, null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.index ["chapter_id"], name: "index_users_chapters_on_chapter_id"
+    t.index ["chapter_id"], name: "index_users_chapters_organizers", where: "organizer"
     t.index ["user_id", "chapter_id"], name: "index_users_chapters_on_user_id_and_chapter_id", unique: true
     t.index ["user_id", "role"], name: "index_users_chapters_on_user_id_and_role"
     t.index ["user_id"], name: "index_users_chapters_one_main_per_user", unique: true, where: "main_chapter"

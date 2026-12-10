@@ -78,6 +78,7 @@ class User < ApplicationRecord
 
   # Validations
   validates :email, :name, presence: true
+  normalizes :github_username, with: ->(value) { clean_github_username(value) }
   validates :github_username, :phone_number, uniqueness: true, allow_blank: true
   validates :bio, length: { maximum: BIO_MAX_LENGTH }
   validates :profile_slug, presence: true, uniqueness: true
@@ -99,9 +100,29 @@ class User < ApplicationRecord
     users_chapters.find_by(chapter: chapter) || users_chapters.create(chapter: chapter, role: :member)
   end
 
-  # GitHub avatar for profiles (nil without a GitHub username)
-  def avatar_url
-    "https://github.com/#{github_username}.png?size=200" if github_username.present?
+  # GitHub usernames: letters, digits and single hyphens, at most 39 characters
+  GITHUB_HANDLE = /\A[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}\z/i
+
+  # "@name", "github.com/name" or a pasted profile URL -> "name"
+  def self.clean_github_username(value)
+    handle = value.to_s.strip.sub(%r{\A(?:https?://)?(?:www\.)?github\.com/}i, '').sub(/\A@/, '')
+    handle.split(%r{[/?#]}).first.to_s.presence
+  end
+
+  # The GitHub username to link and show, or nil if there isn't a usable one.
+  # Cleans values saved before usernames were normalized.
+  def github_handle
+    handle = self.class.clean_github_username(github_username)
+    handle if handle&.match?(GITHUB_HANDLE)
+  end
+
+  def github_url
+    "https://github.com/#{github_handle}" if github_handle
+  end
+
+  # GitHub avatar for profiles (nil without a usable GitHub username)
+  def avatar_url(size: 200)
+    "https://github.com/#{github_handle}.png?size=#{size}" if github_handle
   end
 
   # Talks accepted for published events, newest event first

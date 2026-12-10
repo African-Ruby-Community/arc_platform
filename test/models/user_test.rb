@@ -209,4 +209,31 @@ class UserTest < ActiveSupport::TestCase
     assert_not user.valid?
     assert user.errors.of_kind?(:bio, :too_long)
   end
+
+  test 'GitHub usernames are saved without @ or the profile URL' do
+    GithubAccountVerifier.stubs(:exists?).returns(true)
+    ['octocat', '@octocat', ' octocat ', 'github.com/octocat', 'https://github.com/octocat',
+     'https://www.github.com/octocat/', 'http://github.com/octocat?tab=repositories'].each do |typed|
+      user = User.new(github_username: typed)
+      assert_equal 'octocat', user.github_username, typed.inspect
+    end
+    assert_nil User.new(github_username: ' ').github_username
+  end
+
+  test 'GitHub link and photo use a clean username, even one saved before cleaning' do
+    user = users(:member)
+    user.update_columns(github_username: 'https://github.com/octo-cat/') # rubocop:disable Rails/SkipsModelValidations
+    assert_equal 'octo-cat', user.github_handle
+    assert_equal 'https://github.com/octo-cat', user.github_url
+    assert_equal 'https://github.com/octo-cat.png?size=200', user.avatar_url
+    assert_equal 'https://github.com/octo-cat.png?size=64', user.avatar_url(size: 64)
+
+    user.update_columns(github_username: 'not a username!') # rubocop:disable Rails/SkipsModelValidations
+    assert_nil user.github_handle
+    assert_nil user.github_url
+    assert_nil user.avatar_url
+
+    user.update_columns(github_username: nil) # rubocop:disable Rails/SkipsModelValidations
+    assert_nil user.github_url
+  end
 end
