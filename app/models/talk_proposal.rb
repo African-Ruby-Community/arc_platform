@@ -25,6 +25,8 @@ class TalkProposal < ApplicationRecord
   belongs_to :event
   belongs_to :user
   # The event speaker created when the proposal is accepted
+  # Deleting the proposal (e.g. in the admin) takes the speaker off upcoming
+  # events; past programmes keep it, unlinked (as when an account is deleted)
   has_one :speaker, dependent: :nullify
 
   # Validations
@@ -44,6 +46,8 @@ class TalkProposal < ApplicationRecord
 
   # Callbacks
   before_create -> { self.submitted_at ||= Time.current }
+  # Runs before the :nullify above, so the speaker is still linked
+  before_destroy :remove_upcoming_speaker, prepend: true
 
   normalizes :contact_email, with: ->(email) { email.strip.downcase }
   # Keep + and digits only: "+254 712-345 (678)" -> "+254712345678"
@@ -121,6 +125,10 @@ class TalkProposal < ApplicationRecord
   end
 
   private
+
+  def remove_upcoming_speaker
+    speaker.destroy! if speaker && event.end_datetime > Time.current
+  end
 
   def sync_speaker!
     record = speaker || build_speaker(event: event)

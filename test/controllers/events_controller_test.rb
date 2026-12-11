@@ -388,4 +388,27 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     end
     assert_redirected_to events_url
   end
+
+  test 'the price is hidden when a paid event has no amount set' do
+    @event.update!(payment_status: 'paid', price_cents: 0)
+
+    get event_url(@event)
+    assert_select '#event-price', count: 0
+    assert_no_match '$0.00', response.body
+
+    get events_url
+    assert_response :success
+    assert_no_match '$0.00', response.body
+  end
+
+  test 'the price is shown for free events and paid events with an amount' do
+    get event_url(@event)
+    assert_select '#event-price', text: /Free/
+
+    @event.update!(payment_status: 'paid', price_cents: 5000)
+    get event_url(@event)
+    assert_select '#event-price', text: /\$50\.00/
+    get events_url
+    assert_match '$50.00', response.body
+  end
 end

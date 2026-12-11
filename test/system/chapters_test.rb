@@ -27,6 +27,17 @@ class ChaptersTest < ApplicationSystemTestCase
     assert_no_text @nairuby.name
   end
 
+  test 'choosing All Countries shows every chapter' do
+    visit chapters_url
+    assert_no_text @kigali.name
+
+    find('.dropdown label', text: @kenya.name).click
+    click_on 'All Countries'
+
+    assert_text @nairuby.name
+    assert_text @kigali.name
+  end
+
   test 'clicking a chapter card opens the chapter page' do
     visit chapters_url
 
