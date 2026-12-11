@@ -239,6 +239,7 @@ en:
       title: "Chapters"
       page_title: "Chapters"
       mini_title: "Local Chapters"
+      all_countries: "All Countries"
       page_description: "A showcase of the different ruby communities spread across the East African region."
       card:
         your_chapter: "Your chapter"
