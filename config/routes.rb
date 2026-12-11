@@ -12,6 +12,8 @@ Rails.application.routes.draw do
   resources :countries, only: %i[index show]
   resources :learning_materials, only: %i[index]
   resources :events do
+    # Publish, unpublish or archive from the event page
+    resource :status, controller: :event_statuses, only: %i[update]
     resources :talk_proposals, only: %i[new create]
     # Reviewers: /events/:event_id/proposals
     resources :reviews, controller: :proposal_reviews, path: 'proposals', only: %i[index show update]

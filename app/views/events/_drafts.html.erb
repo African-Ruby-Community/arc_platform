@@ -1,0 +1,23 @@
+<%# Drafts the viewer can edit: only they and other organizers can see these %>
+<div class="max-w-7xl mx-auto px-6 lg:px-8 pt-8" id="your-drafts">
+  <div class="arc-card p-5 !transform-none">
+    <h2 class="font-bold arc-text-base text-lg flex items-center gap-2">
+      <i class="fa-regular fa-file-lines text-ruby-600"></i> <%= t('event_management.drafts.title', count: drafts.size) %>
+    </h2>
+    <p class="arc-text-faint text-sm mb-3"><%= t('event_management.drafts.subtitle') %></p>
+    <ul class="divide-y arc-border">
+      <% drafts.each do |event| %>
+        <li class="py-2 flex flex-wrap items-center justify-between gap-2" id="<%= dom_id(event, :draft) %>">
+          <div class="min-w-0">
+            <%= link_to event.title, event_path(event), class: 'font-semibold arc-text-base hover:underline' %>
+            <span class="arc-text-faint text-sm">
+              · <%= event_date_range(event, :long) %>
+              <% if event.chapter %>· <%= event.chapter.name %><% end %>
+            </span>
+          </div>
+          <%= link_to t('event_management.edit'), edit_event_path(event), class: 'btn btn-xs btn-outline' %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>

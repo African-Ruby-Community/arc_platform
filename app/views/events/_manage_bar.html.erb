@@ -1,0 +1,19 @@
+<%# Shown to people who can edit the event: its status, and quick actions %>
+<% badge = { 'draft' => 'arc-badge-amber', 'published' => 'arc-badge-green', 'archived' => 'arc-badge-ruby' }[event.status] %>
+<div class="arc-card p-4 flex flex-wrap items-center justify-between gap-3 !transform-none" id="event-manage-bar">
+  <div class="flex flex-wrap items-center gap-2 min-w-0">
+    <span class="arc-badge <%= badge %>" id="event-status" data-status="<%= event.status %>"><%= t("event_management.statuses.#{event.status}") %></span>
+    <span class="arc-text-faint text-sm"><%= t("event_management.hints.#{event.status}") %></span>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <%= link_to edit_event_path(event), class: 'btn btn-sm btn-outline', id: 'edit-event' do %>
+      <i class="fa-solid fa-pen text-xs"></i> <%= t('event_management.edit') %>
+    <% end %>
+    <% (Event::STATUSES - [event.status]).each do |status| %>
+      <%= button_to t("event_management.actions.#{status}"), event_status_path(event, status: status),
+                    method: :patch, id: "event-status-#{status}",
+                    class: "btn btn-sm #{status == 'published' ? 'btn-primary' : 'btn-outline'}",
+                    form: { data: { turbo_confirm: t("event_management.confirm.#{status}") } } %>
+    <% end %>
+  </div>
+</div>
