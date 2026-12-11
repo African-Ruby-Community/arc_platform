@@ -25,20 +25,23 @@ class EventRegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_select '[data-controller=turnstile]'
   end
 
-  test 'a guest registers and gets a confirmation email with a calendar invite' do
+  test 'a guest registers and gets only an email asking them to confirm it' do
     with_turnstile(success: true) do
       assert_emails(1) { register(future_events_opt_in: 'true') }
     end
 
     assert_redirected_to event_url(@event)
+    assert_match(/confirm/, flash[:notice])
     assert_match 'amina@example.com', flash[:notice]
     registration = @event.registrations.sole
+    assert registration.pending?
     assert_nil registration.user
     assert registration.future_events_opt_in?
 
     mail = ActionMailer::Base.deliveries.last
     assert_equal ['amina@example.com'], mail.to
-    assert_equal ["#{@event.slug}.ics"], mail.attachments.map(&:filename)
+    assert_match(/Confirm your registration/, mail.subject)
+    assert_empty mail.attachments, 'the calendar invite comes once confirmed'
     token_link = mail.text_part.body.to_s[%r{/registrations/[^\s]+}]
     assert_equal registration, EventRegistration.find_by_token_for(:manage, token_link.split('/').last)
   end
@@ -78,16 +81,19 @@ class EventRegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert_select 'input[name=?][value=?][readonly]', 'event_registration[email]', member.email
     assert_select '[data-controller=turnstile]', count: 0
 
-    register(email: 'someone-else@example.com')
+    assert_emails(1) { register(email: 'someone-else@example.com') }
 
     registration = @event.registrations.sole
     assert_equal member.email, registration.email
     assert_equal member, registration.user
+    assert registration.registered?, 'no email confirmation: the account email is confirmed'
+    assert_match(/registered/, flash[:notice])
+    assert_equal ["#{@event.slug}.ics"], ActionMailer::Base.deliveries.last.attachments.map(&:filename)
   end
 
   test 'a full, closed or switched-off event shows why instead of the form' do
     @event.update!(registration_capacity: 1)
-    @event.registrations.create!(name: 'First', email: 'first@example.com', consent: true)
+    @event.registrations.create!(name: 'First', email: 'first@example.com', consent: true, status: 'registered')
     get event_register_url(@event)
     assert_select '#registration-form', count: 0
     assert_select '#registration-unavailable', text: /full/

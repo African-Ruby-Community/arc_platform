@@ -24,7 +24,10 @@ Rails.application.routes.draw do
   end
   # View or cancel a registration from the confirmation email (no sign-in)
   resources :registrations, controller: :manage_registrations, as: :attendee_registrations, param: :token, only: %i[show] do
-    patch :cancel, on: :member
+    member do
+      patch :confirm
+      patch :cancel
+    end
   end
 
   # Reviewers: every event with proposals to review

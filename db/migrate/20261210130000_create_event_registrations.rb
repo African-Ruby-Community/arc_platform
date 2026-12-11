@@ -2,6 +2,7 @@
 
 # Attendee registration for events (issue #233, phase 1): organizers turn it
 # on per event; anyone can register with a name and email, no account needed.
+# Guests confirm their email address before the registration counts.
 class CreateEventRegistrations < ActiveRecord::Migration[8.1]
   def change
     change_table :events, bulk: true do |t|
@@ -17,8 +18,9 @@ class CreateEventRegistrations < ActiveRecord::Migration[8.1]
       t.references :user, foreign_key: true # set when a signed-in member registers
       t.string :name, null: false
       t.string :email, null: false
-      t.string :status, null: false, default: 'registered'
+      t.string :status, null: false, default: 'pending' # pending until the email is confirmed
       t.datetime :consented_at, null: false
+      t.datetime :confirmed_at # when the email address was confirmed
       t.boolean :future_events_opt_in, null: false, default: false
       t.datetime :cancelled_at
       t.timestamps

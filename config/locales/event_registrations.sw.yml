@@ -19,7 +19,7 @@ sw:
       consent: "Nakubali Africa Ruby Community itumie jina na barua pepe yangu kuandaa tukio hili na kunitumia taarifa kulihusu, kama uthibitisho, ukumbusho na nyenzo za tukio. (lazima)"
       future_events_opt_in: "Pia nitumie habari za matukio na maudhui yajayo kutoka Africa Ruby Community. (si lazima)"
       submit: "Jisajili"
-      no_account_needed: "Huhitaji akaunti. Utapokea barua pepe ya uthibitisho pamoja na mwaliko wa kalenda."
+      no_account_needed: "Huhitaji akaunti. Tutakutumia kiungo kwa barua pepe ili kuthibitisha usajili wako."
     card:
       title: "Usajili"
       registered: "Umesajiliwa."
@@ -27,7 +27,8 @@ sw:
       register: "Jisajili"
       closes: "Unafungwa %{date}"
     flash:
-      registered: "Angalia kikasha chako: tumetuma uthibitisho kwa %{email}."
+      registered: "Umesajiliwa: tumetuma uthibitisho kwa %{email}."
+      check_email: "Angalia kikasha chako (%{email}): fungua barua pepe yetu ili kuthibitisha usajili wako."
       turnstile_failed: "Hatukuweza kuthibitisha kuwa wewe ni binadamu. Tafadhali jaribu tena."
     manage:
       title: "Usajili wako wa %{event}"
@@ -38,6 +39,11 @@ sw:
       cancel_confirm: "Ghairi usajili wako? Nafasi yako itapewa mtu mwingine."
       cancelled_notice: "Usajili wako umeghairiwa."
       register_again: "Jisajili tena"
+      pending: "Karibu kumaliza: thibitisha usajili huu ili kupata nafasi yako."
+      confirm: "Thibitisha usajili wangu"
+      not_me: "Haikuwa mimi"
+      not_me_hint: "Kama hukujisajili kwa tukio hili, chagua \"Haikuwa mimi\" na hatutatumia taarifa zako."
+      confirmed_notice: "Umesajiliwa. Tumekutumia maelezo na mwaliko wa kalenda kwa barua pepe."
   event_attendees:
     title: "Usajili wa %{event}"
     heading: "Usajili"
@@ -46,6 +52,9 @@ sw:
       other: "Usajili (%{count})"
     counts: "%{registered} wamesajiliwa, %{cancelled} wameghairi"
     capacity: "uwezo %{capacity}"
+    pending:
+      one: "1 anasubiri uthibitisho wa barua pepe"
+      other: "%{count} wanasubiri uthibitisho wa barua pepe"
     form_link: "Fomu ya usajili"
     download_csv: "Pakua CSV"
     privacy: "Taarifa za wahudhuriaji ni kwa ajili ya kuandaa tukio hili pekee. Ni wasimamizi wa sura hii na wa shirika pekee wanaoona ukurasa huu. Usishiriki orodha wala CSV."
@@ -57,8 +66,15 @@ sw:
     none: "Bado hakuna aliyejisajili. Shiriki fomu ya usajili ili kuanza."
     statuses:
       registered: "Amesajiliwa"
+      pending: "Anasubiri uthibitisho"
       cancelled: "Ameghairi"
   event_registration_mailer:
+    confirm_email:
+      subject: "Thibitisha usajili wako: %{event}"
+      body: "Mtu fulani, huenda ni wewe, amesajili anwani hii ya barua pepe kwa %{event}. Thibitisha kuwa ni wewe ili kupata nafasi yako."
+      button: "Thibitisha usajili wangu"
+      when_confirmed: "Ukishathibitisha, tutakutumia maelezo ya tukio na mwaliko wa kalenda."
+      not_you: "Kama haikuwa wewe, puuza barua pepe hii: hutasajiliwa na hatutakutumia barua pepe tena kuhusu hili."
     confirmation:
       subject: "Umesajiliwa: %{event}"
       greeting: "Habari %{name},"

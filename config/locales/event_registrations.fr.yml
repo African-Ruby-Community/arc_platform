@@ -19,7 +19,7 @@ fr:
       consent: "J'accepte qu'Africa Ruby Community utilise mon nom et mon e-mail pour organiser cet événement et m'envoyer des informations à son sujet, comme ma confirmation, un rappel et les supports de l'événement. (obligatoire)"
       future_events_opt_in: "Envoyez-moi aussi des nouvelles des prochains événements et contenus d'Africa Ruby Community. (facultatif)"
       submit: "S'inscrire"
-      no_account_needed: "Aucun compte nécessaire. Vous recevrez un e-mail de confirmation avec une invitation de calendrier."
+      no_account_needed: "Aucun compte nécessaire. Nous vous enverrons un lien par e-mail pour confirmer votre inscription."
     card:
       title: "Inscription"
       registered: "Vous êtes inscrit."
@@ -27,7 +27,8 @@ fr:
       register: "S'inscrire"
       closes: "Clôture le %{date}"
     flash:
-      registered: "Consultez votre boîte de réception : nous avons envoyé la confirmation à %{email}."
+      registered: "Vous êtes inscrit : nous avons envoyé la confirmation à %{email}."
+      check_email: "Consultez votre boîte de réception (%{email}) : ouvrez notre e-mail pour confirmer votre inscription."
       turnstile_failed: "Nous n'avons pas pu vérifier que vous êtes humain. Veuillez réessayer."
     manage:
       title: "Votre inscription à %{event}"
@@ -38,6 +39,11 @@ fr:
       cancel_confirm: "Annuler votre inscription ? Votre place ira à quelqu'un d'autre."
       cancelled_notice: "Votre inscription est annulée."
       register_again: "S'inscrire à nouveau"
+      pending: "Presque fini : confirmez cette inscription pour obtenir votre place."
+      confirm: "Confirmer mon inscription"
+      not_me: "Ce n'était pas moi"
+      not_me_hint: "Si vous ne vous êtes pas inscrit à cet événement, choisissez « Ce n'était pas moi » et nous n'utiliserons pas vos informations."
+      confirmed_notice: "Vous êtes inscrit. Nous vous avons envoyé les détails et une invitation de calendrier."
   event_attendees:
     title: "Inscriptions à %{event}"
     heading: "Inscriptions"
@@ -46,6 +52,9 @@ fr:
       other: "Inscriptions (%{count})"
     counts: "%{registered} inscrits, %{cancelled} annulés"
     capacity: "capacité %{capacity}"
+    pending:
+      one: "1 en attente de confirmation par e-mail"
+      other: "%{count} en attente de confirmation par e-mail"
     form_link: "Formulaire d'inscription"
     download_csv: "Télécharger le CSV"
     privacy: "Les informations des participants servent uniquement à organiser cet événement. Seuls les admins de ce chapitre et de l'organisation voient cette page. Ne partagez ni la liste ni le CSV."
@@ -57,8 +66,15 @@ fr:
     none: "Personne ne s'est encore inscrit. Partagez le formulaire d'inscription pour commencer."
     statuses:
       registered: "Inscrit"
+      pending: "En attente de confirmation"
       cancelled: "Annulé"
   event_registration_mailer:
+    confirm_email:
+      subject: "Confirmez votre inscription : %{event}"
+      body: "Quelqu'un, sans doute vous, a inscrit cette adresse e-mail à %{event}. Confirmez que c'est bien vous pour obtenir votre place."
+      button: "Confirmer mon inscription"
+      when_confirmed: "Une fois confirmé, nous vous enverrons les détails de l'événement et une invitation de calendrier."
+      not_you: "Si ce n'était pas vous, ignorez cet e-mail : vous ne serez pas inscrit et nous ne vous écrirons plus à ce sujet."
     confirmation:
       subject: "Vous êtes inscrit : %{event}"
       greeting: "Bonjour %{name},"

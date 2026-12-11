@@ -19,7 +19,7 @@ en:
       consent: "I agree that Africa Ruby Community uses my name and email to organize this event and to send me information about it, such as my confirmation, a reminder and the event materials. (required)"
       future_events_opt_in: "Also send me news about future events and content from Africa Ruby Community. (optional)"
       submit: "Register"
-      no_account_needed: "No account needed. You'll get a confirmation email with a calendar invite."
+      no_account_needed: "No account needed. We'll email you a link to confirm your registration."
     card:
       title: "Registration"
       registered: "You're registered."
@@ -27,7 +27,8 @@ en:
       register: "Register"
       closes: "Closes %{date}"
     flash:
-      registered: "Check your inbox: we've sent the confirmation to %{email}."
+      registered: "You're registered: we've sent the confirmation to %{email}."
+      check_email: "Check your inbox at %{email}: open our email to confirm your registration."
       turnstile_failed: "We couldn't verify that you're human. Please try again."
     manage:
       title: "Your registration for %{event}"
@@ -38,6 +39,11 @@ en:
       cancel_confirm: "Cancel your registration? Your spot goes to someone else."
       cancelled_notice: "Your registration is cancelled."
       register_again: "Register again"
+      pending: "Almost done: confirm this registration to get your spot."
+      confirm: "Confirm my registration"
+      not_me: "This wasn't me"
+      not_me_hint: "If you didn't register for this event, choose \"This wasn't me\" and we won't use your details."
+      confirmed_notice: "You're registered. We've emailed you the details and a calendar invite."
   event_attendees:
     title: "Registrations for %{event}"
     heading: "Registrations"
@@ -46,6 +52,9 @@ en:
       other: "Registrations (%{count})"
     counts: "%{registered} registered, %{cancelled} cancelled"
     capacity: "capacity %{capacity}"
+    pending:
+      one: "1 waiting for email confirmation"
+      other: "%{count} waiting for email confirmation"
     form_link: "Registration form"
     download_csv: "Download CSV"
     privacy: "Attendees' details are only for organizing this event. Only this chapter's admins and organization admins can see this page. Don't share the list or the CSV."
@@ -57,8 +66,15 @@ en:
     none: "Nobody has registered yet. Share the registration form to get started."
     statuses:
       registered: "Registered"
+      pending: "Waiting for confirmation"
       cancelled: "Cancelled"
   event_registration_mailer:
+    confirm_email:
+      subject: "Confirm your registration: %{event}"
+      body: "Someone, hopefully you, registered this email address for %{event}. Confirm it's you to get your spot."
+      button: "Confirm my registration"
+      when_confirmed: "Once you confirm, we'll send you the event details and a calendar invite."
+      not_you: "If this wasn't you, ignore this email: you won't be registered and we won't email you again about it."
     confirmation:
       subject: "You're registered: %{event}"
       greeting: "Hi %{name},"

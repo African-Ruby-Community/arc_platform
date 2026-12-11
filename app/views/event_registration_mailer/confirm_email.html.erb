@@ -1,0 +1,12 @@
+<p><%= t('event_registration_mailer.confirmation.greeting', name: @registration.name) %></p>
+
+<p><%= t('event_registration_mailer.confirm_email.body', event: @event.title) %></p>
+
+<p style="margin: 24px 0;">
+  <%= link_to t('event_registration_mailer.confirm_email.button'), @manage_url,
+              style: 'background: #b91c1c; color: #ffffff; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: bold;' %>
+</p>
+
+<p><%= t('event_registration_mailer.confirm_email.when_confirmed') %></p>
+
+<p style="color: #6b7280; font-size: 13px;"><%= t('event_registration_mailer.confirm_email.not_you') %></p>
