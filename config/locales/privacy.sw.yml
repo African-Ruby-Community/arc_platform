@@ -4,10 +4,147 @@ sw:
     title: "Taarifa ya faragha"
     badge: "Data yako"
     page_description: "Data binafsi ambazo African Ruby Community hukusanya, kwa nini, nani anaweza kuziona, na haki zako."
-    last_updated: "Ilisasishwa mwisho: %{date}"
-    english_only: "Taarifa hii inapatikana kwa Kiingereza pekee kwa sasa. Kwa maswali, andika kwa organisers@rubycommunity.africa."
+    last_updated: "Ilisasishwa mwisho: 11 Desemba 2026"
+    contents: "Yaliyomo"
+    code_of_conduct: "Kanuni za Maadili"
     link: "taarifa ya faragha"
     read_notice: "Soma taarifa yetu ya faragha."
     signup_notice_html: "Kwa kufungua akaunti unakubali %{code_of_conduct} zetu. Soma %{privacy} ili kujua jinsi tunavyotumia taarifa zako."
+    summary:
+      title: "Kwa ufupi"
+      body_html: |
+        <ul>
+          <li>Tunakusanya tu kile tunachohitaji kuendesha jumuiya: akaunti yako, sura zako, mazungumzo unayopendekeza na matukio unayojiandikisha.</li>
+          <li>Hatuuzi data yako kamwe, na hatutumii vidakuzi vya matangazo wala vya kufuatilia.</li>
+          <li>Wasifu wako ni wa faragha isipokuwa ukiufanya wa umma, na hata hivyo ni wanachama walioingia pekee wanaoweza kuuona.</li>
+          <li>Unaweza kuona, kubadilisha au kufuta taarifa zako wakati wowote. Ukipokea barua pepe kutoka kwetu ambayo hukuiomba, tujulishe na tutaondoa anwani yako.</li>
+          <li>Maswali au maombi: %{email}.</li>
+        </ul>
+    sections:
+      who_we_are:
+        title: "Sisi ni nani"
+        body_html: |
+          <p>African Ruby Community ("ARC", "sisi") ni jumuiya ya watengenezaji programu wa Ruby barani Afrika inayoendeshwa na watu wa kujitolea. Inaendesha sura za ndani, mikutano ya ndani, warsha na mikutano mikubwa, ikiwemo RubyConf Africa. Taarifa hii inahusu tovuti hii, rubycommunity.africa, na matukio unayojiandikisha kupitia tovuti hii.</p>
+          <p>Tunatunza data yako binafsi kwa mujibu wa %{code_of_conduct} zetu: kila mtu anapaswa kushiriki kwa usalama na bila hofu ya unyanyasaji. Kutumia vibaya taarifa binafsi za mtu, kwa mfano kumtisha, kumvizia au kumfuatilia, ni unyanyasaji chini ya kanuni hizo.</p>
+          <p>Tunafuata sheria za ulinzi wa data za nchi tunazofanyia kazi, zikiwemo Sheria ya Ulinzi wa Data ya Kenya ya 2019, Sheria ya Ulinzi wa Data ya Nigeria ya 2023, Sheria ya Rwanda Na. 058/2021 kuhusu ulinzi wa data binafsi na faragha, Sheria ya Ulinzi wa Taarifa Binafsi ya Afrika Kusini ya 2013 (POPIA), na Sheria ya Ulinzi wa Data ya Ghana ya 2012.</p>
+      what_we_collect:
+        title: "Tunachokusanya"
+        body_html: |
+          <h3>Unapofungua akaunti</h3>
+          <ul>
+            <li>Jina lako, anwani yako ya barua pepe na nenosiri lako. Tunahifadhi tu toleo lililochanganywa (hash) la nenosiri lako, kamwe si nenosiri lenyewe.</li>
+            <li>Ukiingia kwa GitHub: jina lako la mtumiaji la GitHub, jina lako na barua pepe kama GitHub inavyozishiriki, na kitambulisho cha akaunti yako ya GitHub. Hatuoni kamwe nenosiri lako la GitHub.</li>
+            <li>Chochote unachoongeza kwenye mipangilio yako: namba ya simu, jina la mtumiaji la GitHub, maelezo mafupi kukuhusu, na kama wasifu wako ni wa umma.</li>
+            <li>Sura unazojiunga nazo, sura yako kuu, na nafasi yako ndani yake (mwanachama, mratibu au msimamizi).</li>
+          </ul>
+          <h3>Unapopendekeza mazungumzo</h3>
+          <ul>
+            <li>Kichwa, muhtasari na maelezo ya mazungumzo yako, na maelezo yako kama mzungumzaji.</li>
+            <li>Barua pepe ya mawasiliano na, ukipenda, namba ya WhatsApp, ili waratibu waweze kuwasiliana nawe kuhusu mazungumzo yako.</li>
+            <li>Mazungumzo yako yakikubaliwa, picha unayopakia kwa ajili ya ukurasa wa tukio na matangazo yake.</li>
+          </ul>
+          <h3>Unapojiandikisha kwa tukio</h3>
+          <ul>
+            <li>Jina lako na barua pepe, wakati ulipokubali tuzitumie, wakati ulipothibitisha anwani yako ya barua pepe, kama uliomba kujulishwa kuhusu matukio yajayo, na kama umeghairi.</li>
+            <li>Huhitaji akaunti ili kujiandikisha. Ukijisajili bila akaunti, tunatuma barua pepe moja tu kwa anwani uliyotoa, tukikuomba uithibitishe. Hadi itakapothibitishwa, usajili hauhesabiwi, waratibu hawauoni, na hatutumi kitu kingine chochote. Kama haikuwa wewe, puuza barua pepe hiyo au chagua "Haikuwa mimi".</li>
+            <li>Ukiwa umeingia, barua pepe ya akaunti yako tayari imethibitishwa, kwa hiyo unasajiliwa moja kwa moja na tunaunganisha usajili huo na akaunti yako.</li>
+          </ul>
+          <h3>Unapotumia tovuti</h3>
+          <ul>
+            <li><strong>Vidakuzi:</strong> vile tu ambavyo tovuti inahitaji. Vinakuweka ukiwa umeingia, vinakukumbuka ukichagua "Nikumbuke", vinalinda fomu dhidi ya kughushiwa, na vinakumbuka kama ulichagua mandhari angavu au meusi. Hatutumii vidakuzi vya matangazo wala vya takwimu.</li>
+            <li><strong>Kumbukumbu za usalama:</strong> majaribio ya kuingia yaliyoshindwa (ili kufunga akaunti baada ya majaribio mengi), na kumbukumbu za kawaida za seva yetu, ambazo zina anwani za IP.</li>
+            <li><strong>Ripoti za hitilafu:</strong> kitu kikiharibika, ripoti ya kiufundi ya hitilafu hiyo. Tumeiweka isijumuishe jina lako, barua pepe yako wala anwani yako ya IP.</li>
+          </ul>
+          <p><strong>Malipo</strong> ya matukio ya kulipia hufanyika kwenye tovuti yetu tofauti ya tiketi, ticketing.rubycommunity.africa. Tovuti hii haioni wala haihifadhi kamwe taarifa za kadi au malipo.</p>
+      why:
+        title: "Kwa nini tunazitumia"
+        body_html: |
+          <ul>
+            <li><strong>Kuendesha akaunti yako na jumuiya</strong> (akaunti yako, sura, mapendekezo ya mazungumzo na tathmini zake): kwa sababu ulituomba, kwa kujisajili na kutumia huduma hizi.</li>
+            <li><strong>Kuandaa matukio unayojiandikisha</strong>, na kukutumia uthibitisho wako, taarifa muhimu kuhusu tukio na nyenzo zake: kwa idhini yako, unayoitoa kwenye fomu ya usajili na kuithibitisha kupitia barua pepe tunayokutumia.</li>
+            <li><strong>Kukujulisha kuhusu matukio yajayo na habari za jumuiya</strong>: pale tu ulipochagua kisanduku cha kuomba hili wakati wa kujisajili, na kuthibitisha anwani yako ya barua pepe. Unaweza kusimamisha barua pepe hizi wakati wowote.</li>
+            <li><strong>Kulinda usalama wa tovuti na matukio yetu</strong> (kuzuia barua taka, kuzuia matumizi mabaya ya akaunti, kurekebisha hitilafu, na kushughulikia ripoti za ukiukaji wa Kanuni za Maadili): kwa sababu tuna maslahi halali katika jumuiya salama inayofanya kazi vizuri.</li>
+            <li><strong>Kutimiza wajibu wa kisheria</strong>, pale sheria inapotutaka kuhifadhi au kushiriki kitu.</li>
+          </ul>
+          <p>Hatuuzi data yako kamwe, hatuikodishi, wala hatuitumii kwa matangazo.</p>
+      who_sees_it:
+        title: "Nani anaweza kuziona"
+        body_html: |
+          <ul>
+            <li><strong>Wasifu wako</strong> ni wa faragha kwa chaguo-msingi. Ukiufanya wa umma, ni wanachama walioingia pekee wanaoweza kuuona, na injini za utafutaji haziuorodheshi. Barua pepe yako na namba yako ya simu hazionyeshwi kamwe kwenye wasifu au kurasa za sura.</li>
+            <li><strong>Kurasa za sura</strong> zinaorodhesha majina ya waratibu wa sura, pamoja na wasifu wao wa GitHub kama wameuongeza.</li>
+            <li><strong>Mapendekezo ya mazungumzo</strong> yanaonekana kwako na kwa watu wanaoyatathmini: wasimamizi wa sura kwa mikutano ya ndani na warsha, na wasimamizi wa shirika kwa mikutano mikubwa. Mazungumzo yako yakikubaliwa, jina lako, maelezo yako na picha yako vinaonekana kwenye ukurasa wa tukio.</li>
+            <li><strong>Usajili wa matukio</strong>, ukishathibitishwa, unaonekana tu kwa wasimamizi wa sura ya tukio hilo na wasimamizi wa shirika, ili kuandaa tukio. Wanaombwa wasiushiriki.</li>
+            <li><strong>Wasimamizi wetu</strong> wanaweza kuona data za akaunti ili kuendesha na kulinda tovuti.</li>
+            <li><strong>Mamlaka</strong>, pale tu sheria inapotaka hivyo.</li>
+          </ul>
+      services:
+        title: "Huduma tunazotumia"
+        body_html: |
+          <p>Tunatumia watoa huduma wachache wanaoaminika kuendesha tovuti. Wanashughulikia data kwa niaba yetu, kwa madhumuni yaliyoelezwa hapa chini tu. Baadhi yao wako nje ya Afrika, kwa hiyo data yako inaweza kuhifadhiwa au kuchakatwa katika nchi nyingine; tunachagua watoa huduma wanaoilinda.</p>
+          <ul>
+            <li><strong>DigitalOcean</strong>: kuhifadhi tovuti, hifadhidata yake na faili zinazopakiwa kama picha za wazungumzaji.</li>
+            <li><strong>Brevo</strong>: kutuma barua pepe zetu (uthibitisho wa akaunti, taarifa kuhusu mapendekezo, usajili wa matukio).</li>
+            <li><strong>Cloudflare</strong>: ulinzi wa Turnstile dhidi ya barua taka kwenye fomu za kuingia, kujisajili na usajili wa matukio, na kuwasilisha baadhi ya aikoni za tovuti.</li>
+            <li><strong>GitHub</strong>: "Ingia kwa GitHub", ukiitumia, na picha za wasifu tunazoonyesha kutoka GitHub.</li>
+            <li><strong>Sentry</strong>: ripoti za hitilafu, bila jina lako, barua pepe yako wala anwani yako ya IP.</li>
+            <li><strong>Google Fonts na unpkg</strong>: kuwasilisha fonti za tovuti na programu ya ramani. Kivinjari chako kinawasiliana nao moja kwa moja, kwa hiyo wanapokea anwani yako ya IP.</li>
+            <li><strong>OpenStreetMap</strong>: ramani za matukio, na kutafuta mahali kumbi za matukio zilipo. Anwani za kumbi pekee ndizo hutumwa, kamwe si taarifa zako.</li>
+          </ul>
+      events:
+        title: "Kwenye matukio yetu: picha, rekodi na ripoti za maadili"
+        body_html: |
+          <ul>
+            <li><strong>Picha na rekodi.</strong> Tunaweza kupiga picha au kurekodi matukio yetu, yakiwemo mazungumzo, ili kuyashiriki na jumuiya. Kama hutaki kuonekana kwenye picha au video, mwambie mratibu au mhudumu wa tukio na tutaheshimu hilo. Mazungumzo kwa kawaida hurekodiwa na kuchapishwa; wazungumzaji wanaweza kutuomba tusichapishe yao. Kama Kanuni zetu za Maadili zinavyosema, kupiga picha au kurekodi kwa njia ya unyanyasaji hairuhusiwi, na hilo linajumuisha kupiga au kushiriki picha za mtu aliyeomba asipigwe picha.</li>
+            <li><strong>Picha za wazungumzaji</strong> unazopakia zinatumika kwenye ukurasa wa tukio na kutangaza mazungumzo yako. Tunazifuta ukijiondoa au mazungumzo yako yasipokubaliwa.</li>
+            <li><strong>Ripoti za Kanuni za Maadili.</strong> Ukiripoti jambo kwa mratibu, mhudumu wa tukio au %{email}, tunaiweka ripoti hiyo kuwa siri. Ni watu wanaoishughulikia pekee wanaoiona, na tunaishiriki zaidi pale tu inapohitajika kulinda usalama wa watu au sheria inapotaka hivyo.</li>
+          </ul>
+      how_long:
+        title: "Tunazihifadhi kwa muda gani"
+        body_html: |
+          <ul>
+            <li><strong>Akaunti yako</strong>, hadi utakapoifuta. Kufuta akaunti yako kunaondoa wasifu wako, uanachama wako wa sura, mapendekezo yako ya mazungumzo na usajili wako wa matukio. Kama ulizungumza kwenye tukio lililopita, ukurasa wa tukio unabaki na jina lako na mazungumzo yako kama sehemu ya historia ya tukio hilo, bila kiungo cha akaunti yako.</li>
+            <li><strong>Usajili wa matukio</strong> uliofanywa bila akaunti: kwa muda tunaouhitaji kuendesha tukio na kufuatilia baada yake. Unaweza kughairi usajili wako kupitia kiungo kilicho kwenye barua pepe yake ya uthibitisho, au kutuomba tuufute, wakati wowote. Usajili uliounganishwa na akaunti unabaki kwenye historia yako hadi utakapofuta akaunti.</li>
+            <li><strong>Mapendekezo ya mazungumzo</strong>, kwa muda wote akaunti yako ipo, ili uweze kuona historia yako. Picha za mazungumzo yaliyoondolewa au yasiyokubaliwa zinafutwa mara moja.</li>
+            <li><strong>Kumbukumbu za seva na ripoti za hitilafu</strong>, kwa muda mfupi (kwa kawaida wiki chache hadi miezi mitatu), kisha zinafutwa kiotomatiki.</li>
+            <li><strong>Ripoti za Kanuni za Maadili</strong>, kwa muda tu unaohitajika kuzishughulikia na kulinda usalama wa matukio yetu.</li>
+          </ul>
+      your_rights:
+        title: "Haki na chaguo zako"
+        body_html: |
+          <p>Una haki ya:</p>
+          <ul>
+            <li><strong>Kuona</strong> data binafsi tunazoshikilia kukuhusu, na kupata nakala yake.</li>
+            <li><strong>Kuzirekebisha</strong> zikiwa si sahihi. Unaweza kubadilisha nyingi kati yake mwenyewe kwenye mipangilio ya akaunti yako.</li>
+            <li><strong>Kuzifuta.</strong> Unaweza kufuta akaunti yako kwenye mipangilio yako, na kughairi usajili wa tukio kupitia kiungo kilicho kwenye barua pepe yake ya uthibitisho.</li>
+            <li><strong>Kuondoa idhini yako</strong> wakati wowote, kwa mfano kwa kutuomba tuache kukutumia habari kuhusu matukio yajayo. Hili haliathiri tulichofanya kabla.</li>
+            <li><strong>Kupinga</strong> jinsi tunavyotumia data yako, au kutuomba tupunguze matumizi yake.</li>
+            <li><strong>Kulalamika</strong> kwa mamlaka ya ulinzi wa data ya nchi yako (angalia <a href="#contact">Mawasiliano na malalamiko</a>).</li>
+          </ul>
+          <p>Kwa jambo lolote usiloweza kufanya mwenyewe, tuandikie kwa %{email}. Tutajibu haraka iwezekanavyo, ndani ya muda unaotakiwa na sheria ya nchi yako, na ni bure.</p>
+      children:
+        title: "Watoto"
+        body_html: |
+          <p>Akaunti na usajili wa matukio ni kwa watu wenye umri wa miaka 18 au zaidi. Vijana wadogo wanakaribishwa kwenye matukio yetu mengi kwa idhini ya mzazi au mlezi, ambaye anapaswa kuwasajili au kuwasiliana nasi kwanza. Ukiamini kuwa mtoto ametupa taarifa zake bila idhini hiyo, wasiliana nasi na tutazifuta.</p>
+      security:
+        title: "Usalama"
+        body_html: |
+          <p>Tovuti inafanya kazi kupitia muunganisho uliosimbwa (HTTPS) pekee. Manenosiri yanahifadhiwa yakiwa yamechanganywa (hash), akaunti hufungwa baada ya majaribio mengi ya kuingia yaliyoshindwa, fomu zinalindwa dhidi ya barua taka, na ni watu wanaohitaji data binafsi pekee wanaoweza kuziona. Hakuna mfumo ulio salama kikamilifu: jambo likienda vibaya na kuhatarisha data yako, tutakujulisha wewe na mamlaka husika kama sheria inavyotaka.</p>
+      changes:
+        title: "Mabadiliko ya taarifa hii"
+        body_html: |
+          <p>Tutasasisha taarifa hii pale namna tunavyoshughulikia data itakapobadilika, na kubadilisha tarehe iliyo juu. Mabadiliko yakiwa makubwa, tutawajulisha wanachama kwa barua pepe au kwenye tovuti kabla hayajaanza kutumika.</p>
+      contact:
+        title: "Mawasiliano na malalamiko"
+        body_html: |
+          <p>Waratibu wa African Ruby Community ndio wanaowajibika kwa data yako binafsi kwenye tovuti hii, na hujibu kila swali, ombi au wasiwasi unaotumwa kwa %{email}.</p>
+          <p>Kama hujaridhika na jibu letu, unaweza kulalamika kwa mamlaka yako ya ulinzi wa data, kwa mfano:</p>
+          <ul>
+            <li>Kenya: Ofisi ya Kamishna wa Ulinzi wa Data (ODPC)</li>
+            <li>Nigeria: Nigeria Data Protection Commission (NDPC)</li>
+            <li>Rwanda: National Cyber Security Authority (NCSA)</li>
+            <li>Afrika Kusini: Information Regulator</li>
+            <li>Ghana: Data Protection Commission</li>
+          </ul>
   footer:
     privacy: "Faragha"

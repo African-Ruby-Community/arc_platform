@@ -14,13 +14,21 @@ class PrivacyNoticeTest < ActionDispatch::IntegrationTest
     end
     assert_select 'a[href=?]', landing_code_of_conduct_path
     assert_select 'a[href=?]', 'mailto:organisers@rubycommunity.africa'
-    assert_select '#privacy-language-note', count: 0
   end
 
-  test 'in French or Swahili it says the notice is in English' do
-    get landing_privacy_url(locale: 'fr')
-    assert_select 'h1', 'Avis de confidentialité'
-    assert_select '#privacy-language-note', /anglais/
+  test 'the whole notice is translated into French and Swahili' do
+    { fr: ['Avis de confidentialité', 'Qui sommes-nous', 'Code de conduite'],
+      sw: ['Taarifa ya faragha', 'Sisi ni nani', 'Kanuni za Maadili'] }.each do |locale, (title, first_section, code_of_conduct)|
+      get landing_privacy_url(locale:)
+
+      assert_select 'h1', title
+      assert_select 'section#who-we-are h2', "1. #{first_section}"
+      assert_select 'section#who-we-are a[href^=?]', landing_code_of_conduct_path, text: code_of_conduct
+      assert_select 'section#contact a[href=?]', 'mailto:organisers@rubycommunity.africa'
+      assert_select 'section', count: 12
+      notice = css_select('#privacy-summary, nav[aria-label], section').map(&:to_html).join
+      assert_no_match(/translation missing|Who we are|What we collect/i, notice)
+    end
   end
 
   test 'it is linked from the footer, the sitemap, sign-up and event registration' do
