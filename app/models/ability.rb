@@ -46,7 +46,7 @@ class Ability
     talk_proposal_abilities(user)
 
     if user.organization_admin?
-      can :manage, :all # Organization admin can manage everything
+      can :manage, :all # Organization admin can manage everything, chapter admins (:manage_admins) included
       return
     end
 
@@ -57,6 +57,9 @@ class Ability
 
     # International conferences are run by organization admins only
     can %i[create read update destroy], Event, chapter_id: administered_chapter_ids, international: false
+    # Their chapter's team page: they mark organizers. Only organization admins
+    # make chapter admins (:manage_admins).
+    can :manage_team, Chapter, id: administered_chapter_ids
   end
 
   private

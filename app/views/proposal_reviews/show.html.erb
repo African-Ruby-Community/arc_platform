@@ -47,11 +47,11 @@
 
     <aside class="space-y-6">
       <section class="rounded-xl border border-gray-200 p-4 space-y-2" id="speaker">
-        <h2 class="font-bold"><%= member_name(speaker, class: 'hover:underline') %></h2>
-        <% if speaker.github_username.present? %>
-          <%= link_to "@#{speaker.github_username}", "https://github.com/#{speaker.github_username}",
-                      target: '_blank', rel: 'noopener', class: 'link text-sm' %>
-        <% end %>
+        <div class="flex items-center gap-3">
+          <%= member_avatar(speaker, size: 'w-10 h-10', text: 'text-base') %>
+          <h2 class="font-bold"><%= member_name(speaker, class: 'hover:underline') %></h2>
+        </div>
+        <%= github_link(speaker, class: 'link text-sm') %>
         <% if main_chapter %>
           <p class="text-sm text-gray-500"><%= t('proposal_reviews.show.chapter', chapter: main_chapter.name) %></p>
         <% end %>

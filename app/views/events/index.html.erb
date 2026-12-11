@@ -21,6 +21,10 @@
   </div>
 </div>
 
+<% if @drafts.any? %>
+  <%= render 'events/drafts', drafts: @drafts %>
+<% end %>
+
 <%# ── SEARCH SECTION ── %>
 <div class="arc-section-white border-b arc-border shadow-sm">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 py-6">
@@ -104,7 +108,7 @@
                     <div class="absolute top-3 right-3">
                       <span class="arc-badge arc-badge-green text-xs">Free</span>
                     </div>
-                  <% elsif event.payment_status == 'paid' %>
+                  <% elsif event.payment_status == 'paid' && event.price_known? %>
                     <div class="absolute top-3 right-3">
                       <span class="arc-badge arc-badge-amber text-xs"><%= number_to_currency(event.price_cents / 100.0) %></span>
                     </div>

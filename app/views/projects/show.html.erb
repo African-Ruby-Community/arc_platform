@@ -84,20 +84,11 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           <% @project.contributors.each do |contributor| %>
             <div class="text-center group">
-              <div class="w-full aspect-square bg-gradient-to-br from-red-100 to-red-50 rounded-2xl mb-3 flex items-center justify-center text-red-300 group-hover:from-red-200 group-hover:to-red-100 transition-all duration-300">
-                <svg class="w-12 h-12 sm:w-16 sm:h-16" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
-                </svg>
+              <div class="w-full aspect-square bg-gradient-to-br from-red-100 to-red-50 rounded-2xl mb-3 flex items-center justify-center">
+                <%= member_avatar(contributor, size: 'w-20 h-20 sm:w-24 sm:h-24', text: 'text-3xl') %>
               </div>
               <h3 class="font-bold text-sm sm:text-base mb-2 text-gray-900"><%= member_name(contributor, class: 'hover:underline') %></h3>
-              <% if contributor.github_username.present? %>
-                <%= link_to "https://github.com/#{contributor.github_username}", target: "_blank", rel: "noopener", class: "inline-flex items-center gap-1 text-xs sm:text-sm text-gray-900 hover:text-red-600 transition-colors" do %>
-                  <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M10 0C4.477 0 0 4.477 0 10c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.343-3.369-1.343-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.891 1.529 2.341 1.544 2.914 1.19.092-.926.349-1.544.635-1.9-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0110 4.817a9.56 9.56 0 012.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C17.138 18.166 20 14.418 20 10c0-5.523-4.477-10-10-10z"/>
-                  </svg>
-                  <span><%= t('projects.show.github') %></span>
-                <% end %>
-              <% end %>
+              <%= github_link(contributor, class: 'text-xs sm:text-sm text-gray-900 hover:text-red-600 transition-colors') %>
             </div>
           <% end %>
         </div>
