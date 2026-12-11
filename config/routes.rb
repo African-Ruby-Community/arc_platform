@@ -5,7 +5,10 @@ Rails.application.routes.draw do
     mount Motor::Admin => '/admin'
   end
   resources :projects, only: %i[index show]
-  resources :chapters, only: %i[index show]
+  resources :chapters, only: %i[index show] do
+    # The chapter's team: organizers and admins, chosen from its members
+    resources :team, controller: :chapter_team, as: :team_members, only: %i[index update]
+  end
   resources :countries, only: %i[index show]
   resources :learning_materials, only: %i[index]
   resources :events do

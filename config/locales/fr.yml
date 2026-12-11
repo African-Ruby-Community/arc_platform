@@ -236,6 +236,7 @@ fr:
       title: "Chapitres"
       page_title: "Chapitres"
       mini_title: "Chapitres locaux"
+      all_countries: "Tous les pays"
       page_description: "Une vitrine des différentes communautés ruby réparties dans la région d'Afrique de l'Est."
       card:
         your_chapter: "Votre chapitre"

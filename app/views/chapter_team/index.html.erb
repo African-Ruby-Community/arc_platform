@@ -1,0 +1,79 @@
+<% content_for :title, t('chapter_team.title', chapter: @chapter.name) %>
+<% content_for :robots, 'noindex' %>
+<% manage_admins = can?(:manage_admins, @chapter) %>
+<% return_params = { q: @query.presence, page: (@pagy.page if @pagy.page > 1) } %>
+
+<div class="max-w-4xl mx-auto px-4 py-12 sm:px-6">
+  <%= link_to chapter_path(@chapter), class: 'text-sm text-ruby-600 hover:underline' do %>
+    <i class="fa-solid fa-arrow-left text-xs"></i> <%= t('chapter_team.back', chapter: @chapter.name) %>
+  <% end %>
+  <h1 class="text-3xl font-extrabold arc-text-base mt-3 mb-4"><%= t('chapter_team.title', chapter: @chapter.name) %></h1>
+
+  <dl class="grid sm:grid-cols-2 gap-3 mb-8 text-sm" id="team-roles">
+    <div class="arc-card p-4 !transform-none">
+      <dt class="font-bold arc-text-base"><i class="fa-solid fa-star text-ruby-600 text-xs"></i> <%= t('chapter_team.organizer') %></dt>
+      <dd class="arc-text-faint mt-1"><%= t('chapter_team.organizer_help') %></dd>
+    </div>
+    <div class="arc-card p-4 !transform-none">
+      <dt class="font-bold arc-text-base"><i class="fa-solid fa-user-gear text-ruby-600 text-xs"></i> <%= t('chapter_team.admin') %></dt>
+      <dd class="arc-text-faint mt-1"><%= t(manage_admins ? 'chapter_team.admin_help' : 'chapter_team.admin_help_readonly') %></dd>
+    </div>
+  </dl>
+
+  <%= form_with url: chapter_team_members_path(@chapter), method: :get, class: 'flex gap-2 mb-4', id: 'member-search' do %>
+    <% placeholder = t(manage_admins ? 'chapter_team.search_placeholder_email' : 'chapter_team.search_placeholder') %>
+    <%= search_field_tag :q, @query, placeholder: placeholder, aria: { label: placeholder },
+                         class: 'input input-bordered input-sm w-full max-w-sm' %>
+    <%= submit_tag t('chapter_team.search'), class: 'btn btn-sm btn-outline', name: nil %>
+  <% end %>
+
+  <% if @memberships.any? %>
+    <ul class="space-y-2" id="chapter-team">
+      <% @memberships.each do |membership| %>
+        <% user = membership.user %>
+        <li class="arc-card p-4 flex flex-wrap items-center justify-between gap-3 !transform-none" id="<%= dom_id(membership) %>">
+          <div class="flex items-center gap-3 min-w-0">
+            <%= member_avatar(user, size: 'w-10 h-10', text: 'text-base') %>
+            <div class="min-w-0">
+              <p class="font-semibold arc-text-base flex flex-wrap items-center gap-2">
+                <%= member_name(user) %>
+                <% if membership.organizer? %>
+                  <span class="arc-badge arc-badge-green text-xs" data-role="organizer"><%= t('chapter_team.organizer') %></span>
+                <% end %>
+                <% if membership.role_admin? %>
+                  <span class="arc-badge arc-badge-amber text-xs" data-role="admin"><%= t('chapter_team.admin') %></span>
+                <% end %>
+              </p>
+              <% if manage_admins %>
+                <p class="arc-text-faint text-xs"><%= user.email %></p>
+              <% end %>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <% if membership.organizer? %>
+              <%= button_to t('chapter_team.remove_organizer'), chapter_team_member_path(@chapter, membership, organizer: false, **return_params),
+                            method: :patch, class: 'btn btn-sm btn-outline' %>
+            <% else %>
+              <%= button_to t('chapter_team.add_organizer'), chapter_team_member_path(@chapter, membership, organizer: true, **return_params),
+                            method: :patch, class: 'btn btn-sm btn-primary' %>
+            <% end %>
+            <% if manage_admins %>
+              <% if membership.role_admin? %>
+                <%= button_to t('chapter_team.remove_admin'), chapter_team_member_path(@chapter, membership, admin: false, **return_params),
+                              method: :patch, class: 'btn btn-sm btn-outline',
+                              form: { data: { turbo_confirm: t('chapter_team.remove_admin_confirm', name: user.name) } } %>
+              <% else %>
+                <%= button_to t('chapter_team.add_admin'), chapter_team_member_path(@chapter, membership, admin: true, **return_params),
+                              method: :patch, class: 'btn btn-sm btn-outline',
+                              form: { data: { turbo_confirm: t('chapter_team.add_admin_confirm', name: user.name, chapter: @chapter.name) } } %>
+              <% end %>
+            <% end %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+    <div class="mt-6"><%== pagy_nav(@pagy) if @pagy.pages > 1 %></div>
+  <% else %>
+    <p class="arc-text-faint"><%= @query.present? ? t('chapter_team.no_matches', query: @query) : t('chapter_team.no_members') %></p>
+  <% end %>
+</div>

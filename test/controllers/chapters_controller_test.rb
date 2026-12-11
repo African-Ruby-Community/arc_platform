@@ -18,16 +18,24 @@ class ChaptersControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test 'chapter page lists only chapter admins as organizers' do
+  test 'chapter page lists organizers, not admins or other members' do
+    platform_only_admin = User.create!(name: 'Platform Admin', email: 'platform-admin@example.com', password: 'password123')
+    platform_only_admin.users_chapters.create!(chapter: @chapter, role: :admin) # not an organizer
+    ground_organizer = User.create!(name: 'Ground Organizer', email: 'ground@example.com', password: 'password123')
+    ground_organizer.users_chapters.create!(chapter: @chapter, organizer: true) # not an admin
+
     get chapter_url(@chapter)
 
     assert_select '#chapter-organizers' do
-      assert_select 'p', text: users(:chapter_admin).name
+      assert_select 'p', text: users(:chapter_admin).name # admin and organizer
+      assert_select 'p', text: ground_organizer.name
+      assert_select 'p', text: platform_only_admin.name, count: 0
       assert_select 'p', text: users(:member).name, count: 0
     end
   end
 
-  test 'chapter page says organizers are coming when the chapter has no admins' do
+  test 'chapter page says organizers are coming when the chapter has none' do
+    users_chapters(:chapter_two_member_admin).update!(role: :admin) # an admin, but not an organizer
     get chapter_url(chapters(:two))
 
     assert_select '#chapter-organizers', count: 0
@@ -130,6 +138,24 @@ class ChaptersControllerTest < ActionDispatch::IntegrationTest
         assert_not_includes response.body, Digest::MD5.hexdigest(user.email.downcase), "#{url} exposes an email hash"
         assert_not_includes response.body, user.phone_number, "#{url} exposes a phone number" if user.phone_number
       end
+    end
+  end
+
+  test 'organizers show their GitHub photo and a GitHub link, or their initial' do
+    organizer = users(:chapter_admin) # github_username: user2
+    organizer.update_columns(github_username: '@user2') # rubocop:disable Rails/SkipsModelValidations -- saved before cleaning
+    second = User.create!(name: 'Zed Organizer', email: 'zed-organizer@example.com', password: 'password123')
+    second.users_chapters.create!(chapter: @chapter, organizer: true)
+
+    get chapter_url(@chapter)
+
+    assert_select '#chapter-organizers' do
+      assert_select 'img[src=?]', 'https://github.com/user2.png?size=200'
+      assert_select 'a[href=?][target=_blank]', 'https://github.com/user2', text: /@user2/ do
+        assert_select 'i.fa-brands.fa-github'
+      end
+      assert_select 'span', text: 'Z' # no GitHub: initial instead of a photo
+      assert_select 'a[href^="https://github.com/@"]', count: 0
     end
   end
 end

@@ -46,6 +46,11 @@
     <div class="flex items-center gap-3 mb-6">
       <i class="fa-solid fa-star text-ruby-600"></i>
       <h2 class="font-bold arc-text-base text-2xl"><%= t('chapters.show.leaders_organizers') %></h2>
+      <% if can?(:manage_team, @chapter) %>
+        <%= link_to chapter_team_members_path(@chapter), class: 'btn btn-sm btn-outline ml-auto', id: 'manage-team' do %>
+          <i class="fa-solid fa-user-gear text-xs"></i> <%= t('chapter_team.manage') %>
+        <% end %>
+      <% end %>
     </div>
 
     <% if @organizers.any? %>
@@ -53,17 +58,11 @@
         <%# Name and GitHub only: never show members' email or phone on this public page %>
         <% @organizers.each do |user| %>
           <div class="arc-card p-6 flex items-start gap-4 !transform-none !translate-y-0">
-            <div class="w-12 h-12 rounded-full bg-ruby-600 flex items-center justify-center flex-shrink-0">
-              <span class="text-white font-bold text-lg"><%= user.name.to_s.first.upcase %></span>
-            </div>
+            <%= member_avatar(user, size: 'w-14 h-14', text: 'text-xl') %>
             <div class="flex-1 min-w-0">
               <p class="font-bold arc-text-base text-base"><%= member_name(user, class: 'hover:underline') %></p>
-              <% if user.github_username.present? %>
-                <div class="flex gap-3 mt-2">
-                  <a href="https://github.com/<%= user.github_username %>" target="_blank" rel="noopener" class="text-ruby-600 hover:text-ruby-700 text-sm flex items-center gap-1 font-medium">
-                    <i class="fa-brands fa-github text-sm"></i> GitHub
-                  </a>
-                </div>
+              <% if (link = github_link(user, class: 'text-ruby-600 hover:text-ruby-700 text-sm mt-2')) %>
+                <%= link %>
               <% end %>
             </div>
           </div>

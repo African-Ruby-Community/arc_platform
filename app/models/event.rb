@@ -88,6 +88,12 @@ class Event < ApplicationRecord
   end
 
   # Check if event has coordinates for map display
+  # A price to show: "Free", or a paid event's set amount. A paid event with
+  # no amount yet shows no price at all rather than "$0.00".
+  def price_known?
+    payment_status == 'free' || price_cents.to_i.positive?
+  end
+
   def mappable?
     latitude.present? && longitude.present?
   end

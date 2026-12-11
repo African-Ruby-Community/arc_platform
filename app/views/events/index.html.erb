@@ -108,7 +108,7 @@
                     <div class="absolute top-3 right-3">
                       <span class="arc-badge arc-badge-green text-xs">Free</span>
                     </div>
-                  <% elsif event.payment_status == 'paid' %>
+                  <% elsif event.payment_status == 'paid' && event.price_known? %>
                     <div class="absolute top-3 right-3">
                       <span class="arc-badge arc-badge-amber text-xs"><%= number_to_currency(event.price_cents / 100.0) %></span>
                     </div>
