@@ -13,8 +13,9 @@ class EventsController < ApplicationController
     @events = EventSearchService.new(search_params).call
     @countries = Country.order(:name)
     @pagy, @events = pagy(@events)
-    # "Your drafts": not on search requests, which only refresh the results
-    @drafts = user_signed_in? && !turbo_frame_request? ? Event.drafts_editable_by(current_ability) : Event.none
+    # "Your drafts": not on search requests, which only refresh the results.
+    # Loaded once here, so the view checks, counts and lists it without more queries.
+    @drafts = user_signed_in? && !turbo_frame_request? ? Event.drafts_editable_by(current_ability).to_a : []
   end
 
   # GET /events/1
