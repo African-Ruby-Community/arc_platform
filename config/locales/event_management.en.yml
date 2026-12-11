@@ -1,0 +1,30 @@
+en:
+  event_management:
+    edit: "Edit event"
+    statuses:
+      draft: "Draft"
+      published: "Published"
+      archived: "Archived"
+    hints:
+      draft: "Only this chapter's admins and organization admins can see it."
+      published: "Everyone can see it on the events page."
+      archived: "Hidden from the events page. Only admins can see it."
+    actions:
+      draft: "Unpublish"
+      published: "Publish"
+      archived: "Archive"
+    confirm:
+      draft: "Unpublish this event? It goes back to draft and is hidden from everyone but admins."
+      published: "Publish this event? Everyone will be able to see it."
+      archived: "Archive this event? It is hidden from the events page."
+    flash:
+      draft: "The event is now a draft. Only admins can see it."
+      published: "The event is published."
+      archived: "The event is archived."
+      invalid: "The event couldn't be updated: %{errors}. Edit the event to fix this."
+      unknown_status: "Unknown status."
+    drafts:
+      title:
+        one: "Your draft"
+        other: "Your drafts (%{count})"
+      subtitle: "Only you and other admins can see these. Open one to publish it."

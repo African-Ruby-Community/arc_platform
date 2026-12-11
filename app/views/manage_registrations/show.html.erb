@@ -16,7 +16,16 @@
       <dt class="arc-text-faint"><%= t('event_registrations.form.email') %></dt><dd class="arc-text-base"><%= @registration.email %></dd>
     </dl>
 
-    <% if @registration.registered? %>
+    <% if @registration.pending? %>
+      <p class="font-semibold arc-text-base" id="registration-pending"><i class="fa-regular fa-envelope mr-1"></i><%= t('event_registrations.manage.pending') %></p>
+      <div class="flex flex-wrap gap-2">
+        <%= button_to t('event_registrations.manage.confirm'), confirm_attendee_registration_path(params[:token]),
+                      method: :patch, class: 'arc-btn-ruby', id: 'confirm-registration' %>
+        <%= button_to t('event_registrations.manage.not_me'), cancel_attendee_registration_path(params[:token]),
+                      method: :patch, class: 'btn btn-outline', id: 'not-me' %>
+      </div>
+      <p class="text-xs arc-text-faint"><%= t('event_registrations.manage.not_me_hint') %></p>
+    <% elsif @registration.registered? %>
       <p class="font-semibold text-green-700"><i class="fa-solid fa-circle-check mr-1"></i><%= t('event_registrations.manage.registered') %></p>
       <%= button_to t('event_registrations.manage.cancel'), cancel_attendee_registration_path(params[:token]),
                     method: :patch, class: 'btn btn-sm btn-outline', id: 'cancel-registration',

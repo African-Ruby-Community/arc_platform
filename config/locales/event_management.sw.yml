@@ -1,0 +1,30 @@
+sw:
+  event_management:
+    edit: "Hariri tukio"
+    statuses:
+      draft: "Rasimu"
+      published: "Limechapishwa"
+      archived: "Limehifadhiwa"
+    hints:
+      draft: "Ni wasimamizi wa sura hii na wa shirika pekee wanaoweza kuliona."
+      published: "Kila mtu anaweza kuliona kwenye ukurasa wa matukio."
+      archived: "Limefichwa kwenye ukurasa wa matukio. Ni wasimamizi pekee wanaoweza kuliona."
+    actions:
+      draft: "Ondoa uchapishaji"
+      published: "Chapisha"
+      archived: "Hifadhi"
+    confirm:
+      draft: "Ondoa uchapishaji wa tukio hili? Litarudi kuwa rasimu na kufichwa kwa wote isipokuwa wasimamizi."
+      published: "Chapisha tukio hili? Kila mtu ataweza kuliona."
+      archived: "Hifadhi tukio hili? Litafichwa kwenye ukurasa wa matukio."
+    flash:
+      draft: "Tukio sasa ni rasimu. Ni wasimamizi pekee wanaoweza kuliona."
+      published: "Tukio limechapishwa."
+      archived: "Tukio limehifadhiwa."
+      invalid: "Tukio halikuweza kusasishwa: %{errors}. Hariri tukio ili kurekebisha hili."
+      unknown_status: "Hali isiyojulikana."
+    drafts:
+      title:
+        one: "Rasimu yako"
+        other: "Rasimu zako (%{count})"
+      subtitle: "Ni wewe na wasimamizi wengine pekee mnaoweza kuziona. Fungua moja ili kuichapisha."

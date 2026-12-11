@@ -40,6 +40,7 @@ chapter_one_admin:
   user: chapter_admin
   main_chapter: true
   role: admin
+  organizer: true
 
 chapter_two_member_admin:
   chapter: two

@@ -76,13 +76,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_130000) do
 
   create_table "event_registrations", force: :cascade do |t|
     t.datetime "cancelled_at"
+    t.datetime "confirmed_at"
     t.datetime "consented_at", null: false
     t.datetime "created_at", null: false
     t.string "email", null: false
     t.bigint "event_id", null: false
     t.boolean "future_events_opt_in", default: false, null: false
     t.string "name", null: false
-    t.string "status", default: "registered", null: false
+    t.string "status", default: "pending", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id"
     t.index ["event_id", "email"], name: "index_event_registrations_on_event_id_and_email", unique: true
@@ -460,10 +461,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_130000) do
     t.bigint "chapter_id", null: false
     t.datetime "created_at", null: false
     t.boolean "main_chapter", default: false
+    t.boolean "organizer", default: false, null: false
     t.integer "role", default: 0, null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
     t.index ["chapter_id"], name: "index_users_chapters_on_chapter_id"
+    t.index ["chapter_id"], name: "index_users_chapters_organizers", where: "organizer"
     t.index ["user_id", "chapter_id"], name: "index_users_chapters_on_user_id_and_chapter_id", unique: true
     t.index ["user_id", "role"], name: "index_users_chapters_on_user_id_and_role"
     t.index ["user_id"], name: "index_users_chapters_one_main_per_user", unique: true, where: "main_chapter"

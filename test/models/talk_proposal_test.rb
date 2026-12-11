@@ -117,6 +117,22 @@ class TalkProposalTest < ActiveSupport::TestCase
     assert_emails(1) { proposal.decide!('accepted', note: 'Welcome, see you there') }
   end
 
+  test 'deleting an accepted proposal removes its speaker from upcoming events only' do
+    upcoming = create_proposal(event: @event, user: @user)
+    upcoming.decide!('accepted')
+    past_event = open_cfp_event
+    past = create_proposal(event: past_event, user: @user)
+    past.decide!('accepted')
+    past_event.update_columns(start_datetime: 2.months.ago, end_datetime: 2.months.ago + 3.hours) # rubocop:disable Rails/SkipsModelValidations
+
+    upcoming.destroy!
+    past.reload.destroy!
+
+    assert_empty @event.speakers.reload, 'upcoming event no longer lists the speaker'
+    past_speaker = Speaker.find_by!(event_id: past_event.id)
+    assert_nil past_speaker.talk_proposal_id
+  end
+
   test 'deleting an account removes its speaker slots on upcoming events only' do
     upcoming = create_proposal(event: @event, user: @user)
     upcoming.decide!('accepted')

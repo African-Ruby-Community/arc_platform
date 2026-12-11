@@ -1,0 +1,30 @@
+fr:
+  event_management:
+    edit: "Modifier l'événement"
+    statuses:
+      draft: "Brouillon"
+      published: "Publié"
+      archived: "Archivé"
+    hints:
+      draft: "Visible uniquement par les admins de ce chapitre et de l'organisation."
+      published: "Visible par tout le monde sur la page des événements."
+      archived: "Masqué de la page des événements. Visible uniquement par les admins."
+    actions:
+      draft: "Dépublier"
+      published: "Publier"
+      archived: "Archiver"
+    confirm:
+      draft: "Dépublier cet événement ? Il redevient un brouillon, visible uniquement par les admins."
+      published: "Publier cet événement ? Tout le monde pourra le voir."
+      archived: "Archiver cet événement ? Il sera masqué de la page des événements."
+    flash:
+      draft: "L'événement est maintenant un brouillon. Seuls les admins peuvent le voir."
+      published: "L'événement est publié."
+      archived: "L'événement est archivé."
+      invalid: "L'événement n'a pas pu être mis à jour : %{errors}. Modifiez l'événement pour corriger cela."
+      unknown_status: "Statut inconnu."
+    drafts:
+      title:
+        one: "Votre brouillon"
+        other: "Vos brouillons (%{count})"
+      subtitle: "Seuls vous et les autres admins pouvez les voir. Ouvrez-en un pour le publier."

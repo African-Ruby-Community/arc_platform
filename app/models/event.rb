@@ -4,6 +4,8 @@ class Event < ApplicationRecord
   include EventRegistrationSettings
 
   EVENT_TYPES = %w[meetup conference workshop].freeze
+  # draft: only its organizers see it; published: public; archived: hidden
+  STATUSES = %w[draft published archived].freeze
 
   # Associations
   # Times are stored in UTC; the event's time zone (IANA name) is used to read
@@ -36,7 +38,7 @@ class Event < ApplicationRecord
 
   # Validations
   validates :title, :description, :start_datetime, :end_datetime, :status, :event_type, presence: true
-  validates :status, inclusion: { in: %w[draft published archived] }
+  validates :status, inclusion: { in: STATUSES }
   validates :event_type, inclusion: { in: EVENT_TYPES }
   validates :payment_status, inclusion: { in: %w[free paid] }
   validates :slug, presence: true, uniqueness: true
@@ -63,6 +65,12 @@ class Event < ApplicationRecord
   scope :cfp_opening_soon, -> { published.where(cfp_opens_at: Time.current..) }
 
   # Override to_param to use slug in URLs
+  # Drafts this ability may edit (chapter admins: their chapters; organization
+  # admins: all), soonest first
+  def self.drafts_editable_by(ability)
+    accessible_by(ability, :update).where(status: 'draft').includes(:chapter).order(:start_datetime)
+  end
+
   def to_param
     slug
   end
@@ -83,6 +91,12 @@ class Event < ApplicationRecord
   end
 
   # Check if event has coordinates for map display
+  # A price to show: "Free", or a paid event's set amount. A paid event with
+  # no amount yet shows no price at all rather than "$0.00".
+  def price_known?
+    payment_status == 'free' || price_cents.to_i.positive?
+  end
+
   def mappable?
     latitude.present? && longitude.present?
   end

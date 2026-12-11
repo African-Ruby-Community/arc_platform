@@ -18,10 +18,12 @@ class EventRegistrationsController < ApplicationController
     @registration, outcome = EventRegistration.register(@event, registration_params, user: current_user)
     return render(:new, status: :unprocessable_content) if outcome == :invalid
 
-    EventRegistrationMailer.deliver_safely(EventRegistrationMailer.with(registration: @registration).confirmation)
-    # Same message whether or not they were already registered, so the form
-    # doesn't reveal who has registered
-    redirect_to event_path(@event), notice: t('event_registrations.flash.registered', email: @registration.email)
+    email = outcome == :pending ? :confirm_email : :confirmation
+    EventRegistrationMailer.deliver_safely(EventRegistrationMailer.with(registration: @registration).public_send(email))
+    # Guests get the same message whatever happened, so the form doesn't
+    # reveal who has registered
+    notice = user_signed_in? ? :registered : :check_email
+    redirect_to event_path(@event), notice: t("event_registrations.flash.#{notice}", email: @registration.email)
   end
 
   private

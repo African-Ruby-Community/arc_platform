@@ -12,7 +12,8 @@ class EventAttendeesController < ApplicationController
 
   # GET /events/:event_id/attendees
   def index
-    @registrations = @event.registrations.includes(:user)
+    # Unconfirmed guest registrations aren't shown: the address may not be theirs
+    @registrations = @event.registrations.visible_to_organizers.includes(:user)
                            .in_order_of(:status, EventRegistration::STATUSES).order(:created_at)
     respond_to do |format|
       format.html { @counts = @event.registrations.group(:status).count }

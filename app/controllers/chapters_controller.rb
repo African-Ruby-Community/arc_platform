@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class ChaptersController < ApplicationController
+  ALL_COUNTRIES = 'all'
+
   include ActiveStorage::SetCurrent
 
   before_action :set_chapter, only: %i[show]
@@ -31,9 +33,11 @@ class ChaptersController < ApplicationController
     @chapter = Chapter.find(params[:id])
   end
 
+  # Kenya by default; ?country=all shows every chapter (nil = no filter)
   def determine_country_param
-    kenya = Country.find_by(name: 'Kenya')
-    params[:country].presence || kenya&.id&.to_s
+    return if params[:country] == ALL_COUNTRIES
+
+    params[:country].presence || Country.find_by(name: 'Kenya')&.id&.to_s
   end
 
   def filter_chapters_by_country

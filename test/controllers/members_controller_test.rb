@@ -85,7 +85,7 @@ class MembersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'names link to profiles only when the viewer may see them' do
-    UsersChapter.find_by!(chapter: chapters(:one), user: @public_member).update!(role: :admin)
+    UsersChapter.find_by!(chapter: chapters(:one), user: @public_member).update!(organizer: true)
 
     get chapter_path(chapters(:one))
     assert_select '#chapter-organizers a[href^="/members/"]', count: 0 # guests: plain names

@@ -236,6 +236,7 @@ sw:
       title: "Sura"
       page_title: "Sura"
       mini_title: "Matawi ya Eneo"
+      all_countries: "Nchi zote"
       page_description: "Maonyesho ya jumuiya mbalimbali za ruby zilizotawanyika katika eneo la Afrika Mashariki."
       card:
         your_chapter: "Sura yako"

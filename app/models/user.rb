@@ -45,6 +45,7 @@ class User < ApplicationRecord
          :confirmable, :lockable, :timeoutable,
          :omniauthable, omniauth_providers: [:github]
   include GithubSignIn
+  include GithubProfile
 
   # Associations
   has_many :users_chapters, dependent: :destroy
@@ -75,22 +76,11 @@ class User < ApplicationRecord
   # Enums
   enum :role, { member: 0, chapter_admin: 1, organization_admin: 2 }
 
-  # Virtual attributes / flags
-  attr_accessor :skip_github_verification
-
   # Validations
   validates :email, :name, presence: true
   validates :github_username, :phone_number, uniqueness: true, allow_blank: true
   validates :bio, length: { maximum: BIO_MAX_LENGTH }
   validates :profile_slug, presence: true, uniqueness: true
-
-  # Validate that the GitHub account exists
-  validate :github_account_exists,
-           if: lambda {
-             github_username.present? &&
-               github_username_changed? &&
-               !skip_github_verification
-           }
 
   # Joins a chapter as a regular member. The first chapter joined becomes the main one.
   # Never grants admin rights: those are given by organization admins.
@@ -99,11 +89,6 @@ class User < ApplicationRecord
   rescue ActiveRecord::RecordNotUnique
     # Two joins at the same moment: one main chapter (and one membership) per user
     users_chapters.find_by(chapter: chapter) || users_chapters.create(chapter: chapter, role: :member)
-  end
-
-  # GitHub avatar for profiles (nil without a GitHub username)
-  def avatar_url
-    "https://github.com/#{github_username}.png?size=200" if github_username.present?
   end
 
   # Talks accepted for published events, newest event first
@@ -164,13 +149,5 @@ class User < ApplicationRecord
     return if will_save_change_to_generated_password?
 
     self.generated_password = false
-  end
-
-  ##
-  # Validates that the GitHub account exists using the GithubAccountVerifier service
-  def github_account_exists
-    return if GithubAccountVerifier.exists?(github_username)
-
-    errors.add(:github_username, 'must be a valid GitHub account')
   end
 end

@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
-# View or cancel a registration from the link in the confirmation email, no
-# sign-in needed: /registrations/:token
+# View, confirm or cancel a registration from the link in our emails, no
+# sign-in needed: /registrations/:token. Confirming is a button, not the link
+# itself, so email scanners that open links don't confirm for the person.
 class ManageRegistrationsController < ApplicationController
   skip_before_action :authenticate_user!
   before_action :set_registration
@@ -11,9 +12,20 @@ class ManageRegistrationsController < ApplicationController
     @event = @registration.event
   end
 
-  # PATCH /registrations/:token/cancel
+  # PATCH /registrations/:token/confirm
+  # Only pending registrations: a cancelled one is registered again from the form
+  def confirm
+    path = attendee_registration_path(params[:token])
+    return redirect_to(path) unless @registration.pending?
+    return redirect_to(path, alert: @registration.errors.full_messages.to_sentence) unless @registration.confirm!
+
+    EventRegistrationMailer.deliver_safely(EventRegistrationMailer.with(registration: @registration).confirmation)
+    redirect_to path, notice: t('event_registrations.manage.confirmed_notice')
+  end
+
+  # PATCH /registrations/:token/cancel (also "this wasn't me" on a pending one)
   def cancel
-    @registration.cancel! if @registration.registered?
+    @registration.cancel! unless @registration.cancelled?
     redirect_to attendee_registration_path(params[:token]), notice: t('event_registrations.manage.cancelled_notice')
   end
 
@@ -21,6 +33,6 @@ class ManageRegistrationsController < ApplicationController
 
   def set_registration
     @registration = EventRegistration.find_by_token_for(:manage, params[:token])
-    raise ActiveRecord::RecordNotFound unless @registration
+    raise ActiveRecord::RecordNotFound unless @registration&.link_valid?
   end
 end

@@ -10,6 +10,7 @@
       <h1 class="text-3xl font-extrabold arc-text-base"><%= t('event_attendees.heading') %></h1>
       <p class="arc-text-faint text-sm mt-1" id="attendee-counts">
         <%= t('event_attendees.counts', registered: @counts.fetch('registered', 0), cancelled: @counts.fetch('cancelled', 0)) %>
+        <% if (pending = @counts.fetch('pending', 0)).positive? %>· <span id="pending-count"><%= t('event_attendees.pending', count: pending) %></span><% end %>
         <% if @event.registration_capacity %>· <%= t('event_attendees.capacity', capacity: @event.registration_capacity) %><% end %>
       </p>
     </div>

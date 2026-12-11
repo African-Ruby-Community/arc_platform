@@ -3,6 +3,8 @@
 class EventsController < ApplicationController
   include ActiveStorage::SetCurrent
 
+  EVENT_ACTION_ABILITIES = { show: :read, edit: :update, update: :update, destroy: :destroy }.freeze
+
   before_action :set_event, only: %i[show edit update destroy]
   before_action :authorize_event, only: %i[show edit update destroy]
   before_action :authorize_create, only: %i[new create]
@@ -13,6 +15,8 @@ class EventsController < ApplicationController
     @events = EventSearchService.new(search_params).call
     @countries = Country.order(:name)
     @pagy, @events = pagy(@events)
+    # "Your drafts" (loaded once), but not on search requests, which only refresh the results
+    @drafts = user_signed_in? && !turbo_frame_request? ? Event.drafts_editable_by(current_ability).to_a : []
   end
 
   # GET /events/1
@@ -76,17 +80,9 @@ class EventsController < ApplicationController
     @event = Event.find_by!(slug: params[:id])
   end
 
+  # show -> :read, edit and update -> :update, destroy -> :destroy
   def authorize_event
-    case action_name.to_sym
-    when :show
-      authorize! :read, @event
-    when :edit
-      authorize! :update, @event
-    when :update
-      authorize! :update, @event
-    when :destroy
-      authorize! :destroy, @event
-    end
+    authorize! EVENT_ACTION_ABILITIES.fetch(action_name.to_sym), @event
   end
 
   # Times typed in the form ("2027-05-21T18:00") are wall-clock times in the

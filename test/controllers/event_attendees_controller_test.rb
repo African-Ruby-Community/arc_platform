@@ -7,10 +7,12 @@ class EventAttendeesControllerTest < ActionDispatch::IntegrationTest
   setup do
     @event = events(:published_upcoming) # chapter one
     @event.update!(registration_enabled: true)
-    @guest = @event.registrations.create!(name: '=HYPERLINK("http://evil")', email: 'guest@example.com', consent: true)
+    @guest = @event.registrations.create!(name: '=HYPERLINK("http://evil")', email: 'guest@example.com', consent: true,
+                                          status: 'registered')
     @member = @event.registrations.create!(name: users(:member).name, email: users(:member).email, consent: true,
-                                           user: users(:member), future_events_opt_in: true)
+                                           user: users(:member), future_events_opt_in: true, status: 'registered')
     @member.cancel!
+    @unconfirmed = @event.registrations.create!(name: 'Not Confirmed', email: 'unconfirmed@example.com', consent: true)
   end
 
   test 'only the people who can edit the event see who registered' do
@@ -27,6 +29,8 @@ class EventAttendeesControllerTest < ActionDispatch::IntegrationTest
     assert_select "#attendees ##{dom_id(@guest)}", text: /guest@example.com/
     assert_select "#attendees ##{dom_id(@member)}", text: /Cancelled/
     assert_select '#attendee-counts', text: /1 registered, 1 cancelled/
+    assert_select '#pending-count', text: '1 waiting for email confirmation'
+    assert_select "##{dom_id(@unconfirmed)}", count: 0, message: 'unconfirmed addresses may not be theirs: not listed'
   end
 
   test 'organization admins download the list as CSV, safe to open in a spreadsheet' do
@@ -42,6 +46,7 @@ class EventAttendeesControllerTest < ActionDispatch::IntegrationTest
     assert_equal %('=HYPERLINK("http://evil")), guest['name'], 'formulas are neutralized'
     member = rows.find { |row| row['email'] == users(:member).email }
     assert_equal %w[cancelled true true], member.values_at('status', 'future_events_opt_in', 'member')
+    assert_nil rows.find { |row| row['email'] == 'unconfirmed@example.com' }, 'nor exported'
   end
 
   test 'the event page shows the registration card and, to organizers, the list link' do
