@@ -42,8 +42,8 @@
             <dt class="arc-text-faint"><%= t('events.show.organizer') %></dt>
             <dd class="font-semibold arc-text-base text-right"><%= @event.organizer_name %></dd>
           </div>
-          <% unless @event.ticket_tiers.any? || @event.ticket_url.present? %>
-            <div class="flex justify-between gap-4 py-3 border-b arc-border last:border-b-0">
+          <% if @event.price_known? && @event.ticket_tiers.none? && @event.ticket_url.blank? %>
+            <div class="flex justify-between gap-4 py-3 border-b arc-border last:border-b-0" id="event-price">
               <dt class="arc-text-faint"><%= t('events.show.price') %></dt>
               <dd class="font-semibold text-right <%= @event.payment_status == 'paid' ? 'arc-text-base' : 'text-green-600' %>">
                 <%= @event.payment_status == 'paid' ? number_to_currency(@event.price_cents / 100.0) : t('events.show.free_event') %>
