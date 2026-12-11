@@ -45,6 +45,7 @@ class User < ApplicationRecord
          :confirmable, :lockable, :timeoutable,
          :omniauthable, omniauth_providers: [:github]
   include GithubSignIn
+  include GithubProfile
 
   # Associations
   has_many :users_chapters, dependent: :destroy
@@ -73,23 +74,11 @@ class User < ApplicationRecord
   # Enums
   enum :role, { member: 0, chapter_admin: 1, organization_admin: 2 }
 
-  # Virtual attributes / flags
-  attr_accessor :skip_github_verification
-
   # Validations
   validates :email, :name, presence: true
-  normalizes :github_username, with: ->(value) { clean_github_username(value) }
   validates :github_username, :phone_number, uniqueness: true, allow_blank: true
   validates :bio, length: { maximum: BIO_MAX_LENGTH }
   validates :profile_slug, presence: true, uniqueness: true
-
-  # Validate that the GitHub account exists
-  validate :github_account_exists,
-           if: lambda {
-             github_username.present? &&
-               github_username_changed? &&
-               !skip_github_verification
-           }
 
   # Joins a chapter as a regular member. The first chapter joined becomes the main one.
   # Never grants admin rights: those are given by organization admins.
@@ -98,31 +87,6 @@ class User < ApplicationRecord
   rescue ActiveRecord::RecordNotUnique
     # Two joins at the same moment: one main chapter (and one membership) per user
     users_chapters.find_by(chapter: chapter) || users_chapters.create(chapter: chapter, role: :member)
-  end
-
-  # GitHub usernames: letters, digits and single hyphens, at most 39 characters
-  GITHUB_HANDLE = /\A[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}\z/i
-
-  # "@name", "github.com/name" or a pasted profile URL -> "name"
-  def self.clean_github_username(value)
-    handle = value.to_s.strip.sub(%r{\A(?:https?://)?(?:www\.)?github\.com/}i, '').sub(/\A@/, '')
-    handle.split(%r{[/?#]}).first.to_s.presence
-  end
-
-  # The GitHub username to link and show, or nil if there isn't a usable one.
-  # Cleans values saved before usernames were normalized.
-  def github_handle
-    handle = self.class.clean_github_username(github_username)
-    handle if handle&.match?(GITHUB_HANDLE)
-  end
-
-  def github_url
-    "https://github.com/#{github_handle}" if github_handle
-  end
-
-  # GitHub avatar for profiles (nil without a usable GitHub username)
-  def avatar_url(size: 200)
-    "https://github.com/#{github_handle}.png?size=#{size}" if github_handle
   end
 
   # Talks accepted for published events, newest event first
@@ -183,13 +147,5 @@ class User < ApplicationRecord
     return if will_save_change_to_generated_password?
 
     self.generated_password = false
-  end
-
-  ##
-  # Validates that the GitHub account exists using the GithubAccountVerifier service
-  def github_account_exists
-    return if GithubAccountVerifier.exists?(github_username)
-
-    errors.add(:github_username, 'must be a valid GitHub account')
   end
 end

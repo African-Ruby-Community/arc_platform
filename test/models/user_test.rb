@@ -71,6 +71,14 @@ class UserTest < ActiveSupport::TestCase
     assert user.valid?, 'User should be valid with valid github_username'
   end
 
+  test 'a github_username that cannot be a GitHub username is rejected without asking GitHub' do
+    GithubAccountVerifier.expects(:exists?).never
+
+    user = User.new(@valid_attributes.merge(github_username: 'not a handle!'))
+    assert_not user.valid?
+    assert_match(/valid GitHub username/, user.errors[:github_username].join)
+  end
+
   test 'should not be valid with a non-existent github account' do
     # Mock the GitHub account verification to return false
     GithubAccountVerifier.stubs(:exists?).returns(false)

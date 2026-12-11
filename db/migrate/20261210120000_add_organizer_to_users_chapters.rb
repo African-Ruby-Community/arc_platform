@@ -7,7 +7,8 @@ class AddOrganizerToUsersChapters < ActiveRecord::Migration[8.1]
   def up
     add_column :users_chapters, :organizer, :boolean, default: false, null: false
     add_index :users_chapters, :chapter_id, where: 'organizer', name: 'index_users_chapters_organizers'
-    execute 'UPDATE users_chapters SET organizer = TRUE WHERE role = 1'
+    # role is an enum (member: 0, admin: 1); look the value up rather than rely on it
+    execute "UPDATE users_chapters SET organizer = TRUE WHERE role = #{Integer(UsersChapter.roles.fetch('admin'))}"
   end
 
   def down

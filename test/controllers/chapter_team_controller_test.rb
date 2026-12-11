@@ -113,4 +113,12 @@ class ChapterTeamControllerTest < ActionDispatch::IntegrationTest
     get chapter_url(chapters(:two))
     assert_select '#manage-team'
   end
+
+  test 'a change that names neither organizer nor admin is rejected' do
+    sign_in @chapter_admin.user
+    patch chapter_team_member_url(@chapter, @member)
+
+    assert_response :bad_request
+    assert_not @member.reload.organizer?
+  end
 end

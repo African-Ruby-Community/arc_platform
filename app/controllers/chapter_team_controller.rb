@@ -21,7 +21,9 @@ class ChapterTeamController < ApplicationController
 
   # PATCH /chapters/:chapter_id/team/:id  with organizer=true|false or admin=true|false
   def update
-    change = params.key?(:admin) ? :admin : :organizer
+    change = %i[admin organizer].find { |key| params.key?(key) }
+    return head :bad_request unless change
+
     value = ActiveModel::Type::Boolean.new.cast(params[change])
     change == :admin ? update_admin(value) : @membership.update!(organizer: value)
 
