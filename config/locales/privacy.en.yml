@@ -46,7 +46,7 @@ en:
           <h3>When you register for an event</h3>
           <ul>
             <li>Your name and email, when you agreed to our use of them, when you confirmed your email address, whether you asked to hear about future events, and whether you have cancelled.</li>
-            <li>You don't need an account to register. If you register without one, we send a single email to the address you gave, asking you to confirm it. Until it's confirmed, the registration doesn't count, the organizers don't see it, and we send nothing else. If it wasn't you, ignore the email or choose "This wasn't me".</li>
+            <li>You don't need an account to register. If you register without one, we send a single email to the address you gave, asking you to confirm it. Until it's confirmed, the registration doesn't count, the organizers don't see it, and we send nothing else. If it wasn't you, ignore the email or choose "This wasn't me", and the organizers never see it.</li>
             <li>If you are signed in, your account's email is already confirmed, so you're registered straight away and we link the registration to your account.</li>
           </ul>
           <h3>When you use the site</h3>
@@ -62,7 +62,7 @@ en:
           <ul>
             <li><strong>To run your account and the community</strong> (your account, chapters, talk proposals and reviews): because you asked us to, by signing up and using these features.</li>
             <li><strong>To organize events you register for</strong>, and to send you your confirmation, practical information about the event, and its materials: with your consent, which you give on the registration form and confirm from the email we send you.</li>
-            <li><strong>To tell you about future events and community news</strong>: only if you ticked the box asking for this when you registered, and confirmed your email address. You can stop these emails at any time.</li>
+            <li><strong>To tell you about future events and community news</strong>: only if you asked for this and confirmed your email address. When you confirm, you see this choice and can change it. You can stop these emails at any time, and cancelling a registration stops the ones you asked for with it.</li>
             <li><strong>To keep the site and our events safe</strong> (spam protection, preventing account abuse, fixing errors, and acting on Code of Conduct reports): because we have a legitimate interest in a safe, working community.</li>
             <li><strong>To meet legal obligations</strong>, where a law requires us to keep or share something.</li>
           </ul>
