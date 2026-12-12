@@ -12,11 +12,15 @@ class EventAttendeesController < ApplicationController
 
   # GET /events/:event_id/attendees
   def index
-    # Unconfirmed guest registrations aren't shown: the address may not be theirs
+    # Registrations never confirmed by the owner of the address aren't shown,
+    # nor counted except as waiting: the details may have been typed by someone else
     @registrations = @event.registrations.visible_to_organizers.includes(:user)
                            .in_order_of(:status, EventRegistration::STATUSES).order(:created_at)
     respond_to do |format|
-      format.html { @counts = @event.registrations.group(:status).count }
+      format.html do
+        @counts = @event.registrations.visible_to_organizers.group(:status).count
+                        .merge('pending' => @event.registrations.pending.count)
+      end
       format.csv do
         send_data attendees_csv, type: 'text/csv; charset=utf-8',
                                  filename: "#{@event.slug}-attendees-#{Date.current.iso8601}.csv"
