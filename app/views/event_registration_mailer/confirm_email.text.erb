@@ -1,0 +1,9 @@
+<%= t('event_registration_mailer.confirmation.greeting', name: @registration.name) %>
+
+<%= t('event_registration_mailer.confirm_email.body', event: @event.title) %>
+
+<%= t('event_registration_mailer.confirm_email.button') %>: <%= @manage_url %>
+
+<%= t('event_registration_mailer.confirm_email.when_confirmed') %>
+
+<%= t('event_registration_mailer.confirm_email.not_you') %>

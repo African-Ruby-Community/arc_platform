@@ -14,10 +14,22 @@ Rails.application.routes.draw do
   resources :events do
     # Publish, unpublish or archive from the event page
     resource :status, controller: :event_statuses, only: %i[update]
+    # Attendee registration: the public form, and the organizers' list (+ .csv)
+    get 'register', to: 'event_registrations#new', as: :register
+    post 'register', to: 'event_registrations#create'
+    resources :attendees, controller: :event_attendees, only: %i[index]
     resources :talk_proposals, only: %i[new create]
     # Reviewers: /events/:event_id/proposals
     resources :reviews, controller: :proposal_reviews, path: 'proposals', only: %i[index show update]
   end
+  # View or cancel a registration from the confirmation email (no sign-in)
+  resources :registrations, controller: :manage_registrations, as: :attendee_registrations, param: :token, only: %i[show] do
+    member do
+      patch :confirm
+      patch :cancel
+    end
+  end
+
   # Reviewers: every event with proposals to review
   get 'proposals', to: 'review_inbox#index', as: :review_inbox
 

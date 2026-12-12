@@ -56,6 +56,8 @@ class User < ApplicationRecord
   has_one :main_chapter, through: :main_membership, source: :chapter
   has_many :project_contributors, dependent: :destroy
   has_many :talk_proposals, dependent: :destroy
+  # Their registrations are their history: deleted with the account
+  has_many :event_registrations, dependent: :destroy
   has_many :speakers, dependent: :nullify
   has_many :contributed_projects, through: :project_contributors, source: :project
 

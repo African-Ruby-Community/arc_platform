@@ -1,0 +1,40 @@
+<% content_for :title, t('event_registrations.manage.title', event: @event.title) %>
+<% content_for :robots, 'noindex, nofollow' %>
+
+<div class="max-w-2xl mx-auto px-4 py-12 sm:px-6">
+  <h1 class="text-3xl font-extrabold arc-text-base"><%= t('event_registrations.manage.heading') %></h1>
+
+  <div class="arc-card p-6 mt-6 space-y-3 !transform-none" id="my-registration" data-status="<%= @registration.status %>">
+    <h2 class="font-bold text-xl arc-text-base"><%= link_to @event.title, event_path(@event), class: 'hover:underline' %></h2>
+    <p class="arc-text-faint flex flex-wrap gap-x-5 gap-y-1 text-sm">
+      <span><i class="fa-regular fa-calendar mr-1.5"></i><%= event_date_range(@event, :long) %></span>
+      <span><i class="fa-regular fa-clock mr-1.5"></i><%= event_time_range(@event) %></span>
+      <span><i class="fa-solid fa-location-dot mr-1.5"></i><%= @event.location_name.presence || t('events.show.location_tba') %></span>
+    </p>
+    <dl class="text-sm grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+      <dt class="arc-text-faint"><%= t('event_registrations.form.name') %></dt><dd class="arc-text-base"><%= @registration.name %></dd>
+      <dt class="arc-text-faint"><%= t('event_registrations.form.email') %></dt><dd class="arc-text-base"><%= @registration.email %></dd>
+    </dl>
+
+    <% if @registration.pending? %>
+      <p class="font-semibold arc-text-base" id="registration-pending"><i class="fa-regular fa-envelope mr-1"></i><%= t('event_registrations.manage.pending') %></p>
+      <div class="flex flex-wrap gap-2">
+        <%= button_to t('event_registrations.manage.confirm'), confirm_attendee_registration_path(params[:token]),
+                      method: :patch, class: 'arc-btn-ruby', id: 'confirm-registration' %>
+        <%= button_to t('event_registrations.manage.not_me'), cancel_attendee_registration_path(params[:token]),
+                      method: :patch, class: 'btn btn-outline', id: 'not-me' %>
+      </div>
+      <p class="text-xs arc-text-faint"><%= t('event_registrations.manage.not_me_hint') %></p>
+    <% elsif @registration.registered? %>
+      <p class="font-semibold text-green-700"><i class="fa-solid fa-circle-check mr-1"></i><%= t('event_registrations.manage.registered') %></p>
+      <%= button_to t('event_registrations.manage.cancel'), cancel_attendee_registration_path(params[:token]),
+                    method: :patch, class: 'btn btn-sm btn-outline', id: 'cancel-registration',
+                    form: { data: { turbo_confirm: t('event_registrations.manage.cancel_confirm') } } %>
+    <% else %>
+      <p class="font-semibold arc-text-faint"><i class="fa-solid fa-circle-xmark mr-1"></i><%= t('event_registrations.manage.cancelled') %></p>
+      <% if @event.registration_open? %>
+        <%= link_to t('event_registrations.manage.register_again'), event_register_path(@event), class: 'btn btn-sm btn-primary' %>
+      <% end %>
+    <% end %>
+  </div>
+</div>

@@ -158,6 +158,36 @@
     </div>
   </div>
 
+  <!-- Attendee registration -->
+  <div class="border-t border-gray-200 pt-6 mt-6" id="registration-settings">
+    <h3 class="text-lg font-semibold mb-1"><%= t('events.form.registration_section') %></h3>
+    <p class="text-sm text-gray-500 mb-4"><%= t('events.form.registration_hint') %></p>
+    <label class="label cursor-pointer justify-start gap-3">
+      <%= form.check_box :registration_enabled, class: 'checkbox checkbox-sm' %>
+      <span><%= t('events.form.registration_enabled') %></span>
+    </label>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-2">
+      <div class="form-control">
+        <%= form.label :registration_opens_at, t('events.form.registration_opens_at'), class: "label" %>
+        <%= form.datetime_local_field :registration_opens_at, value: event_local(event, :registration_opens_at)&.strftime('%Y-%m-%dT%H:%M'), class: "input input-bordered w-full" %>
+      </div>
+      <div class="form-control">
+        <%= form.label :registration_closes_at, t('events.form.registration_closes_at'), class: "label" %>
+        <%= form.datetime_local_field :registration_closes_at, value: event_local(event, :registration_closes_at)&.strftime('%Y-%m-%dT%H:%M'), class: "input input-bordered w-full" %>
+      </div>
+      <div class="form-control">
+        <%= form.label :registration_capacity, t('events.form.registration_capacity'), class: "label" %>
+        <%= form.number_field :registration_capacity, min: 1, step: 1, class: "input input-bordered w-full",
+                                                      placeholder: t('events.form.registration_capacity_placeholder') %>
+      </div>
+    </div>
+    <div class="form-control mt-4">
+      <%= form.label :registration_intro, t('events.form.registration_intro'), class: "label" %>
+      <%= form.text_area :registration_intro, rows: 3, class: "textarea textarea-bordered w-full",
+                                              placeholder: t('events.form.registration_intro_placeholder') %>
+    </div>
+  </div>
+
   <!-- Speakers Section -->
   <div class="border-t border-gray-200 pt-6 mt-6">
     <h3 class="text-lg font-semibold mb-4"><%= t('events.form.speakers_section') %></h3>

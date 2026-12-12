@@ -1,0 +1,22 @@
+<p><%= t('event_registration_mailer.confirmation.greeting', name: @registration.name) %></p>
+
+<p><%= t('event_registration_mailer.confirmation.body', event: @event.title) %></p>
+
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin: 16px 0;">
+  <tr>
+    <td style="padding: 4px 12px 4px 0; color: #6b7280;"><%= t('event_registration_mailer.confirmation.when') %></td>
+    <td style="padding: 4px 0;"><strong><%= event_date_range(@event, :long) %></strong>, <%= event_time_range(@event) %></td>
+  </tr>
+  <tr>
+    <td style="padding: 4px 12px 4px 0; color: #6b7280;"><%= t('event_registration_mailer.confirmation.where') %></td>
+    <td style="padding: 4px 0;"><%= @event.location_name.presence || t('events.show.location_tba') %></td>
+  </tr>
+</table>
+
+<p><%= link_to t('event_registration_mailer.confirmation.details'), @event_url %></p>
+
+<p><%= t('event_registration_mailer.confirmation.calendar') %></p>
+
+<p style="color: #6b7280; font-size: 13px;">
+  <%= link_to t('event_registration_mailer.confirmation.manage'), @manage_url %>
+</p>

@@ -1,0 +1,118 @@
+sw:
+  event_registrations:
+    new:
+      title: "Jisajili kwa %{event}"
+      description: "Jisajili kuhudhuria %{event} pamoja na Africa Ruby Community."
+      heading: "Jisajili"
+    spots_left:
+      one: "Nafasi 1 imebaki"
+      other: "Nafasi %{count} zimebaki"
+    state:
+      full: "Tukio hili limejaa."
+      not_yet_open: "Usajili unafunguliwa %{date}."
+      closed: "Usajili wa tukio hili umefungwa."
+      "off": "Tukio hili halichukui usajili hapa."
+    form:
+      name: "Jina"
+      email: "Barua pepe"
+      email_from_account: "Barua pepe ya akaunti yako. Tutatuma uthibitisho wako hapo."
+      consent: "Nakubali Africa Ruby Community itumie jina na barua pepe yangu kuandaa tukio hili na kunitumia taarifa kulihusu, kama uthibitisho, ukumbusho na nyenzo za tukio. (lazima)"
+      future_events_opt_in: "Pia nitumie habari za matukio na maudhui yajayo kutoka Africa Ruby Community. (si lazima)"
+      submit: "Jisajili"
+      no_account_needed: "Huhitaji akaunti. Tutakutumia kiungo kwa barua pepe ili kuthibitisha usajili wako."
+    card:
+      title: "Usajili"
+      registered: "Umesajiliwa."
+      registered_hint: "Barua pepe yako ya uthibitisho ina kiungo cha kutazama au kughairi usajili wako."
+      register: "Jisajili"
+      closes: "Unafungwa %{date}"
+    flash:
+      registered: "Umesajiliwa: tumetuma uthibitisho kwa %{email}."
+      check_email: "Angalia kikasha chako (%{email}): fungua barua pepe yetu ili kuthibitisha usajili wako."
+      turnstile_failed: "Hatukuweza kuthibitisha kuwa wewe ni binadamu. Tafadhali jaribu tena."
+    manage:
+      title: "Usajili wako wa %{event}"
+      heading: "Usajili wako"
+      registered: "Umesajiliwa."
+      cancelled: "Usajili huu umeghairiwa."
+      cancel: "Ghairi usajili wangu"
+      cancel_confirm: "Ghairi usajili wako? Nafasi yako itapewa mtu mwingine."
+      cancelled_notice: "Usajili wako umeghairiwa."
+      register_again: "Jisajili tena"
+      pending: "Karibu kumaliza: thibitisha usajili huu ili kupata nafasi yako."
+      confirm: "Thibitisha usajili wangu"
+      not_me: "Haikuwa mimi"
+      not_me_hint: "Kama hukujisajili kwa tukio hili, chagua \"Haikuwa mimi\" na hatutatumia taarifa zako."
+      confirmed_notice: "Umesajiliwa. Tumekutumia maelezo na mwaliko wa kalenda kwa barua pepe."
+  event_attendees:
+    title: "Usajili wa %{event}"
+    heading: "Usajili"
+    event_link:
+      one: "Usajili (%{count})"
+      other: "Usajili (%{count})"
+    counts: "%{registered} wamesajiliwa, %{cancelled} wameghairi"
+    capacity: "uwezo %{capacity}"
+    pending:
+      one: "1 anasubiri uthibitisho wa barua pepe"
+      other: "%{count} wanasubiri uthibitisho wa barua pepe"
+    form_link: "Fomu ya usajili"
+    download_csv: "Pakua CSV"
+    privacy: "Taarifa za wahudhuriaji ni kwa ajili ya kuandaa tukio hili pekee. Ni wasimamizi wa sura hii na wa shirika pekee wanaoona ukurasa huu. Usishiriki orodha wala CSV."
+    registered_at: "Alisajiliwa"
+    status: "Hali"
+    opt_in: "Matukio yajayo"
+    member: "Mwanachama"
+    "yes": "Ndiyo"
+    none: "Bado hakuna aliyejisajili. Shiriki fomu ya usajili ili kuanza."
+    statuses:
+      registered: "Amesajiliwa"
+      pending: "Anasubiri uthibitisho"
+      cancelled: "Ameghairi"
+  event_registration_mailer:
+    confirm_email:
+      subject: "Thibitisha usajili wako: %{event}"
+      body: "Mtu fulani, huenda ni wewe, amesajili anwani hii ya barua pepe kwa %{event}. Thibitisha kuwa ni wewe ili kupata nafasi yako."
+      button: "Thibitisha usajili wangu"
+      when_confirmed: "Ukishathibitisha, tutakutumia maelezo ya tukio na mwaliko wa kalenda."
+      not_you: "Kama haikuwa wewe, puuza barua pepe hii: hutasajiliwa na hatutakutumia barua pepe tena kuhusu hili."
+    confirmation:
+      subject: "Umesajiliwa: %{event}"
+      greeting: "Habari %{name},"
+      body: "Umesajiliwa kwa %{event}. Tutaonana huko!"
+      when: "Lini"
+      where: "Wapi"
+      details: "Maelezo ya tukio"
+      calendar: "Tumeambatisha mwaliko wa kalenda (.ics) unaoweza kuongeza kwenye kalenda yako."
+      manage: "Tazama au ghairi usajili wako"
+  events:
+    form:
+      registration_section: "Usajili"
+      registration_hint: "Ruhusu watu kujisajili kwenye tovuti hii. Hawahitaji akaunti: wanatoa jina na barua pepe, na kupokea barua pepe ya uthibitisho. Kwa matukio ya kulipia, endelea kutumia tovuti ya tiketi."
+      registration_enabled: "Chukua usajili kwenye tovuti hii"
+      registration_opens_at: "Unafunguliwa (si lazima)"
+      registration_closes_at: "Unafungwa (si lazima)"
+      registration_capacity: "Idadi ya nafasi (si lazima)"
+      registration_capacity_placeholder: "Bila kikomo"
+      registration_intro: "Ujumbe kwenye fomu ya usajili (si lazima)"
+      registration_intro_placeholder: "Mfano: Leta kompyuta yenye Ruby 3.3 au mpya zaidi."
+  activerecord:
+    attributes:
+      event:
+        registration_closes_at: "Tarehe ya kufunga usajili"
+        registration_capacity: "Idadi ya nafasi za usajili"
+      event_registration:
+        consent: "Ridhaa"
+    errors:
+      models:
+        event:
+          attributes:
+            registration_closes_at:
+              registration_after_opens: "lazima iwe baada ya tarehe ya kufunguliwa"
+              registration_before_event_ends: "lazima iwe kabla ya tukio kuisha"
+        event_registration:
+          attributes:
+            base:
+              registration_closed: "Usajili wa tukio hili umefungwa"
+              event_full: "Tukio hili limejaa"
+            consent:
+              accepted: "inahitajika ili kujisajili: weka alama kwenye kisanduku kukubali"

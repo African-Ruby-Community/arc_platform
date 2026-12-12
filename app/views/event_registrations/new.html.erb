@@ -1,0 +1,81 @@
+<% content_for :title, t('event_registrations.new.title', event: @event.title) %>
+<% content_for :description, t('event_registrations.new.description', event: @event.title) %>
+<% content_for :og_image, event_image_url(@event) %>
+<% state = @event.registration_state %>
+
+<div class="max-w-2xl mx-auto px-4 py-12 sm:px-6">
+  <%= link_to event_path(@event), class: 'text-sm text-ruby-600 hover:underline' do %>
+    <i class="fa-solid fa-arrow-left text-xs"></i> <%= @event.title %>
+  <% end %>
+  <h1 class="text-3xl font-extrabold arc-text-base mt-3"><%= t('event_registrations.new.heading') %></h1>
+  <p class="arc-text-faint mt-2 flex flex-wrap gap-x-5 gap-y-1" id="registration-event">
+    <span><i class="fa-regular fa-calendar mr-1.5"></i><%= event_date_range(@event, :long) %></span>
+    <span><i class="fa-regular fa-clock mr-1.5"></i><%= event_time_range(@event) %></span>
+    <span><i class="fa-solid fa-location-dot mr-1.5"></i><%= @event.location_name.presence || t('events.show.location_tba') %></span>
+  </p>
+
+  <% if @event.registration_intro.present? %>
+    <div class="arc-card p-5 mt-6 !transform-none arc-text-base space-y-2" id="registration-intro"><%= simple_format(@event.registration_intro) %></div>
+  <% end %>
+
+  <% if state != :open || @event.registration_full? %>
+    <div class="alert mt-6" id="registration-unavailable">
+      <i class="fa-solid fa-circle-info"></i>
+      <span>
+        <% if state == :open %>
+          <%= t('event_registrations.state.full') %>
+        <% elsif state == :not_yet_open %>
+          <%= t('event_registrations.state.not_yet_open', date: cfp_deadline(@event, :registration_opens_at)) %>
+        <% else %>
+          <%= t("event_registrations.state.#{state}") %>
+        <% end %>
+      </span>
+    </div>
+  <% else %>
+    <% if (spots = @event.spots_left) %>
+      <p class="text-sm font-semibold text-ruby-600 mt-6" id="spots-left"><%= t('event_registrations.spots_left', count: spots) %></p>
+    <% end %>
+
+    <%= form_with model: @registration, url: event_register_path(@event), class: 'arc-card p-6 mt-4 space-y-4 !transform-none', id: 'registration-form' do |form| %>
+      <% if @registration.errors.any? %>
+        <div class="alert alert-error text-sm" role="alert" id="registration-errors">
+          <ul class="list-disc ml-4">
+            <% @registration.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="form-control">
+        <%= form.label :name, t('event_registrations.form.name'), class: 'label font-medium' %>
+        <%= form.text_field :name, required: true, maxlength: EventRegistration::NAME_MAX, autocomplete: 'name',
+                                   class: 'input input-bordered w-full' %>
+      </div>
+      <div class="form-control">
+        <%= form.label :email, t('event_registrations.form.email'), class: 'label font-medium' %>
+        <%= form.email_field :email, required: true, maxlength: EventRegistration::EMAIL_MAX, autocomplete: 'email',
+                                     readonly: user_signed_in?, class: 'input input-bordered w-full' %>
+        <% if user_signed_in? %>
+          <p class="text-xs arc-text-faint mt-1"><%= t('event_registrations.form.email_from_account') %></p>
+        <% end %>
+      </div>
+
+      <label class="flex items-start gap-3 cursor-pointer">
+        <%= form.check_box :consent, { required: true, class: 'checkbox checkbox-sm mt-0.5' }, 'true', 'false' %>
+        <span class="text-sm arc-text-base"><%= t('event_registrations.form.consent') %></span>
+      </label>
+      <label class="flex items-start gap-3 cursor-pointer">
+        <%= form.check_box :future_events_opt_in, { class: 'checkbox checkbox-sm mt-0.5' }, 'true', 'false' %>
+        <span class="text-sm arc-text-base"><%= t('event_registrations.form.future_events_opt_in') %></span>
+      </label>
+
+      <% unless user_signed_in? %>
+        <%= render 'shared/cloudflare_turnstile' %>
+      <% end %>
+
+      <%= form.submit t('event_registrations.form.submit'), class: 'btn btn-primary w-full' %>
+      <% unless user_signed_in? %>
+        <p class="text-xs arc-text-faint text-center"><%= t('event_registrations.form.no_account_needed') %></p>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

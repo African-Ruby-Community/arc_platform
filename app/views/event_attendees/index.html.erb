@@ -1,0 +1,57 @@
+<% content_for :title, t('event_attendees.title', event: @event.title) %>
+<% content_for :robots, 'noindex, nofollow' %>
+
+<div class="max-w-5xl mx-auto px-4 py-12 sm:px-6">
+  <%= link_to event_path(@event), class: 'text-sm text-ruby-600 hover:underline' do %>
+    <i class="fa-solid fa-arrow-left text-xs"></i> <%= @event.title %>
+  <% end %>
+  <div class="flex flex-wrap items-end justify-between gap-4 mt-3 mb-6">
+    <div>
+      <h1 class="text-3xl font-extrabold arc-text-base"><%= t('event_attendees.heading') %></h1>
+      <p class="arc-text-faint text-sm mt-1" id="attendee-counts">
+        <%= t('event_attendees.counts', registered: @counts.fetch('registered', 0), cancelled: @counts.fetch('cancelled', 0)) %>
+        <% if (pending = @counts.fetch('pending', 0)).positive? %>· <span id="pending-count"><%= t('event_attendees.pending', count: pending) %></span><% end %>
+        <% if @event.registration_capacity %>· <%= t('event_attendees.capacity', capacity: @event.registration_capacity) %><% end %>
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <%= link_to event_register_path(@event), class: 'btn btn-sm btn-outline' do %>
+        <i class="fa-solid fa-link text-xs"></i> <%= t('event_attendees.form_link') %>
+      <% end %>
+      <%= link_to event_attendees_path(@event, format: :csv), class: 'btn btn-sm btn-primary', id: 'download-csv' do %>
+        <i class="fa-solid fa-download text-xs"></i> <%= t('event_attendees.download_csv') %>
+      <% end %>
+    </div>
+  </div>
+
+  <p class="text-sm arc-text-faint mb-6"><%= t('event_attendees.privacy') %></p>
+
+  <% if @registrations.any? %>
+    <div class="overflow-x-auto arc-card !transform-none">
+      <table class="table table-sm" id="attendees">
+        <thead>
+          <tr>
+            <th><%= t('event_registrations.form.name') %></th>
+            <th><%= t('event_registrations.form.email') %></th>
+            <th><%= t('event_attendees.registered_at') %></th>
+            <th><%= t('event_attendees.status') %></th>
+            <th><%= t('event_attendees.opt_in') %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @registrations.each do |registration| %>
+            <tr id="<%= dom_id(registration) %>" class="<%= 'opacity-60' if registration.cancelled? %>">
+              <td><%= registration.name %><% if registration.user %> <span class="arc-badge arc-badge-green text-xs"><%= t('event_attendees.member') %></span><% end %></td>
+              <td><%= registration.email %></td>
+              <td class="whitespace-nowrap"><%= l(registration.created_at.in_time_zone(@event.time_zone), format: :short) %></td>
+              <td><%= t("event_attendees.statuses.#{registration.status}") %></td>
+              <td><%= registration.future_events_opt_in? ? t('event_attendees.yes') : '–' %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="arc-text-faint" id="no-attendees"><%= t('event_attendees.none') %></p>
+  <% end %>
+</div>

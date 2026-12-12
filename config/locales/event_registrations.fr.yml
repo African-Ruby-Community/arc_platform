@@ -1,0 +1,118 @@
+fr:
+  event_registrations:
+    new:
+      title: "Inscription à %{event}"
+      description: "Inscrivez-vous pour participer à %{event} avec Africa Ruby Community."
+      heading: "Inscription"
+    spots_left:
+      one: "1 place restante"
+      other: "%{count} places restantes"
+    state:
+      full: "Cet événement est complet."
+      not_yet_open: "Les inscriptions ouvrent le %{date}."
+      closed: "Les inscriptions pour cet événement sont closes."
+      "off": "Cet événement ne prend pas d'inscriptions ici."
+    form:
+      name: "Nom"
+      email: "E-mail"
+      email_from_account: "L'e-mail de votre compte. Nous y enverrons votre confirmation."
+      consent: "J'accepte qu'Africa Ruby Community utilise mon nom et mon e-mail pour organiser cet événement et m'envoyer des informations à son sujet, comme ma confirmation, un rappel et les supports de l'événement. (obligatoire)"
+      future_events_opt_in: "Envoyez-moi aussi des nouvelles des prochains événements et contenus d'Africa Ruby Community. (facultatif)"
+      submit: "S'inscrire"
+      no_account_needed: "Aucun compte nécessaire. Nous vous enverrons un lien par e-mail pour confirmer votre inscription."
+    card:
+      title: "Inscription"
+      registered: "Vous êtes inscrit."
+      registered_hint: "Votre e-mail de confirmation contient un lien pour voir ou annuler votre inscription."
+      register: "S'inscrire"
+      closes: "Clôture le %{date}"
+    flash:
+      registered: "Vous êtes inscrit : nous avons envoyé la confirmation à %{email}."
+      check_email: "Consultez votre boîte de réception (%{email}) : ouvrez notre e-mail pour confirmer votre inscription."
+      turnstile_failed: "Nous n'avons pas pu vérifier que vous êtes humain. Veuillez réessayer."
+    manage:
+      title: "Votre inscription à %{event}"
+      heading: "Votre inscription"
+      registered: "Vous êtes inscrit."
+      cancelled: "Cette inscription est annulée."
+      cancel: "Annuler mon inscription"
+      cancel_confirm: "Annuler votre inscription ? Votre place ira à quelqu'un d'autre."
+      cancelled_notice: "Votre inscription est annulée."
+      register_again: "S'inscrire à nouveau"
+      pending: "Presque fini : confirmez cette inscription pour obtenir votre place."
+      confirm: "Confirmer mon inscription"
+      not_me: "Ce n'était pas moi"
+      not_me_hint: "Si vous ne vous êtes pas inscrit à cet événement, choisissez « Ce n'était pas moi » et nous n'utiliserons pas vos informations."
+      confirmed_notice: "Vous êtes inscrit. Nous vous avons envoyé les détails et une invitation de calendrier."
+  event_attendees:
+    title: "Inscriptions à %{event}"
+    heading: "Inscriptions"
+    event_link:
+      one: "Inscriptions (%{count})"
+      other: "Inscriptions (%{count})"
+    counts: "%{registered} inscrits, %{cancelled} annulés"
+    capacity: "capacité %{capacity}"
+    pending:
+      one: "1 en attente de confirmation par e-mail"
+      other: "%{count} en attente de confirmation par e-mail"
+    form_link: "Formulaire d'inscription"
+    download_csv: "Télécharger le CSV"
+    privacy: "Les informations des participants servent uniquement à organiser cet événement. Seuls les admins de ce chapitre et de l'organisation voient cette page. Ne partagez ni la liste ni le CSV."
+    registered_at: "Inscrit le"
+    status: "Statut"
+    opt_in: "Prochains événements"
+    member: "Membre"
+    "yes": "Oui"
+    none: "Personne ne s'est encore inscrit. Partagez le formulaire d'inscription pour commencer."
+    statuses:
+      registered: "Inscrit"
+      pending: "En attente de confirmation"
+      cancelled: "Annulé"
+  event_registration_mailer:
+    confirm_email:
+      subject: "Confirmez votre inscription : %{event}"
+      body: "Quelqu'un, sans doute vous, a inscrit cette adresse e-mail à %{event}. Confirmez que c'est bien vous pour obtenir votre place."
+      button: "Confirmer mon inscription"
+      when_confirmed: "Une fois confirmé, nous vous enverrons les détails de l'événement et une invitation de calendrier."
+      not_you: "Si ce n'était pas vous, ignorez cet e-mail : vous ne serez pas inscrit et nous ne vous écrirons plus à ce sujet."
+    confirmation:
+      subject: "Vous êtes inscrit : %{event}"
+      greeting: "Bonjour %{name},"
+      body: "Vous êtes inscrit à %{event}. À bientôt !"
+      when: "Quand"
+      where: "Où"
+      details: "Détails de l'événement"
+      calendar: "Nous avons joint une invitation (.ics) à ajouter à votre calendrier."
+      manage: "Voir ou annuler votre inscription"
+  events:
+    form:
+      registration_section: "Inscription"
+      registration_hint: "Permettez aux gens de s'inscrire sur ce site. Aucun compte nécessaire : ils donnent un nom et un e-mail et reçoivent un e-mail de confirmation. Pour les événements payants, continuez à utiliser le site de billetterie."
+      registration_enabled: "Prendre les inscriptions sur ce site"
+      registration_opens_at: "Ouverture (facultatif)"
+      registration_closes_at: "Clôture (facultatif)"
+      registration_capacity: "Capacité (facultatif)"
+      registration_capacity_placeholder: "Sans limite"
+      registration_intro: "Message sur le formulaire d'inscription (facultatif)"
+      registration_intro_placeholder: "Ex. : Apportez un ordinateur avec Ruby 3.3 ou plus récent installé."
+  activerecord:
+    attributes:
+      event:
+        registration_closes_at: "Date de clôture des inscriptions"
+        registration_capacity: "Capacité d'inscription"
+      event_registration:
+        consent: "Consentement"
+    errors:
+      models:
+        event:
+          attributes:
+            registration_closes_at:
+              registration_after_opens: "doit être après la date d'ouverture"
+              registration_before_event_ends: "doit être avant la fin de l'événement"
+        event_registration:
+          attributes:
+            base:
+              registration_closed: "Les inscriptions pour cet événement sont closes"
+              event_full: "Cet événement est complet"
+            consent:
+              accepted: "est nécessaire pour s'inscrire : cochez la case pour accepter"

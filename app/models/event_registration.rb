@@ -1,0 +1,121 @@
+# frozen_string_literal: true
+
+# Someone coming to an event. No account needed: a name, an email and consent
+# to use them for the event. Signed-in members are linked to their account.
+#
+# Anyone can type any email address, so a guest's registration stays pending
+# (no spot taken, not shown to organizers, opt-in not used) until the owner of
+# that address confirms it from the email. Members' account emails are
+# already confirmed, so they're registered straight away.
+class EventRegistration < ApplicationRecord
+  STATUSES = %w[registered pending cancelled].freeze
+  # Email links keep working until this long after the event ends
+  LINK_VALID_AFTER_EVENT = 30.days
+  NAME_MAX = 100
+  EMAIL_MAX = 254
+
+  belongs_to :event
+  belongs_to :user, optional: true
+
+  # Ticked on the form; stored as consented_at
+  attribute :consent, :boolean
+
+  normalizes :email, with: ->(email) { email.strip.downcase }
+  normalizes :name, with: ->(name) { name.squish }
+
+  validates :name, presence: true, length: { maximum: NAME_MAX }
+  validates :email, presence: true, length: { maximum: EMAIL_MAX },
+                    format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }
+  validates :email, uniqueness: { scope: :event_id }, if: :will_save_change_to_email?
+  validates :status, inclusion: { in: STATUSES }
+  validates :consent, acceptance: { accept: true }, on: :create
+  validate :event_accepts_registrations, if: :joining?
+
+  before_validation -> { self.consented_at ||= Time.current if consent }, on: :create
+
+  scope :active, -> { where(status: 'registered') }
+  scope :pending, -> { where(status: 'pending') }
+  scope :visible_to_organizers, -> { where.not(status: 'pending') }
+  scope :newest_first, -> { order(created_at: :desc) }
+
+  # Link in emails to view, confirm or cancel without signing in. Tied to the
+  # email address, and checked against the event's end in #link_valid?
+  generates_token_for(:manage) { email }
+
+  # Register on the event, or say why not. The same email again never makes a
+  # second registration. Guests can't change stored details (so nobody can
+  # change someone else's by typing their email); the signed-in member who
+  # owns the address can. A pending or cancelled registration goes back to
+  # pending (guests) or registered (the member). Locks the event so two
+  # people can't take the last spot.
+  # Returns [registration, :created | :already_registered | :pending | :reactivated | :invalid]
+  def self.register(event, attributes, user: nil)
+    event.with_lock do
+      registration = event.registrations.find_or_initialize_by(email: normalize_value_for(:email, attributes[:email].to_s))
+      registration.assign_attributes(attributes) if registration.new_record? || user
+      registration.user ||= user
+      registration.join(confirmed: user.present?)
+    end
+  end
+
+  # Signed-in members (confirmed: true) are registered at once; guests wait
+  # for the email to be confirmed.
+  def join(confirmed:)
+    if persisted? && registered?
+      save if changed? # only the member who owns the address gets here with changes
+      return [self, :already_registered]
+    end
+
+    outcome = new_record? ? :created : :reactivated
+    assign_attributes(cancelled_at: nil, **(confirmed ? confirmed_attributes : { status: 'pending' }))
+    return [self, :invalid] unless save
+
+    [self, confirmed ? outcome : :pending]
+  end
+
+  # From the email link: the owner of the address confirms. Locks the event,
+  # as this is when a spot is taken. False if registration closed or filled up.
+  def confirm!
+    event.with_lock { update(confirmed_attributes) }
+  end
+
+  def registered?
+    status == 'registered'
+  end
+
+  def pending?
+    status == 'pending'
+  end
+
+  def cancelled?
+    status == 'cancelled'
+  end
+
+  def cancel!
+    update!(status: 'cancelled', cancelled_at: Time.current)
+  end
+
+  # Email links stop working a while after the event
+  def link_valid?
+    event.end_datetime > LINK_VALID_AFTER_EVENT.ago
+  end
+
+  private
+
+  def confirmed_attributes
+    { status: 'registered', confirmed_at: confirmed_at || Time.current }
+  end
+
+  # Registering, confirming or re-registering needs open registration and a
+  # free spot (only confirmed registrations take one)
+  def joining?
+    !cancelled? && (new_record? || will_save_change_to_status?)
+  end
+
+  def event_accepts_registrations
+    return if event.nil?
+
+    errors.add(:base, :registration_closed) unless event.registration_open?
+    errors.add(:base, :event_full) if event.registration_open? && event.registration_full?
+  end
+end
