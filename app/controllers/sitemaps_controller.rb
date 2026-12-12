@@ -5,7 +5,7 @@
 class SitemapsController < ApplicationController
   skip_before_action :authenticate_user!
 
-  STATIC_PAGES = %i[root landing_about landing_learn landing_code_of_conduct built_with_ruby
+  STATIC_PAGES = %i[root landing_about landing_learn landing_code_of_conduct landing_privacy built_with_ruby
                     chapters events conferences cfps new_user_registration].freeze
 
   Entry = Struct.new(:loc, :lastmod, :changefreq, :priority)

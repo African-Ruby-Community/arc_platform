@@ -1,0 +1,150 @@
+fr:
+  privacy:
+    page_title: "Avis de confidentialité"
+    title: "Avis de confidentialité"
+    badge: "Vos données"
+    page_description: "Quelles données personnelles l'African Ruby Community collecte, pourquoi, qui peut les voir, et vos droits."
+    last_updated: "Dernière mise à jour : 11 décembre 2026"
+    contents: "Sommaire"
+    code_of_conduct: "Code de conduite"
+    link: "avis de confidentialité"
+    read_notice: "Lire notre avis de confidentialité."
+    signup_notice_html: "En créant un compte, vous acceptez notre %{code_of_conduct}. Notre %{privacy} explique comment nous utilisons vos informations."
+    summary:
+      title: "En bref"
+      body_html: |
+        <ul>
+          <li>Nous ne collectons que ce dont nous avons besoin pour faire vivre la communauté : votre compte, vos chapitres, les présentations que vous proposez et les événements auxquels vous vous inscrivez.</li>
+          <li>Nous ne vendons jamais vos données, et nous n'utilisons ni cookies publicitaires ni cookies de suivi.</li>
+          <li>Votre profil est privé, sauf si vous le rendez public ; même dans ce cas, seuls les membres connectés peuvent le voir.</li>
+          <li>Vous pouvez consulter, modifier ou supprimer vos informations à tout moment. Si vous recevez de notre part un e-mail que vous n'avez pas demandé, dites-le-nous et nous retirerons votre adresse.</li>
+          <li>Questions ou demandes : %{email}.</li>
+        </ul>
+    sections:
+      who_we_are:
+        title: "Qui sommes-nous"
+        body_html: |
+          <p>L'African Ruby Community (« ARC », « nous ») est une communauté bénévole de développeurs Ruby à travers l'Afrique. Elle anime des chapitres locaux, des rencontres, des ateliers et des conférences, dont RubyConf Africa. Cet avis concerne ce site, rubycommunity.africa, et les événements auxquels vous vous inscrivez par son intermédiaire.</p>
+          <p>Nous prenons soin de vos données personnelles conformément à notre %{code_of_conduct} : chacun doit pouvoir participer en sécurité et sans crainte de harcèlement. Utiliser abusivement les informations personnelles de quelqu'un, par exemple pour l'intimider, le traquer ou le suivre, constitue du harcèlement au sens de ce code.</p>
+          <p>Nous respectons les lois sur la protection des données des pays où nous sommes actifs, notamment le Data Protection Act de 2019 du Kenya, le Data Protection Act de 2023 du Nigeria, la loi n° 058/2021 du Rwanda relative à la protection des données à caractère personnel et de la vie privée, le Protection of Personal Information Act de 2013 d'Afrique du Sud et le Data Protection Act de 2012 du Ghana.</p>
+      what_we_collect:
+        title: "Ce que nous collectons"
+        body_html: |
+          <h3>Quand vous créez un compte</h3>
+          <ul>
+            <li>Votre nom, votre adresse e-mail et votre mot de passe. Nous ne conservons qu'une version brouillée (hachée) de votre mot de passe, jamais le mot de passe lui-même.</li>
+            <li>Si vous vous connectez avec GitHub : votre nom d'utilisateur GitHub, votre nom et votre e-mail tels que GitHub les partage, et l'identifiant de votre compte GitHub. Nous ne voyons jamais votre mot de passe GitHub.</li>
+            <li>Ce que vous ajoutez dans vos paramètres : numéro de téléphone, nom d'utilisateur GitHub, courte biographie, et si votre profil est public.</li>
+            <li>Les chapitres que vous rejoignez, votre chapitre principal et votre rôle dans chacun (membre, organisateur ou administrateur).</li>
+          </ul>
+          <h3>Quand vous proposez une présentation</h3>
+          <ul>
+            <li>Le titre, le résumé et le détail de votre présentation, et votre biographie d'intervenant.</li>
+            <li>Un e-mail de contact et, si vous le souhaitez, un numéro WhatsApp, pour que les organisateurs puissent vous joindre au sujet de votre présentation.</li>
+            <li>Si votre présentation est acceptée, la photo que vous envoyez pour la page de l'événement et sa promotion.</li>
+          </ul>
+          <h3>Quand vous vous inscrivez à un événement</h3>
+          <ul>
+            <li>Votre nom et votre e-mail, la date à laquelle vous avez accepté que nous les utilisions, la date à laquelle vous avez confirmé votre adresse e-mail, si vous avez demandé à être informé des prochains événements, et si vous avez annulé.</li>
+            <li>Vous n'avez pas besoin de compte pour vous inscrire. Si vous vous inscrivez sans compte, nous envoyons un seul e-mail à l'adresse indiquée pour vous demander de la confirmer. Tant qu'elle n'est pas confirmée, l'inscription ne compte pas, les organisateurs ne la voient pas et nous n'envoyons rien d'autre. Si ce n'était pas vous, ignorez l'e-mail ou choisissez « Ce n'était pas moi ».</li>
+            <li>Si vous êtes connecté, l'e-mail de votre compte est déjà confirmé : vous êtes inscrit directement et nous rattachons l'inscription à votre compte.</li>
+          </ul>
+          <h3>Quand vous utilisez le site</h3>
+          <ul>
+            <li><strong>Cookies :</strong> uniquement ceux dont le site a besoin. Ils vous gardent connecté, se souviennent de vous si vous cochez « Se souvenir de moi », protègent les formulaires contre la falsification et retiennent si vous avez choisi le thème clair ou sombre. Nous n'utilisons aucun cookie publicitaire ou de mesure d'audience.</li>
+            <li><strong>Données de sécurité :</strong> les tentatives de connexion échouées (pour bloquer un compte après un trop grand nombre), et les journaux ordinaires de notre serveur, qui contiennent des adresses IP.</li>
+            <li><strong>Rapports d'erreur :</strong> quand quelque chose ne fonctionne pas, un rapport technique de l'erreur. Nous l'avons configuré pour qu'il ne contienne ni votre nom, ni votre e-mail, ni votre adresse IP.</li>
+          </ul>
+          <p>Les <strong>paiements</strong> des événements payants se font sur notre site de billetterie distinct, ticketing.rubycommunity.africa. Ce site ne voit ni ne conserve jamais de carte ou de données de paiement.</p>
+      why:
+        title: "Pourquoi nous les utilisons"
+        body_html: |
+          <ul>
+            <li><strong>Pour gérer votre compte et la communauté</strong> (votre compte, vos chapitres, les propositions de présentation et leur évaluation) : parce que vous nous l'avez demandé, en vous inscrivant et en utilisant ces fonctionnalités.</li>
+            <li><strong>Pour organiser les événements auxquels vous vous inscrivez</strong>, et vous envoyer votre confirmation, les informations pratiques sur l'événement et ses supports : avec votre consentement, que vous donnez sur le formulaire d'inscription et confirmez depuis l'e-mail que nous vous envoyons.</li>
+            <li><strong>Pour vous informer des prochains événements et des nouvelles de la communauté</strong> : uniquement si vous avez coché la case prévue lors de votre inscription et confirmé votre adresse e-mail. Vous pouvez arrêter ces e-mails à tout moment.</li>
+            <li><strong>Pour assurer la sécurité du site et de nos événements</strong> (protection contre le spam, prévention des abus de comptes, correction des erreurs et traitement des signalements au titre du Code de conduite) : parce que nous avons un intérêt légitime à une communauté sûre et qui fonctionne.</li>
+            <li><strong>Pour respecter nos obligations légales</strong>, lorsqu'une loi nous impose de conserver ou de communiquer quelque chose.</li>
+          </ul>
+          <p>Nous ne vendons jamais vos données, ne les louons pas et ne les utilisons pas à des fins publicitaires.</p>
+      who_sees_it:
+        title: "Qui peut les voir"
+        body_html: |
+          <ul>
+            <li><strong>Votre profil</strong> est privé par défaut. Si vous le rendez public, seuls les membres connectés peuvent le voir, et les moteurs de recherche ne l'indexent pas. Votre e-mail et votre numéro de téléphone n'apparaissent jamais sur les profils ou les pages des chapitres.</li>
+            <li><strong>Les pages des chapitres</strong> indiquent le nom de leurs organisateurs, avec leur profil GitHub s'ils l'ont ajouté.</li>
+            <li><strong>Les propositions de présentation</strong> sont visibles par vous et par les personnes qui les évaluent : les administrateurs du chapitre pour les rencontres et les ateliers, et les administrateurs de l'organisation pour les conférences. Si votre présentation est acceptée, votre nom, votre biographie et votre photo apparaissent sur la page de l'événement.</li>
+            <li><strong>Les inscriptions aux événements</strong>, une fois confirmées, ne sont visibles que par les administrateurs du chapitre de l'événement et ceux de l'organisation, pour organiser l'événement. Il leur est demandé de ne pas les partager.</li>
+            <li><strong>Nos administrateurs</strong> peuvent voir les données des comptes pour faire fonctionner et protéger le site.</li>
+            <li><strong>Les autorités</strong>, uniquement si la loi l'exige.</li>
+          </ul>
+      services:
+        title: "Les services que nous utilisons"
+        body_html: |
+          <p>Nous faisons appel à quelques prestataires de confiance pour faire fonctionner le site. Ils traitent les données pour notre compte, uniquement dans le but indiqué ci-dessous. Certains sont établis hors d'Afrique : vos données peuvent donc être conservées ou traitées dans d'autres pays ; nous choisissons des prestataires qui les protègent.</p>
+          <ul>
+            <li><strong>DigitalOcean</strong> : hébergement du site, de sa base de données et des fichiers envoyés, comme les photos des intervenants.</li>
+            <li><strong>Brevo</strong> : envoi de nos e-mails (confirmations de compte, suivi des propositions, inscriptions aux événements).</li>
+            <li><strong>Cloudflare</strong> : protection anti-spam Turnstile sur les formulaires de connexion, de création de compte et d'inscription, et diffusion de certaines icônes du site.</li>
+            <li><strong>GitHub</strong> : « Se connecter avec GitHub », si vous l'utilisez, et les photos de profil que nous affichons depuis GitHub.</li>
+            <li><strong>Sentry</strong> : rapports d'erreur, sans votre nom, votre e-mail ni votre adresse IP.</li>
+            <li><strong>Google Fonts et unpkg</strong> : diffusion des polices du site et du logiciel de cartes. Votre navigateur les contacte directement, ils reçoivent donc votre adresse IP.</li>
+            <li><strong>OpenStreetMap</strong> : cartes des événements et localisation des lieux d'événements. Seules les adresses des lieux lui sont envoyées, jamais vos informations.</li>
+          </ul>
+      events:
+        title: "Lors de nos événements : photos, enregistrements et signalements"
+        body_html: |
+          <ul>
+            <li><strong>Photos et enregistrements.</strong> Nous pouvons photographier ou enregistrer nos événements, y compris les présentations, pour les partager avec la communauté. Si vous ne souhaitez pas apparaître sur les photos ou les vidéos, dites-le à un organisateur ou à un membre de l'équipe de l'événement et nous le respecterons. Les présentations sont généralement enregistrées et publiées ; les intervenants peuvent nous demander de ne pas publier la leur. Comme le dit notre Code de conduite, les photos ou enregistrements à caractère de harcèlement sont interdits, ce qui inclut photographier quelqu'un qui a demandé à ne pas l'être, ou partager ces photos.</li>
+            <li><strong>Les photos d'intervenant</strong> que vous envoyez sont utilisées sur la page de l'événement et pour promouvoir votre présentation. Nous les supprimons si vous vous retirez ou si votre présentation n'est pas acceptée.</li>
+            <li><strong>Signalements au titre du Code de conduite.</strong> Si vous signalez un problème à un organisateur, à un membre de l'équipe de l'événement ou à %{email}, nous gardons le signalement confidentiel. Seules les personnes qui le traitent le voient, et nous ne le communiquons plus largement que si c'est nécessaire pour protéger des personnes ou si la loi l'exige.</li>
+          </ul>
+      how_long:
+        title: "Combien de temps nous les conservons"
+        body_html: |
+          <ul>
+            <li><strong>Votre compte</strong>, jusqu'à ce que vous le supprimiez. La suppression de votre compte efface votre profil, vos adhésions aux chapitres, vos propositions de présentation et vos inscriptions aux événements. Si vous êtes intervenu lors d'un événement passé, la page de l'événement conserve votre nom et votre présentation dans l'historique de cet événement, sans lien vers votre compte.</li>
+            <li><strong>Les inscriptions aux événements</strong> faites sans compte : tant que nous en avons besoin pour organiser l'événement et assurer son suivi. Vous pouvez annuler votre inscription depuis le lien de son e-mail de confirmation, ou nous demander de la supprimer, à tout moment. Les inscriptions rattachées à un compte restent dans votre historique jusqu'à la suppression du compte.</li>
+            <li><strong>Les propositions de présentation</strong>, tant que votre compte existe, pour que vous puissiez consulter votre historique. Les photos des présentations retirées ou non acceptées sont supprimées immédiatement.</li>
+            <li><strong>Les journaux du serveur et les rapports d'erreur</strong>, pendant une courte durée (généralement de quelques semaines à trois mois), puis ils sont supprimés automatiquement.</li>
+            <li><strong>Les signalements au titre du Code de conduite</strong>, seulement le temps nécessaire pour les traiter et assurer la sécurité de nos événements.</li>
+          </ul>
+      your_rights:
+        title: "Vos droits et vos choix"
+        body_html: |
+          <p>Vous avez le droit de :</p>
+          <ul>
+            <li><strong>Consulter</strong> les données personnelles que nous détenons sur vous, et en obtenir une copie.</li>
+            <li><strong>Les corriger</strong> si elles sont inexactes. Vous pouvez modifier vous-même la plupart d'entre elles dans les paramètres de votre compte.</li>
+            <li><strong>Les supprimer.</strong> Vous pouvez supprimer votre compte depuis vos paramètres, et annuler une inscription à un événement depuis le lien de son e-mail de confirmation.</li>
+            <li><strong>Retirer votre consentement</strong> à tout moment, par exemple en nous demandant de ne plus vous envoyer de nouvelles sur les prochains événements. Cela ne remet pas en cause ce que nous avons fait auparavant.</li>
+            <li><strong>Vous opposer</strong> à l'utilisation de vos données, ou nous demander de la limiter.</li>
+            <li><strong>Porter réclamation</strong> auprès de l'autorité de protection des données de votre pays (voir <a href="#contact">Contact et réclamations</a>).</li>
+          </ul>
+          <p>Pour tout ce que vous ne pouvez pas faire vous-même, écrivez à %{email}. Nous répondrons dès que possible, dans le délai prévu par la loi de votre pays, et c'est gratuit.</p>
+      children:
+        title: "Enfants"
+        body_html: |
+          <p>Les comptes et les inscriptions aux événements sont réservés aux personnes de 18 ans ou plus. Les plus jeunes sont les bienvenus à beaucoup de nos événements avec l'accord d'un parent ou d'un tuteur, qui doit les inscrire ou nous contacter au préalable. Si vous pensez qu'un enfant nous a communiqué ses informations sans cet accord, contactez-nous et nous les supprimerons.</p>
+      security:
+        title: "Sécurité"
+        body_html: |
+          <p>Le site ne fonctionne que via une connexion chiffrée (HTTPS). Les mots de passe sont conservés sous forme hachée, les comptes sont bloqués après plusieurs tentatives de connexion échouées, les formulaires sont protégés contre le spam, et seules les personnes qui en ont besoin peuvent voir les données personnelles. Aucun système n'est parfaitement sûr : si un incident met vos données en danger, nous vous en informerons, ainsi que l'autorité compétente, comme la loi l'exige.</p>
+      changes:
+        title: "Modifications de cet avis"
+        body_html: |
+          <p>Nous mettrons cet avis à jour lorsque notre façon de traiter les données changera, et nous modifierons la date en haut de la page. Si un changement est important, nous en informerons les membres par e-mail ou sur le site avant son entrée en vigueur.</p>
+      contact:
+        title: "Contact et réclamations"
+        body_html: |
+          <p>Les organisateurs de l'African Ruby Community sont responsables de vos données personnelles sur ce site, et répondent à toute question, demande ou préoccupation envoyée à %{email}.</p>
+          <p>Si notre réponse ne vous satisfait pas, vous pouvez porter réclamation auprès de votre autorité de protection des données, par exemple :</p>
+          <ul>
+            <li>Kenya : Office of the Data Protection Commissioner (ODPC)</li>
+            <li>Nigeria : Nigeria Data Protection Commission (NDPC)</li>
+            <li>Rwanda : National Cyber Security Authority (NCSA)</li>
+            <li>Afrique du Sud : Information Regulator</li>
+            <li>Ghana : Data Protection Commission</li>
+          </ul>
+  footer:
+    privacy: "Confidentialité"

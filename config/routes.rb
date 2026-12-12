@@ -64,6 +64,7 @@ Rails.application.routes.draw do
 
   get "about_us", to: "landing#about", as: :landing_about
   get "code_of_conduct", to: "landing#code_of_conduct", as: :landing_code_of_conduct
+  get "privacy", to: "landing#privacy", as: :landing_privacy
   get "learn", to: "landing#learn", as: :landing_learn
   get "/built-with-ruby", to: "companies#index", as: :built_with_ruby
   # Always up to date: lists published events and calls for proposals

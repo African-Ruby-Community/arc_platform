@@ -2,7 +2,7 @@
 
 class LandingController < ApplicationController
   # People should not require authentication for following actions
-  skip_before_action :authenticate_user!, only: %i[index about learn code_of_conduct]
+  skip_before_action :authenticate_user!, only: %i[index about learn code_of_conduct privacy]
   # Homepage promotes what's coming up: the next African conference, upcoming
   # events and open calls for speakers
   def index
@@ -23,4 +23,6 @@ class LandingController < ApplicationController
   ##
   # Code of Conduct page
   def code_of_conduct; end
+
+  def privacy; end
 end

@@ -1,0 +1,150 @@
+en:
+  privacy:
+    page_title: "Privacy notice"
+    title: "Privacy notice"
+    badge: "Your data"
+    page_description: "What personal data the African Ruby Community collects, why, who can see it, and your rights."
+    last_updated: "Last updated: 11 December 2026"
+    contents: "Contents"
+    code_of_conduct: "Code of Conduct"
+    link: "privacy notice"
+    read_notice: "Read our privacy notice."
+    signup_notice_html: "By creating an account you agree to our %{code_of_conduct}. Our %{privacy} explains how we use your details."
+    summary:
+      title: "In short"
+      body_html: |
+        <ul>
+          <li>We collect only what we need to run the community: your account, your chapters, the talks you propose and the events you register for.</li>
+          <li>We never sell your data, and we don't use advertising or tracking cookies.</li>
+          <li>Your profile is private unless you make it public, and even then only signed-in members can see it.</li>
+          <li>You can see, change or delete your details at any time. If you get an email from us that you didn't ask for, tell us and we'll remove your address.</li>
+          <li>Questions or requests: %{email}.</li>
+        </ul>
+    sections:
+      who_we_are:
+        title: "Who we are"
+        body_html: |
+          <p>The African Ruby Community ("ARC", "we") is a volunteer-run community of Ruby developers across Africa. It runs local chapters, meetups, workshops and conferences, including RubyConf Africa. This notice covers this website, rubycommunity.africa, and the events you register for through it.</p>
+          <p>We look after your personal data in line with our %{code_of_conduct}: everyone should be able to take part safely and without fear of harassment. Misusing someone's personal information, for example to intimidate, stalk or follow them, is harassment under that code.</p>
+          <p>We follow the data protection laws of the countries where we work, including Kenya's Data Protection Act, 2019, Nigeria's Data Protection Act, 2023, Rwanda's Law No. 058/2021 on the protection of personal data and privacy, South Africa's Protection of Personal Information Act, 2013, and Ghana's Data Protection Act, 2012.</p>
+      what_we_collect:
+        title: "What we collect"
+        body_html: |
+          <h3>When you create an account</h3>
+          <ul>
+            <li>Your name, email address and password. We store only a scrambled (hashed) version of your password, never the password itself.</li>
+            <li>If you sign in with GitHub: your GitHub username, your name and email as GitHub shares them, and your GitHub account ID. We never see your GitHub password.</li>
+            <li>Anything you add in your settings: phone number, GitHub username, a short bio, and whether your profile is public.</li>
+            <li>The chapters you join, your main chapter, and your role in them (member, organizer or admin).</li>
+          </ul>
+          <h3>When you propose a talk</h3>
+          <ul>
+            <li>Your talk's title, summary and details, and your speaker bio.</li>
+            <li>A contact email and, if you choose, a WhatsApp number, so organizers can reach you about your talk.</li>
+            <li>If your talk is accepted, the photo you upload for the event page and promotion.</li>
+          </ul>
+          <h3>When you register for an event</h3>
+          <ul>
+            <li>Your name and email, when you agreed to our use of them, when you confirmed your email address, whether you asked to hear about future events, and whether you have cancelled.</li>
+            <li>You don't need an account to register. If you register without one, we send a single email to the address you gave, asking you to confirm it. Until it's confirmed, the registration doesn't count, the organizers don't see it, and we send nothing else. If it wasn't you, ignore the email or choose "This wasn't me".</li>
+            <li>If you are signed in, your account's email is already confirmed, so you're registered straight away and we link the registration to your account.</li>
+          </ul>
+          <h3>When you use the site</h3>
+          <ul>
+            <li><strong>Cookies:</strong> only the ones the site needs. They keep you signed in, remember you if you tick "Remember me", protect forms against forgery, and remember whether you chose the light or dark theme. We use no advertising or analytics cookies.</li>
+            <li><strong>Security records:</strong> failed sign-in attempts (to lock an account after too many), and our server's ordinary logs, which include IP addresses.</li>
+            <li><strong>Error reports:</strong> when something breaks, a technical report of the error. We set this up so it doesn't include your name, email or IP address.</li>
+          </ul>
+          <p><strong>Payments</strong> for paid events happen on our separate ticketing site, ticketing.rubycommunity.africa. This website never sees or stores card or payment details.</p>
+      why:
+        title: "Why we use it"
+        body_html: |
+          <ul>
+            <li><strong>To run your account and the community</strong> (your account, chapters, talk proposals and reviews): because you asked us to, by signing up and using these features.</li>
+            <li><strong>To organize events you register for</strong>, and to send you your confirmation, practical information about the event, and its materials: with your consent, which you give on the registration form and confirm from the email we send you.</li>
+            <li><strong>To tell you about future events and community news</strong>: only if you ticked the box asking for this when you registered, and confirmed your email address. You can stop these emails at any time.</li>
+            <li><strong>To keep the site and our events safe</strong> (spam protection, preventing account abuse, fixing errors, and acting on Code of Conduct reports): because we have a legitimate interest in a safe, working community.</li>
+            <li><strong>To meet legal obligations</strong>, where a law requires us to keep or share something.</li>
+          </ul>
+          <p>We never sell your data, rent it out, or use it for advertising.</p>
+      who_sees_it:
+        title: "Who can see it"
+        body_html: |
+          <ul>
+            <li><strong>Your profile</strong> is private by default. If you make it public, only signed-in members can see it, and search engines don't index it. Your email and phone number are never shown on profiles or chapter pages.</li>
+            <li><strong>Chapter pages</strong> list a chapter's organizers by name, with their GitHub profile if they added one.</li>
+            <li><strong>Talk proposals</strong> are seen by you and the people who review them: the chapter's admins for meetups and workshops, and the organization's admins for conferences. If your talk is accepted, your name, bio and photo appear on the event page.</li>
+            <li><strong>Event registrations</strong>, once confirmed, are seen only by that event's chapter admins and the organization's admins, to organize the event. They are asked not to share them.</li>
+            <li><strong>Our admins</strong> can see account data to run and protect the site.</li>
+            <li><strong>Authorities</strong>, only if the law requires it.</li>
+          </ul>
+      services:
+        title: "Services we use"
+        body_html: |
+          <p>We use a few trusted providers to run the site. They handle data on our behalf, only for the purpose below. Some of them are based outside Africa, so your data may be stored or processed in other countries; we choose providers that protect it.</p>
+          <ul>
+            <li><strong>DigitalOcean</strong>: hosting the website, its database and uploaded files such as speaker photos.</li>
+            <li><strong>Brevo</strong>: sending our emails (account confirmations, proposal updates, event registrations).</li>
+            <li><strong>Cloudflare</strong>: Turnstile spam protection on sign-in, sign-up and registration forms, and delivering some of the site's icons.</li>
+            <li><strong>GitHub</strong>: "Sign in with GitHub", if you use it, and the profile photos we show from GitHub.</li>
+            <li><strong>Sentry</strong>: error reports, without your name, email or IP address.</li>
+            <li><strong>Google Fonts and unpkg</strong>: delivering the site's fonts and map software. Your browser contacts them directly, so they receive your IP address.</li>
+            <li><strong>OpenStreetMap</strong>: event maps, and finding the location of event venues. Only venue addresses are sent to it, never your details.</li>
+          </ul>
+      events:
+        title: "At our events: photos, recordings and conduct reports"
+        body_html: |
+          <ul>
+            <li><strong>Photos and recordings.</strong> We may photograph or record our events, including talks, to share them with the community. If you don't want to appear in photos or videos, tell an organizer or a member of the event staff and we'll respect that. Talks are usually recorded and published; speakers can ask us not to publish theirs. As our Code of Conduct says, harassing photography or recording is not allowed, and that includes taking or sharing photos of someone who asked not to be photographed.</li>
+            <li><strong>Speaker photos</strong> you upload are used on the event page and in promoting your talk. We delete them if you withdraw or your talk is not accepted.</li>
+            <li><strong>Code of Conduct reports.</strong> If you report a concern to an organizer, a member of the event staff or %{email}, we keep the report confidential. Only the people handling it see it, and we share it further only when needed to keep people safe or when the law requires it.</li>
+          </ul>
+      how_long:
+        title: "How long we keep it"
+        body_html: |
+          <ul>
+            <li><strong>Your account</strong>, until you delete it. Deleting your account removes your profile, chapter memberships, talk proposals and event registrations. If you spoke at a past event, the event page keeps your name and talk as part of that event's history, without a link to your account.</li>
+            <li><strong>Event registrations</strong> made without an account: while we need them to run the event and follow up on it. You can cancel your registration from the link in its confirmation email, or ask us to delete it, at any time. Registrations linked to an account stay as part of your history until you delete the account.</li>
+            <li><strong>Talk proposals</strong>, for as long as your account exists, so you can see your history. Photos for talks that are withdrawn or not accepted are deleted straight away.</li>
+            <li><strong>Server logs and error reports</strong>, for a short time (usually a few weeks to three months), and then they're deleted automatically.</li>
+            <li><strong>Code of Conduct reports</strong>, only as long as needed to handle them and keep our events safe.</li>
+          </ul>
+      your_rights:
+        title: "Your rights and choices"
+        body_html: |
+          <p>You have the right to:</p>
+          <ul>
+            <li><strong>See</strong> the personal data we hold about you, and get a copy.</li>
+            <li><strong>Correct</strong> it if it's wrong. You can change most of it yourself in your account settings.</li>
+            <li><strong>Delete</strong> it. You can delete your account from your settings, and cancel an event registration from the link in its confirmation email.</li>
+            <li><strong>Withdraw your consent</strong> at any time, for example by asking us to stop sending you news about future events. This doesn't affect what we did before.</li>
+            <li><strong>Object</strong> to how we use your data, or ask us to limit it.</li>
+            <li><strong>Complain</strong> to your country's data protection authority (see <a href="#contact">Contact and complaints</a>).</li>
+          </ul>
+          <p>For anything you can't do yourself, email %{email}. We'll reply as soon as we can, within the time your country's law requires, and it's free.</p>
+      children:
+        title: "Children"
+        body_html: |
+          <p>Accounts and event registrations are for people aged 18 or over. Younger people are welcome at many of our events with the consent of a parent or guardian, who should register for them or contact us first. If you believe a child has given us their details without that consent, contact us and we'll delete them.</p>
+      security:
+        title: "Security"
+        body_html: |
+          <p>The site only works over an encrypted connection (HTTPS). Passwords are stored hashed, accounts lock after repeated failed sign-ins, forms are protected against spam, and only the people who need personal data can see it. No system is perfectly secure: if something goes wrong that puts your data at risk, we'll tell you and the relevant authority as the law requires.</p>
+      changes:
+        title: "Changes to this notice"
+        body_html: |
+          <p>We'll update this notice when the way we handle data changes, and change the date at the top. If a change is significant, we'll tell members by email or on the site before it takes effect.</p>
+      contact:
+        title: "Contact and complaints"
+        body_html: |
+          <p>The African Ruby Community's organizers are responsible for your personal data on this site, and answer every question, request or concern sent to %{email}.</p>
+          <p>If you're not happy with our answer, you can complain to your data protection authority, for example:</p>
+          <ul>
+            <li>Kenya: Office of the Data Protection Commissioner (ODPC)</li>
+            <li>Nigeria: Nigeria Data Protection Commission (NDPC)</li>
+            <li>Rwanda: National Cyber Security Authority (NCSA)</li>
+            <li>South Africa: Information Regulator</li>
+            <li>Ghana: Data Protection Commission</li>
+          </ul>
+  footer:
+    privacy: "Privacy"
