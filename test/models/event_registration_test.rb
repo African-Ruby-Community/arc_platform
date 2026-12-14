@@ -71,6 +71,15 @@ class EventRegistrationTest < ActiveSupport::TestCase
     assert_equal 1, @event.registrations.count
   end
 
+  test 'cancelling stops the news asked for with the registration' do
+    registration, = EventRegistration.register(@event, attributes(future_events_opt_in: true))
+    registration.confirm!
+    assert registration.future_events_opt_in?
+
+    registration.cancel!
+    assert_not registration.reload.future_events_opt_in?
+  end
+
   test 'registering again after cancelling waits for confirmation again, with the details kept' do
     registration, = EventRegistration.register(@event, attributes)
     registration.confirm!

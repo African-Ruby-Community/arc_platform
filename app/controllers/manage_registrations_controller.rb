@@ -13,11 +13,14 @@ class ManageRegistrationsController < ApplicationController
   end
 
   # PATCH /registrations/:token/confirm
-  # Only pending registrations: a cancelled one is registered again from the form
+  # Only pending registrations: a cancelled one is registered again from the
+  # form. The opt-in is the one on this page, unticked if not sent.
   def confirm
     path = attendee_registration_path(params[:token])
     return redirect_to(path) unless @registration.pending?
-    return redirect_to(path, alert: @registration.errors.full_messages.to_sentence) unless @registration.confirm!
+
+    opt_in = ActiveModel::Type::Boolean.new.cast(params[:future_events_opt_in]) || false
+    return redirect_to(path, alert: @registration.errors.full_messages.to_sentence) unless @registration.confirm!(future_events_opt_in: opt_in)
 
     EventRegistrationMailer.deliver_safely(EventRegistrationMailer.with(registration: @registration).confirmation)
     redirect_to path, notice: t('event_registrations.manage.confirmed_notice')

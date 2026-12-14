@@ -36,11 +36,31 @@ class ManageRegistrationsControllerTest < ActionDispatch::IntegrationTest
     assert registration.reload.registered?
   end
 
-  test '"This wasn\'t me" cancels an unconfirmed registration' do
+  test '"This wasn\'t me" cancels an unconfirmed registration, which organizers never see' do
     registration, token = pending_registration
 
     assert_no_emails { patch cancel_attendee_registration_url(token) }
     assert registration.reload.cancelled?
+    assert_not_includes @event.registrations.visible_to_organizers, registration
+  end
+
+  test 'the confirm page shows the opt-in as it was ticked, and the owner of the address decides' do
+    registration, token = pending_registration
+    registration.update!(future_events_opt_in: true) # ticked by whoever typed the address
+
+    get attendee_registration_url(token)
+    assert_select '#confirm-form input[type=checkbox][name=future_events_opt_in][checked]'
+
+    patch confirm_attendee_registration_url(token), params: { future_events_opt_in: 'false' }
+    assert registration.reload.registered?
+    assert_not registration.future_events_opt_in?, 'unticked on the confirm page: no news'
+  end
+
+  test 'ticking the opt-in on the confirm page opts in' do
+    registration, token = pending_registration
+
+    patch confirm_attendee_registration_url(token), params: { future_events_opt_in: 'true' }
+    assert registration.reload.future_events_opt_in?
   end
 
   test 'confirming when the event has filled up explains why' do

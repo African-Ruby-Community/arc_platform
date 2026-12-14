@@ -46,7 +46,7 @@ fr:
           <h3>Quand vous vous inscrivez à un événement</h3>
           <ul>
             <li>Votre nom et votre e-mail, la date à laquelle vous avez accepté que nous les utilisions, la date à laquelle vous avez confirmé votre adresse e-mail, si vous avez demandé à être informé des prochains événements, et si vous avez annulé.</li>
-            <li>Vous n'avez pas besoin de compte pour vous inscrire. Si vous vous inscrivez sans compte, nous envoyons un seul e-mail à l'adresse indiquée pour vous demander de la confirmer. Tant qu'elle n'est pas confirmée, l'inscription ne compte pas, les organisateurs ne la voient pas et nous n'envoyons rien d'autre. Si ce n'était pas vous, ignorez l'e-mail ou choisissez « Ce n'était pas moi ».</li>
+            <li>Vous n'avez pas besoin de compte pour vous inscrire. Si vous vous inscrivez sans compte, nous envoyons un seul e-mail à l'adresse indiquée pour vous demander de la confirmer. Tant qu'elle n'est pas confirmée, l'inscription ne compte pas, les organisateurs ne la voient pas et nous n'envoyons rien d'autre. Si ce n'était pas vous, ignorez l'e-mail ou choisissez « Ce n'était pas moi », et les organisateurs ne la verront jamais.</li>
             <li>Si vous êtes connecté, l'e-mail de votre compte est déjà confirmé : vous êtes inscrit directement et nous rattachons l'inscription à votre compte.</li>
           </ul>
           <h3>Quand vous utilisez le site</h3>
@@ -62,7 +62,7 @@ fr:
           <ul>
             <li><strong>Pour gérer votre compte et la communauté</strong> (votre compte, vos chapitres, les propositions de présentation et leur évaluation) : parce que vous nous l'avez demandé, en vous inscrivant et en utilisant ces fonctionnalités.</li>
             <li><strong>Pour organiser les événements auxquels vous vous inscrivez</strong>, et vous envoyer votre confirmation, les informations pratiques sur l'événement et ses supports : avec votre consentement, que vous donnez sur le formulaire d'inscription et confirmez depuis l'e-mail que nous vous envoyons.</li>
-            <li><strong>Pour vous informer des prochains événements et des nouvelles de la communauté</strong> : uniquement si vous avez coché la case prévue lors de votre inscription et confirmé votre adresse e-mail. Vous pouvez arrêter ces e-mails à tout moment.</li>
+            <li><strong>Pour vous informer des prochains événements et des nouvelles de la communauté</strong> : uniquement si vous l'avez demandé et avez confirmé votre adresse e-mail. Au moment de confirmer, vous voyez ce choix et pouvez le modifier. Vous pouvez arrêter ces e-mails à tout moment, et annuler une inscription arrête ceux demandés avec elle.</li>
             <li><strong>Pour assurer la sécurité du site et de nos événements</strong> (protection contre le spam, prévention des abus de comptes, correction des erreurs et traitement des signalements au titre du Code de conduite) : parce que nous avons un intérêt légitime à une communauté sûre et qui fonctionne.</li>
             <li><strong>Pour respecter nos obligations légales</strong>, lorsqu'une loi nous impose de conserver ou de communiquer quelque chose.</li>
           </ul>

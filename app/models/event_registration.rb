@@ -35,7 +35,10 @@ class EventRegistration < ApplicationRecord
 
   scope :active, -> { where(status: 'registered') }
   scope :pending, -> { where(status: 'pending') }
-  scope :visible_to_organizers, -> { where.not(status: 'pending') }
+  # Only registrations whose address was confirmed at some point: a pending
+  # one, or one cancelled from "This wasn't me" without ever being confirmed,
+  # may carry details someone else typed
+  scope :visible_to_organizers, -> { where.not(status: 'pending').where.not(confirmed_at: nil) }
   scope :newest_first, -> { order(created_at: :desc) }
 
   # Link in emails to view, confirm or cancel without signing in. Tied to the
@@ -73,10 +76,12 @@ class EventRegistration < ApplicationRecord
     [self, confirmed ? outcome : :pending]
   end
 
-  # From the email link: the owner of the address confirms. Locks the event,
-  # as this is when a spot is taken. False if registration closed or filled up.
-  def confirm!
-    event.with_lock { update(confirmed_attributes) }
+  # From the email link: the owner of the address confirms. They see the
+  # future-events opt-in there and choose it themselves, as someone else may
+  # have ticked it. Locks the event, as this is when a spot is taken. False if
+  # registration closed or filled up.
+  def confirm!(future_events_opt_in: self.future_events_opt_in)
+    event.with_lock { update(**confirmed_attributes, future_events_opt_in:) }
   end
 
   def registered?
@@ -91,8 +96,9 @@ class EventRegistration < ApplicationRecord
     status == 'cancelled'
   end
 
+  # Also stops the news about future events asked for with it
   def cancel!
-    update!(status: 'cancelled', cancelled_at: Time.current)
+    update!(status: 'cancelled', cancelled_at: Time.current, future_events_opt_in: false)
   end
 
   # Email links stop working a while after the event

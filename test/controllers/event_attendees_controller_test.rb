@@ -8,11 +8,14 @@ class EventAttendeesControllerTest < ActionDispatch::IntegrationTest
     @event = events(:published_upcoming) # chapter one
     @event.update!(registration_enabled: true)
     @guest = @event.registrations.create!(name: '=HYPERLINK("http://evil")', email: 'guest@example.com', consent: true,
-                                          status: 'registered')
+                                          future_events_opt_in: true, status: 'registered', confirmed_at: Time.current)
     @member = @event.registrations.create!(name: users(:member).name, email: users(:member).email, consent: true,
-                                           user: users(:member), future_events_opt_in: true, status: 'registered')
+                                           user: users(:member), future_events_opt_in: true, status: 'registered',
+                                           confirmed_at: Time.current)
     @member.cancel!
     @unconfirmed = @event.registrations.create!(name: 'Not Confirmed', email: 'unconfirmed@example.com', consent: true)
+    @not_me = @event.registrations.create!(name: 'Typed By Someone', email: 'not-me@example.com', consent: true)
+    @not_me.cancel! # "This wasn't me": never confirmed
   end
 
   test 'only the people who can edit the event see who registered' do
@@ -31,6 +34,7 @@ class EventAttendeesControllerTest < ActionDispatch::IntegrationTest
     assert_select '#attendee-counts', text: /1 registered, 1 cancelled/
     assert_select '#pending-count', text: '1 waiting for email confirmation'
     assert_select "##{dom_id(@unconfirmed)}", count: 0, message: 'unconfirmed addresses may not be theirs: not listed'
+    assert_select "##{dom_id(@not_me)}", count: 0, message: '"This wasn\'t me" registrations are not listed either'
   end
 
   test 'organization admins download the list as CSV, safe to open in a spreadsheet' do
@@ -44,9 +48,12 @@ class EventAttendeesControllerTest < ActionDispatch::IntegrationTest
     assert_equal EventAttendeesController::CSV_COLUMNS, rows.headers
     guest = rows.find { |row| row['email'] == 'guest@example.com' }
     assert_equal %('=HYPERLINK("http://evil")), guest['name'], 'formulas are neutralized'
+    assert_equal 'true', guest['future_events_opt_in']
     member = rows.find { |row| row['email'] == users(:member).email }
-    assert_equal %w[cancelled true true], member.values_at('status', 'future_events_opt_in', 'member')
+    assert_equal %w[cancelled false true], member.values_at('status', 'future_events_opt_in', 'member'),
+                 'cancelling stops the news'
     assert_nil rows.find { |row| row['email'] == 'unconfirmed@example.com' }, 'nor exported'
+    assert_nil(rows.find { |row| row['email'] == 'not-me@example.com' }, '"This wasn\'t me" ones neither')
   end
 
   test 'the event page shows the registration card and, to organizers, the list link' do
