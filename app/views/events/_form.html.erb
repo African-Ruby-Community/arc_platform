@@ -90,7 +90,7 @@
 
   <div class="form-control">
     <%= form.label :image, t('events.form.image'), class: "label" %>
-    <%= form.file_field :image, class: "file-input file-input-bordered w-full" %>
+    <%= form.file_field :image, accept: ValidatesImage::IMAGE_CONTENT_TYPES.join(','), class: "file-input file-input-bordered w-full" %>
   </div>
 
   <!-- Tickets -->
@@ -189,9 +189,9 @@
   </div>
 
   <!-- Speakers Section -->
-  <div class="border-t border-gray-200 pt-6 mt-6">
+  <div class="border-t border-gray-200 pt-6 mt-6" data-controller="speaker-fields">
     <h3 class="text-lg font-semibold mb-4"><%= t('events.form.speakers_section') %></h3>
-    <div id="speakers-container">
+    <div id="speakers-container" data-speaker-fields-target="list">
       <% if event.speakers.any? %>
         <% event.speakers.each do |speaker| %>
           <%= render 'speakers/form', form: form, speaker: speaker %>
@@ -200,7 +200,7 @@
         <%= render 'speakers/form', form: form, speaker: event.speakers.build %>
       <% end %>
     </div>
-    <button type="button" class="btn btn-outline btn-sm mt-2" id="add-speaker">
+    <button type="button" class="btn btn-outline btn-sm mt-2" id="add-speaker" data-action="speaker-fields#add">
       <%= t('events.form.add_speaker') %>
     </button>
   </div>
@@ -209,39 +209,3 @@
     <%= form.submit t('events.form.submit'), class: "btn btn-red" %>
   </div>
 <% end %>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const addSpeakerBtn = document.getElementById('add-speaker');
-    const speakersContainer = document.getElementById('speakers-container');
-    
-    if (addSpeakerBtn) {
-      addSpeakerBtn.addEventListener('click', function() {
-        const timestamp = new Date().getTime();
-        const speakerForm = speakersContainer.querySelector('.speaker-form');
-        if (speakerForm) {
-          const newForm = speakerForm.cloneNode(true);
-          // Clear input values
-          newForm.querySelectorAll('input[type="text"], textarea').forEach(input => input.value = '');
-          newForm.querySelectorAll('input[type="file"]').forEach(input => input.value = '');
-          // Update field names with new timestamp
-          newForm.innerHTML = newForm.innerHTML.replace(/\[speakers_attributes\]\[\d+\]/g, `[speakers_attributes][${timestamp}]`);
-          speakersContainer.appendChild(newForm);
-        }
-      });
-    }
-    
-    // Handle remove speaker
-    document.addEventListener('click', function(e) {
-      if (e.target.classList.contains('remove-speaker')) {
-        e.preventDefault();
-        const speakerForm = e.target.closest('.speaker-form');
-        const destroyField = speakerForm.querySelector('input[name*="_destroy"]');
-        if (destroyField) {
-          destroyField.value = '1';
-        }
-        speakerForm.style.display = 'none';
-      }
-    });
-  });
-</script>

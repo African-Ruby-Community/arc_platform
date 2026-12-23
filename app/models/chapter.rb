@@ -18,6 +18,8 @@
 #  index_chapters_on_name        (name) UNIQUE
 #
 class Chapter < ApplicationRecord
+  include ValidatesImage
+
   # Attachments
   has_one_attached :image
 
@@ -36,14 +38,7 @@ class Chapter < ApplicationRecord
   # Validations
   validates :name, :location, :description, presence: true
   validates :name, uniqueness: true
-
-  ##
-  # Image validation not working because of 'no implicit conversion of StringIO into String' error
-  # validates :image, attached: true, content_type: %i[jpg png jpeg],
-  #           dimension: {
-  #             width: 400, height: 225,
-  #             message: 'is not given between dimension. It should be 400x225',
-  #           }
+  validates_image :image
 
   # Instance methods
   def upcoming_events

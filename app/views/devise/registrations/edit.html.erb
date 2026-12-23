@@ -39,7 +39,7 @@
                     input_html: { class: 'input-bordered w-full', autocomplete: 'github_username' } %>
 
         <%= f.input :password, placeholder: 'Enter password', label: 'Password',
-                    hint: "Leave blank if you don't want to change it",
+                    hint: "Leave blank if you don't want to change it. #{t('passwords.hint')}",
                     input_html: { class: 'input-bordered w-full' } %>
 
         <%= f.input :password_confirmation, placeholder: 'Confirm Password',

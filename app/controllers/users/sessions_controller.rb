@@ -23,6 +23,9 @@ module Users
     end
 
     def handle_failed_turnstile_verification
+      # Rendering the page asks who is signed in, and Devise would then sign them
+      # in with the email and password just sent
+      request.env['devise.allow_params_authentication'] = false
       self.resource = resource_class.new(sign_in_params)
       clean_up_passwords(resource)
       flash.now[:alert] = I18n.t('turnstile.errors.login_failed')

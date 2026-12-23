@@ -1,0 +1,9 @@
+<%# Link to the materials for attendees and organizers; others learn how to get them %>
+<% available = event.materials.exists? %>
+<% if can?(:update, event) || (available && can?(:read_materials, event)) %>
+  <%= link_to event_materials_path(event), class: 'arc-btn-outline w-full justify-center', id: 'event-materials-link' do %>
+    <i class="fa-solid fa-folder-open"></i> <%= t('event_materials.heading') %>
+  <% end %>
+<% elsif available && event.registration_enabled? %>
+  <p class="text-xs arc-text-faint" id="event-materials-hint"><%= t('event_materials.attendees_only') %></p>
+<% end %>

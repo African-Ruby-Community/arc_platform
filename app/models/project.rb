@@ -31,8 +31,11 @@
 #  fk_rails_...  (chapter_id => chapters.id)
 #
 class Project < ApplicationRecord
+  include ValidatesImage
+
   # Attachments
   has_one_attached :image
+  validates_image :image
 
   # Associations
   belongs_to :chapter
@@ -46,8 +49,7 @@ class Project < ApplicationRecord
   validates :name, presence: true
   validates :slug, presence: true, uniqueness: true
   validates :intro, length: { maximum: 200 }, allow_blank: true
-  validates :preview_link, format: { with: URI::DEFAULT_PARSER.make_regexp(%w[http https]), allow_blank: true }
-  validates :git_link, format: { with: URI::DEFAULT_PARSER.make_regexp(%w[http https]), allow_blank: true }
+  validates :preview_link, :git_link, http_url: true, allow_blank: true
 
   # Scopes
   scope :featured, -> { where(featured: true).order(:featured_order, :created_at) }

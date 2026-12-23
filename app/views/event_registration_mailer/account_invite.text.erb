@@ -1,0 +1,12 @@
+<%= t('event_registration_mailer.confirmation.greeting', name: @registration.name) %>
+
+<%= t('event_registration_mailer.account_invite.body', event: @event.title) %>
+<% if @materials %>
+<%= t('event_registration_mailer.account_invite.materials') %>
+<% end %>
+
+<%= t('event_registration_mailer.account_invite.button') %>: <%= @sign_up_url %>
+
+<%= t('event_registration_mailer.account_invite.same_email', email: @registration.email) %>
+
+<%= t('event_registration_mailer.account_invite.otherwise', weeks: @weeks) %>

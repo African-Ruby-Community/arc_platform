@@ -1,0 +1,7 @@
+# Names that l(date) and l(time) need; the formats are in sw.yml
+sw:
+  date:
+    day_names: ["Jumapili", "Jumatatu", "Jumanne", "Jumatano", "Alhamisi", "Ijumaa", "Jumamosi"]
+    abbr_day_names: ["Jpi", "Jtt", "Jnn", "Jtn", "Alh", "Iju", "Jmo"]
+    month_names: [~, "Januari", "Februari", "Machi", "Aprili", "Mei", "Juni", "Julai", "Agosti", "Septemba", "Oktoba", "Novemba", "Desemba"]
+    abbr_month_names: [~, "Jan", "Feb", "Mac", "Apr", "Mei", "Jun", "Jul", "Ago", "Sep", "Okt", "Nov", "Des"]

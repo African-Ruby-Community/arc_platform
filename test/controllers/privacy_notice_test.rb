@@ -31,6 +31,13 @@ class PrivacyNoticeTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'it says when guest registrations are deleted, in every language' do
+    { en: 'about 4 weeks after the event', fr: "environ 4 semaines après l'événement", sw: 'takriban wiki 4 baada ya tukio' }.each do |locale, period|
+      get landing_privacy_url(locale:)
+      assert_select 'section#how-long', text: /#{period}/
+    end
+  end
+
   test 'it is linked from the footer, the sitemap, sign-up and event registration' do
     get root_url
     assert_select '#footer-privacy[href=?]', landing_privacy_path

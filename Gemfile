@@ -41,6 +41,7 @@ gem 'rack-attack', '>= 6.7' # Rack middleware for blocking & throttling abusive 
 gem 'brevo'
 gem 'simple_form', '~> 5.3' # Gem to pimp up forms
 gem 'sitemap_generator' # A dynamic sitemap generator gem for the Ruby on Rails framework
+gem 'solid_queue', '~> 1.7' # Database-backed Active Job queue and scheduler, no Redis needed [https://github.com/rails/solid_queue]
 gem 'sprockets-rails', '>= 3.5' # The original asset pipeline for Rails [https://github.com/rails/sprockets-rails]
 gem 'stimulus-rails', '>= 1.3' # Hotwire's modest JavaScript framework [https://stimulus.hotwired.dev]
 gem 'turbo-rails', '>= 2.0' # Hotwire's SPA-like page accelerator [https://turbo.hotwired.dev]

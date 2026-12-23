@@ -45,8 +45,8 @@ class UserTest < ActiveSupport::TestCase
     @valid_attributes = {
       email: 'test@example.com',
       name: 'Test User',
-      password: 'password123',
-      password_confirmation: 'password123'
+      password: 'password-1234',
+      password_confirmation: 'password-1234'
     }
   end
 
@@ -150,7 +150,7 @@ class UserTest < ActiveSupport::TestCase
   test 'mail delivery failure does not break sign up' do
     ActionMailer::MessageDelivery.any_instance.stubs(:deliver_now).raises(StandardError, 'Brevo down')
 
-    user = User.create!(email: 'nomail@example.com', name: 'No Mail', password: 'password123')
+    user = User.create!(email: 'nomail@example.com', name: 'No Mail', password: 'password-1234')
     assert user.persisted?
   end
 
@@ -182,20 +182,20 @@ class UserTest < ActiveSupport::TestCase
 
   test 'GitHub sign in keeps the password and GitHub link of a confirmed account' do
     GithubAccountVerifier.stubs(:exists?).returns(true)
-    user = User.create!(email: 'real@example.com', password: 'my-own-pass', password_confirmation: 'my-own-pass',
+    user = User.create!(email: 'real@example.com', password: 'my-own-password', password_confirmation: 'my-own-password',
                         name: 'Real', provider: 'github', uid: '123')
     user.confirm
 
     signed_in = User.from_omniauth(github_auth(uid: '123', email: 'real@example.com'))
 
     assert_equal user.id, signed_in.id
-    assert signed_in.valid_password?('my-own-pass')
+    assert signed_in.valid_password?('my-own-password')
     assert_equal '123', signed_in.uid
   end
 
   test 'profile slug comes from the name, is unique and stays the same after a rename' do
-    first = User.create!(name: 'Wanjiru Kamau', email: 'wk1@example.com', password: 'password123')
-    second = User.create!(name: 'Wanjiru Kamau', email: 'wk2@example.com', password: 'password123')
+    first = User.create!(name: 'Wanjiru Kamau', email: 'wk1@example.com', password: 'password-1234')
+    second = User.create!(name: 'Wanjiru Kamau', email: 'wk2@example.com', password: 'password-1234')
 
     assert_equal 'wanjiru-kamau', first.profile_slug
     assert_equal 'wanjiru-kamau-1', second.profile_slug
@@ -205,7 +205,7 @@ class UserTest < ActiveSupport::TestCase
   end
 
   test 'profiles start private' do
-    user = User.create!(name: 'New Member', email: 'new-member@example.com', password: 'password123')
+    user = User.create!(name: 'New Member', email: 'new-member@example.com', password: 'password-1234')
 
     assert_not user.profile_public?
   end

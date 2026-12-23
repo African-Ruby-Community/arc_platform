@@ -92,6 +92,7 @@
               <li><%= link_to t('navigation.my_profile'), member_profile_path(current_user), class: "text-sm" %></li>
               <li><%= link_to t('navigation.update_profile'), edit_user_registration_path, class: "text-sm" %></li>
               <li><%= link_to t('navigation.my_chapters'), memberships_path, class: "text-sm" %></li>
+              <li><%= link_to t('navigation.my_registrations'), my_registrations_path, class: "text-sm" %></li>
               <li><%= link_to t('navigation.my_talks'), talk_proposals_path, class: "text-sm" %></li>
               <% if reviewer? %>
                 <li>
@@ -159,6 +160,7 @@
               <li><%= link_to t('navigation.my_profile'), member_profile_path(current_user), class: "rounded-xl font-medium" %></li>
               <li><%= link_to t('navigation.update_profile'), edit_user_registration_path, class: "rounded-xl font-medium" %></li>
               <li><%= link_to t('navigation.my_chapters'), memberships_path, class: "rounded-xl font-medium" %></li>
+              <li><%= link_to t('navigation.my_registrations'), my_registrations_path, class: "rounded-xl font-medium" %></li>
               <li><%= link_to t('navigation.my_talks'), talk_proposals_path, class: "rounded-xl font-medium" %></li>
               <% if reviewer? %>
                 <li>
