@@ -70,6 +70,15 @@ class EventAttendeesControllerTest < ActionDispatch::IntegrationTest
     assert_equal [@member.email], CSV.parse(response.body, headers: true).pluck('email')
   end
 
+  test 'the list shows dates in French and Swahili' do
+    sign_in users(:chapter_admin)
+    %i[fr sw].each do |locale|
+      get event_attendees_url(@event, locale:)
+      assert_select "##{dom_id(@guest)}"
+      assert_no_match(/translation.missing/i, css_select('main').to_html)
+    end
+  end
+
   test 'the event page shows the registration card and, to organizers, the list link' do
     get event_url(@event)
     assert_select '#event-registration #register-button[href=?]', event_register_path(@event)

@@ -1,0 +1,41 @@
+sw:
+  event_messages:
+    title: "Ujumbe kwa wahudhuriaji: %{event}"
+    heading: "Watumie ujumbe wahudhuriaji"
+    hint: "Kwa taarifa muhimu za tukio pekee, kama mabadiliko ya ukumbi au vitu vya kuleta. Unatumwa kwa kila aliyesajiliwa, mwenye akaunti au asiye nayo. Ujumbe usiozidi %{max} kwa kila tukio."
+    subject: "Mada"
+    subject_placeholder: "Mfano: Ukumbi mpya"
+    body: "Ujumbe"
+    body_placeholder: "Mfano: Tumehamia ghorofa ya pili. Milango inafunguliwa saa 11:30 jioni."
+    language: "Wahudhuriaji wanapokea maandishi kama ulivyoyaandika: hayatafsiriwi."
+    confirm:
+      one: "Umtumie barua pepe mhudhuriaji %{count}? Hili haliwezi kutenduliwa."
+      other: "Uwatumie barua pepe wahudhuriaji %{count}? Hili haliwezi kutenduliwa."
+    send:
+      one: "Tuma kwa mhudhuriaji %{count}"
+      other: "Tuma kwa wahudhuriaji %{count}"
+    sent: "Ujumbe wako unatumwa kwa wahudhuriaji."
+    previous: "Ujumbe uliotumwa"
+    recipients:
+      one: "mhudhuriaji %{count}"
+      other: "wahudhuriaji %{count}"
+    queued: "unatumwa"
+  event_registration_mailer:
+    organizer_message:
+      subject: "%{event}: %{subject}"
+      intro: "Waratibu wa %{event} wana ujumbe kwako:"
+      why: "Unapokea barua pepe hii kwa sababu umesajiliwa kwa tukio hili."
+  activerecord:
+    attributes:
+      event_message:
+        subject: "Mada"
+        body: "Ujumbe"
+    errors:
+      models:
+        event_message:
+          attributes:
+            base:
+              not_published: "Chapisha tukio kabla ya kuwatumia ujumbe wahudhuriaji wake."
+              event_over: "Tukio hili limekwisha: wahudhuriaji hawawezi tena kutumiwa ujumbe."
+              limit_reached: "Idadi ya juu ya ujumbe kwa tukio hili imeshatumwa."
+              nobody_registered: "Bado hakuna aliyejisajili."

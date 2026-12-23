@@ -7,6 +7,7 @@ Disallow: /admin
 Disallow: /events/*/proposals
 Disallow: /events/*/attendees
 Disallow: /events/*/materials
+Disallow: /events/*/messages
 Disallow: /my_registrations
 Disallow: /registrations/
 Disallow: /proposals

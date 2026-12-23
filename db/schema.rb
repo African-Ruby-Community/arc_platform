@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -82,6 +82,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_120000) do
     t.datetime "updated_at", null: false
     t.string "url"
     t.index ["event_id"], name: "index_event_materials_on_event_id"
+  end
+
+  create_table "event_messages", force: :cascade do |t|
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.bigint "event_id", null: false
+    t.datetime "queued_at"
+    t.integer "recipients_count", default: 0, null: false
+    t.bigint "sender_id"
+    t.string "subject", null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_id"], name: "index_event_messages_on_event_id"
+    t.index ["sender_id"], name: "index_event_messages_on_sender_id"
   end
 
   create_table "event_registrations", force: :cascade do |t|
@@ -642,6 +655,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_120000) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "event_materials", "events", on_delete: :cascade
+  add_foreign_key "event_messages", "events", on_delete: :cascade
+  add_foreign_key "event_messages", "users", column: "sender_id", on_delete: :nullify
   add_foreign_key "event_registrations", "events"
   add_foreign_key "event_registrations", "users"
   add_foreign_key "events", "chapters"

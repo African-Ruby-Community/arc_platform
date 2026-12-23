@@ -1,0 +1,41 @@
+fr:
+  event_messages:
+    title: "Messages aux participants : %{event}"
+    heading: "Écrire aux participants"
+    hint: "Uniquement pour des informations pratiques, comme un changement de lieu ou ce qu'il faut apporter. Le message est envoyé à toutes les personnes inscrites, avec ou sans compte. %{max} messages au maximum par événement."
+    subject: "Objet"
+    subject_placeholder: "Ex. : Nouveau lieu"
+    body: "Message"
+    body_placeholder: "Ex. : Nous sommes maintenant au deuxième étage. Ouverture des portes à 17 h 30."
+    language: "Les participants reçoivent le texte tel que vous l'écrivez : il n'est pas traduit."
+    confirm:
+      one: "Écrire à %{count} participant ? C'est irréversible."
+      other: "Écrire à %{count} participants ? C'est irréversible."
+    send:
+      one: "Envoyer à %{count} participant"
+      other: "Envoyer à %{count} participants"
+    sent: "Votre message est en cours d'envoi aux participants."
+    previous: "Messages envoyés"
+    recipients:
+      one: "%{count} participant"
+      other: "%{count} participants"
+    queued: "envoi en cours"
+  event_registration_mailer:
+    organizer_message:
+      subject: "%{event} : %{subject}"
+      intro: "Les organisateurs de %{event} ont un message pour vous :"
+      why: "Vous recevez cet e-mail parce que vous êtes inscrit à cet événement."
+  activerecord:
+    attributes:
+      event_message:
+        subject: "Objet"
+        body: "Message"
+    errors:
+      models:
+        event_message:
+          attributes:
+            base:
+              not_published: "Publiez l'événement avant d'écrire à ses participants."
+              event_over: "Cet événement est terminé : il n'est plus possible d'écrire aux participants."
+              limit_reached: "Le nombre maximum de messages pour cet événement a été envoyé."
+              nobody_registered: "Personne n'est encore inscrit."

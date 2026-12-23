@@ -18,6 +18,11 @@
       <%= link_to event_register_path(@event), class: 'btn btn-sm btn-outline' do %>
         <i class="fa-solid fa-link text-xs"></i> <%= t('event_attendees.form_link') %>
       <% end %>
+      <% if can?(:message_attendees, @event) %>
+        <%= link_to event_messages_path(@event), class: 'btn btn-sm btn-outline', id: 'message-attendees' do %>
+          <i class="fa-regular fa-envelope text-xs"></i> <%= t('event_messages.heading') %>
+        <% end %>
+      <% end %>
       <%= link_to event_attendees_path(@event, format: :csv), class: 'btn btn-sm btn-primary', id: 'download-csv' do %>
         <i class="fa-solid fa-download text-xs"></i> <%= t('event_attendees.download_csv') %>
       <% end %>

@@ -21,6 +21,13 @@ class EventRegistrationMailer < ApplicationMailer
     mail(to: @registration.email, subject: t('event_registration_mailer.confirmation.subject', event: @event.title))
   end
 
+  # Practical information from the organizers, to everyone registered
+  def organizer_message
+    set_registration
+    @message = params[:message]
+    mail(to: @registration.email, subject: t('event_registration_mailer.organizer_message.subject', event: @event.title, subject: @message.subject))
+  end
+
   # Sent once per event, to registered attendees with an account
   def materials_available
     set_registration

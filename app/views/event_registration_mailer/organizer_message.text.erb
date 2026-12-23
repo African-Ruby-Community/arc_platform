@@ -1,0 +1,10 @@
+<%= t('event_registration_mailer.confirmation.greeting', name: @registration.name) %>
+
+<%= t('event_registration_mailer.organizer_message.intro', event: @event.title) %>
+
+<%= raw @message.body %>
+
+<%= t('event_registration_mailer.confirmation.details') %>: <%= @event_url %>
+
+<%= t('event_registration_mailer.organizer_message.why') %>
+<%= t('event_registration_mailer.confirmation.manage') %>: <%= @manage_url %>
