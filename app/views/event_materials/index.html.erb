@@ -53,10 +53,14 @@
       <% if @event.materials_announced_at %>
         <p class="text-sm arc-text-faint" id="announced"><%= t('event_materials.announce.done', date: l(@event.materials_announced_at.in_time_zone(@event.time_zone).to_date)) %></p>
       <% else %>
+        <% not_told = @event.guests_not_told_about_materials.count %>
         <p class="text-sm arc-text-faint mb-3"><%= t('event_materials.announce.hint') %></p>
+        <% if not_told.positive? %>
+          <p class="text-sm arc-text-base mb-3" id="not-told"><%= t('event_materials.announce.not_told', count: not_told) %></p>
+        <% end %>
         <% if @event.materials_announceable? %>
           <%= button_to t('event_materials.announce.button'), announce_event_materials_path(@event), class: 'btn btn-sm btn-primary', id: 'announce-materials',
-                        form: { data: { turbo_confirm: t('event_materials.announce.confirm', count: @event.registered_count) } } %>
+                        form: { data: { turbo_confirm: t('event_materials.announce.confirm', count: @event.registered_count - not_told) } } %>
         <% else %>
           <p class="text-sm arc-text-faint"><%= t('event_materials.announce.not_yet') %></p>
         <% end %>
