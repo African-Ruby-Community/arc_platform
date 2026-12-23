@@ -83,10 +83,11 @@ class EventRegistration < ApplicationRecord
 
   # From the email link: the owner of the address confirms. They see the
   # future-events opt-in there and choose it themselves, as someone else may
-  # have ticked it. Locks the event, as this is when a spot is taken. False if
+  # have ticked it. If the address is an account's, the registration becomes
+  # theirs. Locks the event, as this is when a spot is taken. False if
   # registration closed or filled up.
   def confirm!(future_events_opt_in: self.future_events_opt_in)
-    event.with_lock { update(**confirmed_attributes, future_events_opt_in:) }
+    event.with_lock { update(**confirmed_attributes, future_events_opt_in:, user: user || existing_account) }
   end
 
   def registered?
