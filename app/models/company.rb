@@ -1,11 +1,16 @@
 # frozen_string_literal: true
 
 class Company < ApplicationRecord
+  include ValidatesImage
+
   has_one_attached :logo
 
   validates :name, presence: true
   validates :country, presence: true
   validates :slug, presence: true, uniqueness: true
+  # Any member can submit a company: its links end up on a public page
+  validates :website_url, :careers_url, http_url: true, allow_blank: true
+  validates_image :logo
 
   before_validation :generate_slug, if: -> { name.present? && (slug.blank? || name_changed?) }
 

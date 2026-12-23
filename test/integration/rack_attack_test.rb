@@ -20,7 +20,7 @@ class RackAttackTest < ActionDispatch::IntegrationTest
     with_turnstile(success: true) do
       post user_registration_path, params: {
         user: { email: "venue#{index}@example.com", name: "Attendee #{index}",
-                password: 'password123', password_confirmation: 'password123' },
+                password: 'password-1234', password_confirmation: 'password-1234' },
         'cf-turnstile-response': 'token'
       }
     end

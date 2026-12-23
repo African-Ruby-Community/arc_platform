@@ -125,8 +125,8 @@ class ChaptersControllerPropertyTest < ActionDispatch::IntegrationTest
         user = User.create!(
           email: "testuser#{iteration}-#{i}-#{rand(10_000)}@example.com",
           name: "Test User #{i}",
-          password: 'password123',
-          password_confirmation: 'password123',
+          password: 'password-1234',
+          password_confirmation: 'password-1234',
           confirmed_at: Time.current
         )
         UsersChapter.create!(

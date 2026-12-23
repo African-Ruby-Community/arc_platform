@@ -63,7 +63,7 @@ module ChaptersHelper
       alt_key: 'social_media.telegram',
       link: '#',
       icon: 'icons/telegram.svg',
-      show: FeatureFlag.find_by(name: 'telegram')&.enabled
+      feature_flag: 'telegram' # looked up when shown, so it can be switched without a restart
     },
     {
       alt_key: 'social_media.facebook',
@@ -115,7 +115,8 @@ module ChaptersHelper
 
   def socials
     SOCIALS.map do |social|
-      social.merge(alt: I18n.t(social[:alt_key]))
+      show = social.fetch(:show) { FeatureFlag.exists?(name: social[:feature_flag], enabled: true) }
+      social.merge(alt: I18n.t(social[:alt_key]), show:)
     end
   end
 

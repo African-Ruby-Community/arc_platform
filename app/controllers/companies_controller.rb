@@ -2,6 +2,7 @@
 
 class CompaniesController < ApplicationController
   before_action :authenticate_user!, except: [:index]
+  rate_limit to: 5, within: 1.hour, only: :create
 
   def index
     @companies = Company.published.with_attached_logo

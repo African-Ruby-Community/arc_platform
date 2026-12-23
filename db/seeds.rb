@@ -307,21 +307,34 @@ if defined?(FeatureFlag)
   Rails.logger.debug 'Enabled events, conferences, projects, and learning materials feature flags.'
 end
 
-# Create admin user
-if defined?(User)
+# Helper method to associate user with chapter
+def associate_user_with_chapter(user, chapter_name)
+  return unless defined?(Chapter)
+
+  chapter = Chapter.find_by(name: chapter_name)
+  return unless chapter
+
+  UsersChapter.find_or_create_by!(user: user, chapter: chapter) do |uc|
+    uc.main_chapter = true
+  end
+end
+
+# Accounts to try the app with. Never outside development and test: anyone
+# could sign in to them, one as an organization admin.
+if defined?(User) && Rails.env.local?
   # Organization Admin
   admin_user = User.find_or_initialize_by(email: 'admin@example.com')
 
   if admin_user.new_record?
     admin_user.name = 'Admin User'
-    admin_user.password = 'password'
-    admin_user.password_confirmation = 'password'
+    admin_user.password = 'password-for-dev'
+    admin_user.password_confirmation = 'password-for-dev'
     admin_user.role = :organization_admin
     admin_user.confirmed_at = Time.current # Skip email confirmation
     admin_user.skip_github_verification = true
 
     if admin_user.save
-      Rails.logger.debug 'Created admin user: admin@example.com with password: password'
+      Rails.logger.debug 'Created admin user: admin@example.com with password: password-for-dev'
     else
       Rails.logger.error "Failed to create admin user: #{admin_user.errors.full_messages.join(', ')}"
     end
@@ -334,15 +347,15 @@ if defined?(User)
 
   if nairobi_admin.new_record?
     nairobi_admin.name = 'Nairobi Chapter Admin'
-    nairobi_admin.password = 'password'
-    nairobi_admin.password_confirmation = 'password'
+    nairobi_admin.password = 'password-for-dev'
+    nairobi_admin.password_confirmation = 'password-for-dev'
     nairobi_admin.role = :chapter_admin
     nairobi_admin.confirmed_at = Time.current
     nairobi_admin.skip_github_verification = true
 
     if nairobi_admin.save
       associate_user_with_chapter(nairobi_admin, 'Nairobi')
-      Rails.logger.debug 'Created chapter admin: nairobi.admin@example.com with password: password'
+      Rails.logger.debug 'Created chapter admin: nairobi.admin@example.com with password: password-for-dev'
     else
       Rails.logger.error "Failed to create chapter admin: #{nairobi_admin.errors.full_messages.join(', ')}"
     end
@@ -355,15 +368,15 @@ if defined?(User)
 
   if mombasa_admin.new_record?
     mombasa_admin.name = 'Mombasa Chapter Admin'
-    mombasa_admin.password = 'password'
-    mombasa_admin.password_confirmation = 'password'
+    mombasa_admin.password = 'password-for-dev'
+    mombasa_admin.password_confirmation = 'password-for-dev'
     mombasa_admin.role = :chapter_admin
     mombasa_admin.confirmed_at = Time.current
     mombasa_admin.skip_github_verification = true
 
     if mombasa_admin.save
       associate_user_with_chapter(mombasa_admin, 'Mombasa')
-      Rails.logger.debug 'Created chapter admin: mombasa.admin@example.com with password: password'
+      Rails.logger.debug 'Created chapter admin: mombasa.admin@example.com with password: password-for-dev'
     else
       Rails.logger.error "Failed to create chapter admin: #{mombasa_admin.errors.full_messages.join(', ')}"
     end
@@ -385,15 +398,15 @@ if defined?(User)
 
     if member.new_record?
       member.name = data[:name]
-      member.password = 'password'
-      member.password_confirmation = 'password'
+      member.password = 'password-for-dev'
+      member.password_confirmation = 'password-for-dev'
       member.role = :member
       member.confirmed_at = Time.current
       member.skip_github_verification = true
 
       if member.save
         associate_user_with_chapter(member, data[:chapter])
-        Rails.logger.debug { "Created member: #{data[:email]} with password: password" }
+        Rails.logger.debug { "Created member: #{data[:email]} with password: password-for-dev" }
       else
         Rails.logger.error "Failed to create member #{data[:email]}: #{member.errors.full_messages.join(', ')}"
       end
@@ -403,16 +416,4 @@ if defined?(User)
   end
 
   Rails.logger.debug { "Seeded #{User.count} users total." }
-end
-
-# Helper method to associate user with chapter
-def associate_user_with_chapter(user, chapter_name)
-  return unless defined?(Chapter)
-
-  chapter = Chapter.find_by(name: chapter_name)
-  return unless chapter
-
-  UsersChapter.find_or_create_by!(user: user, chapter: chapter) do |uc|
-    uc.main_chapter = true
-  end
 end

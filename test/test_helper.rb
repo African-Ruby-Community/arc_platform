@@ -22,7 +22,7 @@ module ActiveSupport
     include Devise::Test::IntegrationHelpers
 
     # Shared test password
-    TEST_PASSWORD = 'password123'
+    TEST_PASSWORD = 'password-1234'
 
     # --- Common test helpers ---
 
