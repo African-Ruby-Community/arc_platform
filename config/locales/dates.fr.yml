@@ -1,0 +1,7 @@
+# Names that l(date) and l(time) need; the formats are in fr.yml
+fr:
+  date:
+    day_names: ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]
+    abbr_day_names: ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."]
+    month_names: [~, "janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
+    abbr_month_names: [~, "janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]

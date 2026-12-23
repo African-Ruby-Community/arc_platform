@@ -55,6 +55,9 @@ sw:
     pending:
       one: "1 anasubiri uthibitisho wa barua pepe"
       other: "%{count} wanasubiri uthibitisho wa barua pepe"
+    anonymized:
+      one: "Taarifa za mgeni 1 asiye na akaunti zimefutwa, wiki %{weeks} baada ya tukio. Bado anahesabiwa hapo juu."
+      other: "Taarifa za wageni %{count} wasio na akaunti zimefutwa, wiki %{weeks} baada ya tukio. Bado wanahesabiwa hapo juu."
     form_link: "Fomu ya usajili"
     download_csv: "Pakua CSV"
     privacy: "Taarifa za wahudhuriaji ni kwa ajili ya kuandaa tukio hili pekee. Ni wasimamizi wa sura hii na wa shirika pekee wanaoona ukurasa huu. Usishiriki orodha wala CSV."
@@ -69,6 +72,12 @@ sw:
       pending: "Anasubiri uthibitisho"
       cancelled: "Ameghairi"
   event_registration_mailer:
+    account_invite:
+      subject: "Hifadhi usajili wako wa %{event}"
+      body: "Asante kwa kujisajili kwa %{event}. Fungua akaunti ya bure ili kuweka usajili huu kwenye historia yako, kujisajili haraka zaidi kwa matukio yajayo, na kupendekeza mazungumzo."
+      button: "Fungua akaunti yangu"
+      same_email: "Jisajili kwa %{email}: tutaunganisha usajili wako ukishathibitisha anwani hiyo."
+      otherwise: "Huu ndio mwaliko pekee tutakaotuma kwa usajili huu. Kama hutaki akaunti, huhitaji kufanya chochote: tutafuta jina lako na anwani yako ya barua pepe takriban wiki %{weeks} baada ya tukio."
     confirm_email:
       subject: "Thibitisha usajili wako: %{event}"
       body: "Mtu fulani, huenda ni wewe, amesajili anwani hii ya barua pepe kwa %{event}. Thibitisha kuwa ni wewe ili kupata nafasi yako."

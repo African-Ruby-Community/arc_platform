@@ -1,0 +1,6 @@
+en:
+  errors:
+    messages:
+      invalid_url: "must be a web address starting with http:// or https://"
+  passwords:
+    hint: "At least 12 characters. A few unrelated words work well."

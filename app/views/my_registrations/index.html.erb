@@ -1,0 +1,32 @@
+<% content_for :title, t('my_registrations.title') %>
+
+<div class="max-w-4xl mx-auto px-4 py-12 sm:px-6">
+  <h1 class="text-3xl font-extrabold arc-text-base mb-2"><%= t('my_registrations.title') %></h1>
+  <p class="arc-text-faint mb-8"><%= t('my_registrations.subtitle') %></p>
+
+  <% if @registrations.any? %>
+    <ul class="space-y-4" id="my-registrations">
+      <% @registrations.each do |registration| %>
+        <% event = registration.event %>
+        <li class="arc-card p-5 flex flex-wrap items-center justify-between gap-3 !transform-none" id="<%= dom_id(registration) %>">
+          <div class="min-w-0">
+            <%# Archived events have no public page %>
+            <%= link_to_if event.status == 'published', event.title, event_path(event), class: 'font-semibold hover:underline' %>
+            <p class="text-sm arc-text-faint"><%= event_date_range(event) %> · <%= event.location_name.presence || t('events.show.location_tba') %></p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <% if @events_with_materials.include?(event.id) %>
+              <%= link_to t('event_materials.heading'), event_materials_path(event), class: 'btn btn-sm btn-primary' %>
+            <% end %>
+            <% if registration.link_valid? %>
+              <%= link_to t('my_registrations.manage'), attendee_registration_path(registration.generate_token_for(:manage)), class: 'btn btn-sm btn-outline' %>
+            <% end %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="arc-text-faint" id="no-registrations"><%= t('my_registrations.none') %></p>
+    <p class="mt-2"><%= link_to t('my_registrations.browse'), events_path, class: 'link link-primary' %></p>
+  <% end %>
+</div>

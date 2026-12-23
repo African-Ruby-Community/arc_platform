@@ -1,0 +1,12 @@
+<p><%= t('event_registration_mailer.confirmation.greeting', name: @registration.name) %></p>
+
+<p><%= t('event_registration_mailer.organizer_message.intro', event: @event.title) %></p>
+
+<div style="margin: 16px 0; padding: 4px 16px; border-left: 3px solid #b91c1c;"><%= simple_format(h(@message.body)) %></div>
+
+<p><%= link_to t('event_registration_mailer.confirmation.details'), @event_url %></p>
+
+<p style="color: #6b7280; font-size: 13px;">
+  <%= t('event_registration_mailer.organizer_message.why') %>
+  <%= link_to t('event_registration_mailer.confirmation.manage'), @manage_url %>
+</p>

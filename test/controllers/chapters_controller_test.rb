@@ -19,9 +19,9 @@ class ChaptersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test 'chapter page lists organizers, not admins or other members' do
-    platform_only_admin = User.create!(name: 'Platform Admin', email: 'platform-admin@example.com', password: 'password123')
+    platform_only_admin = User.create!(name: 'Platform Admin', email: 'platform-admin@example.com', password: 'password-1234')
     platform_only_admin.users_chapters.create!(chapter: @chapter, role: :admin) # not an organizer
-    ground_organizer = User.create!(name: 'Ground Organizer', email: 'ground@example.com', password: 'password123')
+    ground_organizer = User.create!(name: 'Ground Organizer', email: 'ground@example.com', password: 'password-1234')
     ground_organizer.users_chapters.create!(chapter: @chapter, organizer: true) # not an admin
 
     get chapter_url(@chapter)
@@ -144,7 +144,7 @@ class ChaptersControllerTest < ActionDispatch::IntegrationTest
   test 'organizers show their GitHub photo and a GitHub link, or their initial' do
     organizer = users(:chapter_admin) # github_username: user2
     organizer.update_columns(github_username: '@user2') # rubocop:disable Rails/SkipsModelValidations -- saved before cleaning
-    second = User.create!(name: 'Zed Organizer', email: 'zed-organizer@example.com', password: 'password123')
+    second = User.create!(name: 'Zed Organizer', email: 'zed-organizer@example.com', password: 'password-1234')
     second.users_chapters.create!(chapter: @chapter, organizer: true)
 
     get chapter_url(@chapter)

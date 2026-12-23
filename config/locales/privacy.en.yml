@@ -4,7 +4,7 @@ en:
     title: "Privacy notice"
     badge: "Your data"
     page_description: "What personal data the African Ruby Community collects, why, who can see it, and your rights."
-    last_updated: "Last updated: 11 December 2026"
+    last_updated: "Last updated: 23 December 2026"
     contents: "Contents"
     code_of_conduct: "Code of Conduct"
     link: "privacy notice"
@@ -45,7 +45,7 @@ en:
           </ul>
           <h3>When you register for an event</h3>
           <ul>
-            <li>Your name and email, when you agreed to our use of them, when you confirmed your email address, whether you asked to hear about future events, and whether you have cancelled.</li>
+            <li>Your name and email, when you agreed to our use of them, when you confirmed your email address, whether you asked to hear about future events, whether you have cancelled, and the language you used the site in, so we can email you in it.</li>
             <li>You don't need an account to register. If you register without one, we send a single email to the address you gave, asking you to confirm it. Until it's confirmed, the registration doesn't count, the organizers don't see it, and we send nothing else. If it wasn't you, ignore the email or choose "This wasn't me", and the organizers never see it.</li>
             <li>If you are signed in, your account's email is already confirmed, so you're registered straight away and we link the registration to your account.</li>
           </ul>
@@ -104,7 +104,7 @@ en:
         body_html: |
           <ul>
             <li><strong>Your account</strong>, until you delete it. Deleting your account removes your profile, chapter memberships, talk proposals and event registrations. If you spoke at a past event, the event page keeps your name and talk as part of that event's history, without a link to your account.</li>
-            <li><strong>Event registrations</strong> made without an account: while we need them to run the event and follow up on it. You can cancel your registration from the link in its confirmation email, or ask us to delete it, at any time. Registrations linked to an account stay as part of your history until you delete the account.</li>
+            <li><strong>Event registrations</strong> made without an account: after the event, or when its organizers share materials with attendees, we send you one email inviting you to create an account. If you don't, about %{guest_weeks} weeks after the event, we automatically delete your name and email address, and stop any news about future events you asked for with the registration. Only an anonymous count stays. Registrations whose email address was never confirmed are deleted completely. If you have created an account with the same email address by then, we link the registration to it instead. You can cancel your registration from the link in its confirmation email, or ask us to delete it, at any time. Registrations linked to an account stay as part of your history until you delete the account.</li>
             <li><strong>Talk proposals</strong>, for as long as your account exists, so you can see your history. Photos for talks that are withdrawn or not accepted are deleted straight away.</li>
             <li><strong>Server logs and error reports</strong>, for a short time (usually a few weeks to three months), and then they're deleted automatically.</li>
             <li><strong>Code of Conduct reports</strong>, only as long as needed to handle them and keep our events safe.</li>

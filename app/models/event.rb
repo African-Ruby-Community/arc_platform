@@ -2,6 +2,7 @@
 
 class Event < ApplicationRecord
   include EventRegistrationSettings
+  include EventMaterialsSharing
 
   EVENT_TYPES = %w[meetup conference workshop].freeze
   # draft: only its organizers see it; published: public; archived: hidden
@@ -24,6 +25,7 @@ class Event < ApplicationRecord
   has_many :speakers, dependent: :destroy
   has_many :ticket_tiers, -> { order(:position, :price_cents) }, dependent: :destroy, inverse_of: :event
   has_many :talk_proposals, dependent: :destroy
+  has_many :messages, -> { order(created_at: :desc) }, class_name: 'EventMessage', dependent: :destroy, inverse_of: :event
   has_one_attached :image
 
   accepts_nested_attributes_for :speakers, allow_destroy: true, reject_if: :all_blank
@@ -44,6 +46,9 @@ class Event < ApplicationRecord
   validates :slug, presence: true, uniqueness: true
   validates :chapter, presence: { message: :required }, unless: :international? # "must exist", as belongs_to
   validates :ticket_url, format: { with: %r{\Ahttps?://\S+\z}, allow_blank: true }
+  include ValidatesImage
+
+  validates_image :image
   validate :international_only_for_conferences
   validate :time_zone_is_known
   validate :end_datetime_after_start_datetime

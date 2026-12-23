@@ -55,6 +55,9 @@ fr:
     pending:
       one: "1 en attente de confirmation par e-mail"
       other: "%{count} en attente de confirmation par e-mail"
+    anonymized:
+      one: "Les informations d'un participant sans compte ont été supprimées, %{weeks} semaines après l'événement. Il reste compté ci-dessus."
+      other: "Les informations de %{count} participants sans compte ont été supprimées, %{weeks} semaines après l'événement. Ils restent comptés ci-dessus."
     form_link: "Formulaire d'inscription"
     download_csv: "Télécharger le CSV"
     privacy: "Les informations des participants servent uniquement à organiser cet événement. Seuls les admins de ce chapitre et de l'organisation voient cette page. Ne partagez ni la liste ni le CSV."
@@ -69,6 +72,12 @@ fr:
       pending: "En attente de confirmation"
       cancelled: "Annulé"
   event_registration_mailer:
+    account_invite:
+      subject: "Conservez votre inscription à %{event}"
+      body: "Merci de vous être inscrit à %{event}. Créez un compte gratuit pour garder cette inscription dans votre historique, vous inscrire plus vite aux prochains événements et proposer des présentations."
+      button: "Créer mon compte"
+      same_email: "Créez-le avec %{email} : nous y rattacherons votre inscription dès que vous aurez confirmé cette adresse."
+      otherwise: "C'est la seule invitation que nous enverrons pour cette inscription. Si vous ne souhaitez pas de compte, vous n'avez rien à faire : nous supprimerons votre nom et votre adresse e-mail environ %{weeks} semaines après l'événement."
     confirm_email:
       subject: "Confirmez votre inscription : %{event}"
       body: "Quelqu'un, sans doute vous, a inscrit cette adresse e-mail à %{event}. Confirmez que c'est bien vous pour obtenir votre place."

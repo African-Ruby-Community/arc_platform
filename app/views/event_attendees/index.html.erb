@@ -18,6 +18,11 @@
       <%= link_to event_register_path(@event), class: 'btn btn-sm btn-outline' do %>
         <i class="fa-solid fa-link text-xs"></i> <%= t('event_attendees.form_link') %>
       <% end %>
+      <% if can?(:message_attendees, @event) %>
+        <%= link_to event_messages_path(@event), class: 'btn btn-sm btn-outline', id: 'message-attendees' do %>
+          <i class="fa-regular fa-envelope text-xs"></i> <%= t('event_messages.heading') %>
+        <% end %>
+      <% end %>
       <%= link_to event_attendees_path(@event, format: :csv), class: 'btn btn-sm btn-primary', id: 'download-csv' do %>
         <i class="fa-solid fa-download text-xs"></i> <%= t('event_attendees.download_csv') %>
       <% end %>
@@ -25,6 +30,10 @@
   </div>
 
   <p class="text-sm arc-text-faint mb-6"><%= t('event_attendees.privacy') %></p>
+
+  <% if @anonymized_count.positive? %>
+    <p class="text-sm arc-text-faint mb-6" id="anonymized-count"><%= t('event_attendees.anonymized', count: @anonymized_count, weeks: EventRegistration::GUEST_DETAILS_KEPT_FOR.in_weeks.to_i) %></p>
+  <% end %>
 
   <% if @registrations.any? %>
     <div class="overflow-x-auto arc-card !transform-none">
@@ -51,7 +60,7 @@
         </tbody>
       </table>
     </div>
-  <% else %>
+  <% elsif @anonymized_count.zero? %>
     <p class="arc-text-faint" id="no-attendees"><%= t('event_attendees.none') %></p>
   <% end %>
 </div>

@@ -4,6 +4,8 @@ Rails.application.routes.draw do
   authenticate :user do
     mount Motor::Admin => '/admin'
   end
+  # Content security policy reports from browsers
+  resources :csp_reports, only: %i[create]
   resources :projects, only: %i[index show]
   resources :chapters, only: %i[index show] do
     # The chapter's team: organizers and admins, chosen from its members
@@ -18,10 +20,18 @@ Rails.application.routes.draw do
     get 'register', to: 'event_registrations#new', as: :register
     post 'register', to: 'event_registrations#create'
     resources :attendees, controller: :event_attendees, only: %i[index]
+    # Organization admins email everyone registered
+    resources :messages, controller: :event_messages, only: %i[index create]
+    # For attendees with an account; organizers add them and announce them once
+    resources :materials, controller: :event_materials, only: %i[index create edit update destroy] do
+      post :announce, on: :collection
+    end
     resources :talk_proposals, only: %i[new create]
     # Reviewers: /events/:event_id/proposals
     resources :reviews, controller: :proposal_reviews, path: 'proposals', only: %i[index show update]
   end
+  # Events the signed-in member is registered for
+  resources :my_registrations, only: %i[index]
   # View or cancel a registration from the confirmation email (no sign-in)
   resources :registrations, controller: :manage_registrations, as: :attendee_registrations, param: :token, only: %i[show] do
     member do

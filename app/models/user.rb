@@ -70,6 +70,8 @@ class User < ApplicationRecord
   # (as a name, no longer linked to the user). Prepended: runs before the
   # associations above nullify them.
   before_destroy -> { speakers.joins(:event).merge(Event.upcoming).destroy_all }, prepend: true
+  # Registrations made as a guest become theirs once they've proved the email is
+  after_save -> { EventRegistration.link_to_account(self) }, if: -> { confirmed_at? && (saved_change_to_confirmed_at? || saved_change_to_email?) }
 
   BIO_MAX_LENGTH = 500
 

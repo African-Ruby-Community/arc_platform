@@ -8,6 +8,9 @@
 # that address confirms it from the email. Members' account emails are
 # already confirmed, so they're registered straight away.
 class EventRegistration < ApplicationRecord
+  include GuestRegistrationCleanup
+  include GuestAccountInvite
+
   STATUSES = %w[registered pending cancelled].freeze
   # Email links keep working until this long after the event ends
   LINK_VALID_AFTER_EVENT = 30.days
@@ -23,10 +26,12 @@ class EventRegistration < ApplicationRecord
   normalizes :email, with: ->(email) { email.strip.downcase }
   normalizes :name, with: ->(name) { name.squish }
 
-  validates :name, presence: true, length: { maximum: NAME_MAX }
-  validates :email, presence: true, length: { maximum: EMAIL_MAX },
-                    format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }
-  validates :email, uniqueness: { scope: :event_id }, if: :will_save_change_to_email?
+  with_options unless: :anonymized? do
+    validates :name, presence: true, length: { maximum: NAME_MAX }
+    validates :email, presence: true, length: { maximum: EMAIL_MAX },
+                      format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }
+  end
+  validates :email, uniqueness: { scope: :event_id, allow_nil: true }, if: :will_save_change_to_email?
   validates :status, inclusion: { in: STATUSES }
   validates :consent, acceptance: { accept: true }, on: :create
   validate :event_accepts_registrations, if: :joining?
@@ -78,10 +83,11 @@ class EventRegistration < ApplicationRecord
 
   # From the email link: the owner of the address confirms. They see the
   # future-events opt-in there and choose it themselves, as someone else may
-  # have ticked it. Locks the event, as this is when a spot is taken. False if
+  # have ticked it. If the address is an account's, the registration becomes
+  # theirs. Locks the event, as this is when a spot is taken. False if
   # registration closed or filled up.
   def confirm!(future_events_opt_in: self.future_events_opt_in)
-    event.with_lock { update(**confirmed_attributes, future_events_opt_in:) }
+    event.with_lock { update(**confirmed_attributes, future_events_opt_in:, user: user || existing_account) }
   end
 
   def registered?
@@ -99,6 +105,23 @@ class EventRegistration < ApplicationRecord
   # Also stops the news about future events asked for with it
   def cancel!
     update!(status: 'cancelled', cancelled_at: Time.current, future_events_opt_in: false)
+  end
+
+  # Members get event emails at their account's address, even if it has changed
+  # since they registered
+  def contact_email
+    user&.email || email
+  end
+
+  # Queues this attendee's one email about the event's materials
+  def announce_materials!
+    invite_to_create_account! if user_id.nil? # or links them to the account they have
+    with_lock do
+      next if user_id.nil? || !registered? || materials_announced_at
+
+      update!(materials_announced_at: Time.current)
+      SendMaterialsNoticeJob.perform_later(self)
+    end
   end
 
   # Email links stop working a while after the event

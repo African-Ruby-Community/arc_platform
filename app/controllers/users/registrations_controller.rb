@@ -28,6 +28,7 @@ module Users
     def build_resource(hash = {})
       super
       apply_github_data(resource) if github_data
+      apply_account_invite(resource) if action_name == 'new' && params[:invite_token].present?
     end
 
     # Ask for the current password only when changing email or password, and never
@@ -62,6 +63,16 @@ module Users
 
       session.delete('devise.github_data')
       nil
+    end
+
+    # From the invite emailed to guests after an event. They still confirm the
+    # email; their registrations are linked to the account then.
+    def apply_account_invite(user)
+      registration = EventRegistration.find_by_token_for(:account_invite, params[:invite_token])
+      return unless registration
+
+      user.email = registration.email if user.email.blank?
+      user.name = registration.name if user.name.blank?
     end
 
     def link_github_identity(user)

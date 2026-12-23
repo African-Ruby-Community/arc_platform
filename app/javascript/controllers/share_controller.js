@@ -18,6 +18,10 @@ export default class extends Controller {
     }
   }
 
+  select(event) {
+    event.target.select()
+  }
+
   async native() {
     try {
       await navigator.share({ title: this.textValue, text: this.textValue, url: this.urlValue })
