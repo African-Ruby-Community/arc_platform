@@ -113,6 +113,40 @@ class EventMaterialsControllerTest < ActionDispatch::IntegrationTest
     assert_select '#announce-materials', count: 0
   end
 
+  test 'someone who registered signed out sees them once they confirm and sign in' do
+    registration, = EventRegistration.register(@event, { name: 'Member', email: users(:member).email, consent: true })
+    patch confirm_attendee_registration_url(registration.generate_token_for(:manage))
+    sign_in users(:member)
+
+    get event_materials_url(@event)
+    assert_response :success
+    get my_registrations_url
+    assert_select "##{dom_id(registration)}"
+  end
+
+  test 'the organizer is told who will not be emailed: guests who already had their invite' do
+    other_event = @event.dup.tap { |event| event.update!(title: 'Earlier event', slug: 'earlier-event') }
+    register(user: users(:member))
+    register(email: 'new@example.com')
+    register(email: 'invited@example.com').update!(account_invited_at: 1.day.ago)
+    register(email: 'earlier@example.com')
+    other_event.registrations.create!(name: 'Amina', email: 'earlier@example.com', consent: true, status: 'registered',
+                                      confirmed_at: Time.current, account_invited_at: 1.month.ago)
+    sign_in users(:chapter_admin)
+
+    get event_materials_url(@event)
+    assert_select '#not-told', text: /\A2 attendees/
+    assert_select 'form[data-turbo-confirm*="Email the 2 registered attendees"]'
+    assert_emails(2) { perform_enqueued_jobs { post announce_event_materials_url(@event) } }
+  end
+
+  test 'members are emailed at the address their account has now' do
+    register(user: users(:member), email: 'old@example.com')
+
+    perform_enqueued_jobs { @event.announce_materials! }
+    assert_equal [users(:member).email], ActionMailer::Base.deliveries.last.to
+  end
+
   test 'nothing is announced for a draft or without materials' do
     @event.update!(status: 'draft')
     assert_not @event.announce_materials!

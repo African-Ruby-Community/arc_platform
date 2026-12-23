@@ -25,7 +25,7 @@ class EventRegistrationMailer < ApplicationMailer
   def materials_available
     set_registration
     @materials_url = event_materials_url(@event)
-    mail(to: @registration.email, subject: t('event_registration_mailer.materials_available.subject', event: @event.title))
+    mail(to: @registration.contact_email, subject: t('event_registration_mailer.materials_available.subject', event: @event.title))
   end
 
   # Sent once, to people without an account: after the event, or when its

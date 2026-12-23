@@ -23,7 +23,10 @@ en:
       save: "Save"
     announce:
       heading: "Tell the attendees"
-      hint: "Sends one email to everyone registered. Attendees without an account get their invite to create one instead. You can only do this once per event, so add everything first."
+      hint: "Sends one email to each registered attendee who has an account. Those without one get their invite to create an account instead, unless they already had it: we only send it once. You can only do this once per event, so add everything first."
+      not_told:
+        one: "1 attendee without an account already had their invite, so we won't email them."
+        other: "%{count} attendees without an account already had their invite, so we won't email them."
       button: "Email the attendees"
       not_yet: "Add something first, and publish the event if it's still a draft."
       done: "Attendees were emailed on %{date}. Anything you add now still shows up on this page for them."

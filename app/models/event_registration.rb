@@ -107,6 +107,12 @@ class EventRegistration < ApplicationRecord
     update!(status: 'cancelled', cancelled_at: Time.current, future_events_opt_in: false)
   end
 
+  # Members get event emails at their account's address, even if it has changed
+  # since they registered
+  def contact_email
+    user&.email || email
+  end
+
   # Queues this attendee's one email about the event's materials
   def announce_materials!
     invite_to_create_account! if user_id.nil? # or links them to the account they have
