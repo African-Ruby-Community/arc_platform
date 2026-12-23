@@ -5,6 +5,8 @@ class ApplicationController < ActionController::Base
   include LocaleSwitcher
 
   before_action :authenticate_user! # All users should be authenticated in all controllers by default
+  include TwoFactorGate # after authenticate_user!
+
   before_action :configure_permitted_parameters, if: :devise_controller?
 
   ##

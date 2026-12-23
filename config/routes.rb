@@ -2,7 +2,11 @@
 
 Rails.application.routes.draw do
   authenticate :user do
-    mount Motor::Admin => '/admin'
+    # Not until two-step sign-in is done: see TwoFactorGate
+    constraints(->(request) { TwoFactorSession.new(request.env['warden']).passed? }) do
+      mount Motor::Admin => '/admin'
+    end
+    get '/admin(/*path)', to: redirect('/two_factor_challenge', status: 302)
   end
   resources :projects, only: %i[index show]
   resources :chapters, only: %i[index show] do
@@ -33,8 +37,16 @@ Rails.application.routes.draw do
   # Reviewers: every event with proposals to review
   get 'proposals', to: 'review_inbox#index', as: :review_inbox
 
+  # Two-step sign-in: set it up, and the code asked when signing in
+  resource :two_factor, only: %i[show new create destroy] do
+    post :backup_codes
+  end
+  resource :two_factor_challenge, only: %i[show create]
+
   # Member profiles: signed-in users only, public or private by member choice
-  resources :members, only: %i[show], param: :slug
+  resources :members, only: %i[show], param: :slug do
+    resource :two_factor_reset, only: %i[create]
+  end
 
   # "My talks": the speaker's own proposals
   resources :talk_proposals, only: %i[index show edit update] do

@@ -4,6 +4,8 @@ module Users
   class SessionsController < Devise::SessionsController
     # invisible_captcha only: [:create], honeypot: :nickname
     before_action :verify_turnstile, only: :create
+    # Signing in and out. The check would also sign them in, before Turnstile.
+    skip_before_action :require_two_factor
 
     def new
       self.resource = resource_class.new

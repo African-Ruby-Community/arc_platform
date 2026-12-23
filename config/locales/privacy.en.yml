@@ -53,6 +53,7 @@ en:
           <ul>
             <li><strong>Cookies:</strong> only the ones the site needs. They keep you signed in, remember you if you tick "Remember me", protect forms against forgery, and remember whether you chose the light or dark theme. We use no advertising or analytics cookies.</li>
             <li><strong>Security records:</strong> failed sign-in attempts (to lock an account after too many), and our server's ordinary logs, which include IP addresses.</li>
+            <li><strong>Two-step sign-in</strong>, if you turn it on: the key of your authenticator app, encrypted, and your backup codes in a form we can't read back.</li>
             <li><strong>Error reports:</strong> when something breaks, a technical report of the error. We set this up so it doesn't include your name, email or IP address.</li>
           </ul>
           <p><strong>Payments</strong> for paid events happen on our separate ticketing site, ticketing.rubycommunity.africa. This website never sees or stores card or payment details.</p>

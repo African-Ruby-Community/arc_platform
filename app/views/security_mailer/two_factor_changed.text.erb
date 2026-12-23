@@ -1,0 +1,5 @@
+<%= t('security_mailer.two_factor_changed.greeting', name: @user.name) %>
+
+<%= t("security_mailer.two_factor_changed.body.#{@change}") %>
+
+<%= t('security_mailer.two_factor_changed.not_you') %>

@@ -204,6 +204,14 @@ yarn build
 bundle exec rails tailwindcss:build
 ```
 
+## Two-step sign-in
+
+Organization admins must use two-step sign-in, with an authenticator app. They're asked to set it up the next time they open the site. Anyone else can turn it on from their profile.
+
+- **Someone lost their phone and backup codes:** another organization admin opens their profile and chooses "Reset two-step sign-in", after making sure it's really them asking.
+- **The only organization admin is locked out:** in a console on the server, `User.find_by!(email: "...").two_factor_credential.destroy!`
+- **`secret_key_base`:** the apps' keys are encrypted with it. If it changes, delete all the credentials (`TwoFactorCredential.delete_all`), and everyone sets it up again.
+
 ## Contributing
 
 Thank you for considering contributing to the Africa Ruby Community (ARC) Platform! We welcome contributions from developers of all experience levels.

@@ -1,0 +1,25 @@
+<% content_for :title, t('two_factor.setup.title') %>
+<% content_for :robots, 'noindex, nofollow' %>
+
+<div class="max-w-xl mx-auto px-4 py-12 sm:px-6 space-y-6">
+  <div>
+    <h1 class="text-3xl font-extrabold arc-text-base"><%= t('two_factor.setup.title') %></h1>
+    <p class="text-sm arc-text-faint mt-1"><%= t(current_user.two_factor_mandatory? ? 'two_factor.setup.mandatory' : 'two_factor.setup.why') %></p>
+  </div>
+  <section class="arc-card p-6 !transform-none space-y-4">
+    <p class="arc-text-base"><strong>1.</strong> <%= t('two_factor.setup.app') %></p>
+    <p class="arc-text-base"><strong>2.</strong> <%= t('two_factor.setup.scan') %></p>
+    <div class="bg-white p-3 w-52 mx-auto rounded-lg" id="two-factor-qr" role="img" aria-label="<%= t('two_factor.setup.qr') %>"><%= two_factor_qr_code(@credential) %></div>
+    <p class="text-sm arc-text-faint"><%= t('two_factor.setup.by_hand') %> <code class="break-all select-all" id="two-factor-secret"><%= @credential.otp_secret.scan(/.{1,4}/).join(' ') %></code></p>
+    <p class="arc-text-base"><strong>3.</strong> <%= t('two_factor.setup.enter') %></p>
+    <%# The answer shows the backup codes once: not a redirect, which Turbo would need %>
+    <%= form_with url: two_factor_path, class: 'space-y-4', id: 'two-factor-form', data: { turbo: false } do |form| %>
+      <div>
+        <%= label_tag :code, t('two_factor.app_code'), class: 'label' %>
+        <%= text_field_tag :code, nil, id: 'code', required: true, autocomplete: 'one-time-code', inputmode: 'numeric', autocapitalize: 'off', maxlength: 20, class: 'input input-bordered w-full' %>
+      </div>
+      <%= form.submit t('two_factor.setup.submit'), class: 'btn btn-primary btn-sm' %>
+    <% end %>
+  </section>
+  <%= button_to t('two_factor.sign_out'), destroy_user_session_path, method: :delete, class: 'text-sm text-red-600 hover:underline', id: 'two-factor-sign-out' %>
+</div>

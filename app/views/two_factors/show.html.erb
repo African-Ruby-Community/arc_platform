@@ -1,0 +1,23 @@
+<% content_for :title, t('two_factor.manage.title') %>
+<% content_for :robots, 'noindex, nofollow' %>
+
+<div class="max-w-xl mx-auto px-4 py-12 sm:px-6 space-y-6">
+  <div>
+    <h1 class="text-3xl font-extrabold arc-text-base"><%= t('two_factor.manage.title') %></h1>
+    <p class="text-sm arc-text-faint mt-1" id="two-factor-status"><i class="fa-solid fa-circle-check text-green-700"></i> <%= t('two_factor.manage.status', count: @credential.backup_codes.size) %></p>
+  </div>
+  <section class="arc-card p-6 !transform-none">
+    <%= form_with url: backup_codes_two_factor_path, class: 'space-y-4', id: 'two-factor-form', data: { turbo: false } do |form| %>
+      <div>
+        <%= label_tag :code, t('two_factor.code'), class: 'label' %>
+        <%= text_field_tag :code, nil, id: 'code', required: true, autocomplete: 'one-time-code', inputmode: 'text', autocapitalize: 'off', maxlength: 20, class: 'input input-bordered w-full' %>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <%= form.submit t('two_factor.manage.new_codes'), class: 'btn btn-primary btn-sm', id: 'new-backup-codes' %>
+        <%# Same code field, other action %>
+        <%= form.button t(current_user.two_factor_mandatory? ? 'two_factor.manage.set_up_again' : 'two_factor.manage.turn_off'),
+                        name: '_method', value: 'delete', formaction: two_factor_path, class: 'btn btn-outline btn-sm', id: 'turn-off-two-factor' %>
+      </div>
+    <% end %>
+  </section>
+</div>

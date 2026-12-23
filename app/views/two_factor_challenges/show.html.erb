@@ -1,0 +1,20 @@
+<% content_for :title, t('two_factor.challenge.title') %>
+<% content_for :robots, 'noindex, nofollow' %>
+
+<div class="max-w-xl mx-auto px-4 py-12 sm:px-6 space-y-6">
+  <div>
+    <h1 class="text-3xl font-extrabold arc-text-base"><%= t('two_factor.challenge.title') %></h1>
+    <p class="text-sm arc-text-faint mt-1"><%= t('two_factor.challenge.hint') %></p>
+  </div>
+  <section class="arc-card p-6 !transform-none">
+    <%= form_with url: two_factor_challenge_path, class: 'space-y-4', id: 'two-factor-form' do |form| %>
+      <div>
+        <%= label_tag :code, t('two_factor.code'), class: 'label' %>
+        <%= text_field_tag :code, nil, id: 'code', required: true, autocomplete: 'one-time-code', inputmode: 'text', autocapitalize: 'off', maxlength: 20, class: 'input input-bordered w-full' %>
+      </div>
+      <%= form.submit t('two_factor.challenge.submit'), class: 'btn btn-primary btn-sm' %>
+    <% end %>
+  </section>
+  <p class="text-sm arc-text-faint"><%= t('two_factor.challenge.lost') %></p>
+  <%= button_to t('two_factor.sign_out'), destroy_user_session_path, method: :delete, class: 'text-sm text-red-600 hover:underline', id: 'two-factor-sign-out' %>
+</div>

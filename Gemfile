@@ -28,6 +28,8 @@ gem 'pg', '~> 1.5' # Use postgresql as the database for Active Record
 gem 'premailer-rails', '~> 1.12' # This gem is a drop in solution for styling HTML emails with CSS
 gem 'puma', '~> 7.2' # Use the Puma web server [https://github.com/puma/puma]
 gem 'rails', '~> 8.1.4.1' # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
+gem 'rotp', '~> 6.3' # Codes for two-step sign-in
+gem 'rqrcode', '~> 3.1' # and the QR code to set it up
 # Pagination
 gem 'pagy', '~> 9.4.0'
 # gem 'kaminari'
