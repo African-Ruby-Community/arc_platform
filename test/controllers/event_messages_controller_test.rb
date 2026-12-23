@@ -42,6 +42,14 @@ class EventMessagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "##{dom_id(message)}", text: /New venue.*2 attendees/m
   end
 
+  test 'members are emailed at the address their account has now' do
+    @guest.update!(user: users(:member))
+    sign_in users(:organization_admin)
+
+    perform_enqueued_jobs { send_message }
+    assert_equal [users(:member).email], ActionMailer::Base.deliveries.last.to
+  end
+
   test 'chapter admins, attendees and visitors cannot' do
     [users(:chapter_admin), users(:member)].each do |user|
       sign_in user

@@ -25,7 +25,7 @@ class EventRegistrationMailer < ApplicationMailer
   def organizer_message
     set_registration
     @message = params[:message]
-    mail(to: @registration.email, subject: t('event_registration_mailer.organizer_message.subject', event: @event.title, subject: @message.subject))
+    mail(to: @registration.contact_email, subject: t('event_registration_mailer.organizer_message.subject', event: @event.title, subject: @message.subject))
   end
 
   # Sent once per event, to registered attendees with an account
