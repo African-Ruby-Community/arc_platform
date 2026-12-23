@@ -56,6 +56,20 @@ class EventAttendeesControllerTest < ActionDispatch::IntegrationTest
     assert_nil(rows.find { |row| row['email'] == 'not-me@example.com' }, '"This wasn\'t me" ones neither')
   end
 
+  test 'guests whose details were deleted are counted, but not listed or exported' do
+    @event.update_columns(start_datetime: 6.weeks.ago, end_datetime: 5.weeks.ago) # rubocop:disable Rails/SkipsModelValidations -- a past event
+    @guest.clean_up!
+    sign_in users(:chapter_admin)
+
+    get event_attendees_url(@event)
+    assert_select '#attendee-counts', text: /1 registered, 1 cancelled/
+    assert_select '#anonymized-count', text: /1 guest .* 4 weeks after the event/
+    assert_select "##{dom_id(@guest)}", count: 0
+
+    get event_attendees_url(@event, format: :csv)
+    assert_equal [@member.email], CSV.parse(response.body, headers: true).pluck('email')
+  end
+
   test 'the event page shows the registration card and, to organizers, the list link' do
     get event_url(@event)
     assert_select '#event-registration #register-button[href=?]', event_register_path(@event)

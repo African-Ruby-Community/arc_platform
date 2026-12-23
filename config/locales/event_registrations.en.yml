@@ -55,6 +55,9 @@ en:
     pending:
       one: "1 waiting for email confirmation"
       other: "%{count} waiting for email confirmation"
+    anonymized:
+      one: "The details of 1 guest without an account were deleted, %{weeks} weeks after the event. They still count above."
+      other: "The details of %{count} guests without an account were deleted, %{weeks} weeks after the event. They still count above."
     form_link: "Registration form"
     download_csv: "Download CSV"
     privacy: "Attendees' details are only for organizing this event. Only this chapter's admins and organization admins can see this page. Don't share the list or the CSV."
@@ -69,6 +72,12 @@ en:
       pending: "Waiting for confirmation"
       cancelled: "Cancelled"
   event_registration_mailer:
+    account_invite:
+      subject: "Keep your registration for %{event}"
+      body: "Thanks for registering for %{event}. Create a free account to keep this registration in your history, register for future events faster, and propose talks."
+      button: "Create my account"
+      same_email: "Sign up with %{email}: we link your registration once you confirm it."
+      otherwise: "This is the only invitation we'll send for this registration. If you'd rather not have an account, you don't need to do anything: we'll delete your name and email address about %{weeks} weeks after the event."
     confirm_email:
       subject: "Confirm your registration: %{event}"
       body: "Someone, hopefully you, registered this email address for %{event}. Confirm it's you to get your spot."

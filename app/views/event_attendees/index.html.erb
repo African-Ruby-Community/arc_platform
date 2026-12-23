@@ -26,6 +26,10 @@
 
   <p class="text-sm arc-text-faint mb-6"><%= t('event_attendees.privacy') %></p>
 
+  <% if @anonymized_count.positive? %>
+    <p class="text-sm arc-text-faint mb-6" id="anonymized-count"><%= t('event_attendees.anonymized', count: @anonymized_count, weeks: EventRegistration::GUEST_DETAILS_KEPT_FOR.in_weeks.to_i) %></p>
+  <% end %>
+
   <% if @registrations.any? %>
     <div class="overflow-x-auto arc-card !transform-none">
       <table class="table table-sm" id="attendees">
@@ -51,7 +55,7 @@
         </tbody>
       </table>
     </div>
-  <% else %>
+  <% elsif @anonymized_count.zero? %>
     <p class="arc-text-faint" id="no-attendees"><%= t('event_attendees.none') %></p>
   <% end %>
 </div>

@@ -8,6 +8,9 @@
 # that address confirms it from the email. Members' account emails are
 # already confirmed, so they're registered straight away.
 class EventRegistration < ApplicationRecord
+  include GuestRegistrationCleanup
+  include GuestAccountInvite
+
   STATUSES = %w[registered pending cancelled].freeze
   # Email links keep working until this long after the event ends
   LINK_VALID_AFTER_EVENT = 30.days
@@ -23,10 +26,12 @@ class EventRegistration < ApplicationRecord
   normalizes :email, with: ->(email) { email.strip.downcase }
   normalizes :name, with: ->(name) { name.squish }
 
-  validates :name, presence: true, length: { maximum: NAME_MAX }
-  validates :email, presence: true, length: { maximum: EMAIL_MAX },
-                    format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }
-  validates :email, uniqueness: { scope: :event_id }, if: :will_save_change_to_email?
+  with_options unless: :anonymized? do
+    validates :name, presence: true, length: { maximum: NAME_MAX }
+    validates :email, presence: true, length: { maximum: EMAIL_MAX },
+                      format: { with: URI::MailTo::EMAIL_REGEXP, allow_blank: true }
+  end
+  validates :email, uniqueness: { scope: :event_id, allow_nil: true }, if: :will_save_change_to_email?
   validates :status, inclusion: { in: STATUSES }
   validates :consent, acceptance: { accept: true }, on: :create
   validate :event_accepts_registrations, if: :joining?

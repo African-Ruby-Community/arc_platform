@@ -4,7 +4,7 @@ sw:
     title: "Taarifa ya faragha"
     badge: "Data yako"
     page_description: "Data binafsi ambazo African Ruby Community hukusanya, kwa nini, nani anaweza kuziona, na haki zako."
-    last_updated: "Ilisasishwa mwisho: 11 Desemba 2026"
+    last_updated: "Ilisasishwa mwisho: 23 Desemba 2026"
     contents: "Yaliyomo"
     code_of_conduct: "Kanuni za Maadili"
     link: "taarifa ya faragha"
@@ -45,7 +45,7 @@ sw:
           </ul>
           <h3>Unapojiandikisha kwa tukio</h3>
           <ul>
-            <li>Jina lako na barua pepe, wakati ulipokubali tuzitumie, wakati ulipothibitisha anwani yako ya barua pepe, kama uliomba kujulishwa kuhusu matukio yajayo, na kama umeghairi.</li>
+            <li>Jina lako na barua pepe, wakati ulipokubali tuzitumie, wakati ulipothibitisha anwani yako ya barua pepe, kama uliomba kujulishwa kuhusu matukio yajayo, kama umeghairi, na lugha uliyotumia kwenye tovuti, ili tukuandikie kwa lugha hiyo.</li>
             <li>Huhitaji akaunti ili kujiandikisha. Ukijisajili bila akaunti, tunatuma barua pepe moja tu kwa anwani uliyotoa, tukikuomba uithibitishe. Hadi itakapothibitishwa, usajili hauhesabiwi, waratibu hawauoni, na hatutumi kitu kingine chochote. Kama haikuwa wewe, puuza barua pepe hiyo au chagua "Haikuwa mimi", na waratibu hawatauona kamwe.</li>
             <li>Ukiwa umeingia, barua pepe ya akaunti yako tayari imethibitishwa, kwa hiyo unasajiliwa moja kwa moja na tunaunganisha usajili huo na akaunti yako.</li>
           </ul>
@@ -104,7 +104,7 @@ sw:
         body_html: |
           <ul>
             <li><strong>Akaunti yako</strong>, hadi utakapoifuta. Kufuta akaunti yako kunaondoa wasifu wako, uanachama wako wa sura, mapendekezo yako ya mazungumzo na usajili wako wa matukio. Kama ulizungumza kwenye tukio lililopita, ukurasa wa tukio unabaki na jina lako na mazungumzo yako kama sehemu ya historia ya tukio hilo, bila kiungo cha akaunti yako.</li>
-            <li><strong>Usajili wa matukio</strong> uliofanywa bila akaunti: kwa muda tunaouhitaji kuendesha tukio na kufuatilia baada yake. Unaweza kughairi usajili wako kupitia kiungo kilicho kwenye barua pepe yake ya uthibitisho, au kutuomba tuufute, wakati wowote. Usajili uliounganishwa na akaunti unabaki kwenye historia yako hadi utakapofuta akaunti.</li>
+            <li><strong>Usajili wa matukio</strong> uliofanywa bila akaunti: baada ya tukio, tunakutumia barua pepe moja tu ya kukualika kufungua akaunti. Usipofungua, takriban wiki %{guest_weeks} baada ya tukio, tunafuta kiotomatiki jina lako na anwani yako ya barua pepe, na kusimamisha habari za matukio yajayo ulizoomba pamoja na usajili huo. Inabaki idadi tu isiyomtambulisha mtu. Usajili ambao anwani yake ya barua pepe haikuthibitishwa kamwe unafutwa kabisa. Ikiwa kufikia wakati huo umefungua akaunti kwa anwani hiyo hiyo ya barua pepe, tunaunganisha usajili na akaunti hiyo badala yake. Unaweza kughairi usajili wako kupitia kiungo kilicho kwenye barua pepe yake ya uthibitisho, au kutuomba tuufute, wakati wowote. Usajili uliounganishwa na akaunti unabaki kwenye historia yako hadi utakapofuta akaunti.</li>
             <li><strong>Mapendekezo ya mazungumzo</strong>, kwa muda wote akaunti yako ipo, ili uweze kuona historia yako. Picha za mazungumzo yaliyoondolewa au yasiyokubaliwa zinafutwa mara moja.</li>
             <li><strong>Kumbukumbu za seva na ripoti za hitilafu</strong>, kwa muda mfupi (kwa kawaida wiki chache hadi miezi mitatu), kisha zinafutwa kiotomatiki.</li>
             <li><strong>Ripoti za Kanuni za Maadili</strong>, kwa muda tu unaohitajika kuzishughulikia na kulinda usalama wa matukio yetu.</li>
