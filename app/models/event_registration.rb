@@ -10,6 +10,7 @@
 class EventRegistration < ApplicationRecord
   include GuestRegistrationCleanup
   include GuestAccountInvite
+  include TicketHolder
 
   STATUSES = %w[registered pending cancelled].freeze
   # Email links keep working until this long after the event ends
@@ -22,6 +23,8 @@ class EventRegistration < ApplicationRecord
 
   # Ticked on the form; stored as consented_at
   attribute :consent, :boolean
+  # Set when a ticket makes the registration: see TicketHolder
+  attr_accessor :with_ticket
 
   normalizes :email, with: ->(email) { email.strip.downcase }
   normalizes :name, with: ->(name) { name.squish }
@@ -34,7 +37,7 @@ class EventRegistration < ApplicationRecord
   validates :email, uniqueness: { scope: :event_id, allow_nil: true }, if: :will_save_change_to_email?
   validates :status, inclusion: { in: STATUSES }
   validates :consent, acceptance: { accept: true }, on: :create
-  validate :event_accepts_registrations, if: :joining?
+  validate :event_accepts_registrations, if: :joining?, unless: :with_ticket
 
   before_validation -> { self.consented_at ||= Time.current if consent }, on: :create
 

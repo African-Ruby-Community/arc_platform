@@ -39,6 +39,7 @@ module GuestRegistrationCleanup
   private
 
   def anonymize!
+    tickets.destroy_all # the ticketing site can tell whose they were
     update!(name: nil, email: nil, locale: nil, future_events_opt_in: false, anonymized_at: Time.current)
   end
 end

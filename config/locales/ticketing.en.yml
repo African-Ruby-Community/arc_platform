@@ -1,0 +1,30 @@
+en:
+  event_attendees:
+    source: "From"
+    sources:
+      website: "This site"
+      ticketing: "Ticket"
+    ticketing_tested: "Connected to the ticketing site: last test received %{time}."
+  ticket_imports:
+    title: "Import tickets: %{event}"
+    heading: "Import tickets"
+    hint: "Only needed if the ticketing site can't send them by itself. On the ticketing site, open the event's attendees and choose Export as CSV."
+    file: "Attendees CSV file"
+    rules: "Only missing tickets are added. Nothing is changed or cancelled, so you can import the same file again. Cancel refunded tickets on the ticketing site."
+    submit: "Import"
+    done:
+      one: "%{count} ticket added."
+      other: "%{count} tickets added."
+  activemodel:
+    errors:
+      models:
+        ticket_import:
+          attributes:
+            base:
+              registration_off: "Turn on registration for this event first."
+              too_late: "It's too long after the event: attendees' details are already being deleted."
+              no_file: "Choose a file."
+              too_large: "The file is too large: at most 1 MB and 2000 tickets."
+              invalid_rows: "Nothing was imported. Lines with a missing name, email or order number: %{lines}."
+              empty: "The file has no tickets."
+              wrong_columns: "This is not the CSV file of the ticketing site. It needs the columns %{columns}."

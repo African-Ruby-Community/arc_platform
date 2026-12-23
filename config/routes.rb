@@ -18,6 +18,8 @@ Rails.application.routes.draw do
     get 'register', to: 'event_registrations#new', as: :register
     post 'register', to: 'event_registrations#create'
     resources :attendees, controller: :event_attendees, only: %i[index]
+    # Organization admins add tickets from the ticketing site's CSV file
+    resource :ticket_import, only: %i[new create]
     # Organization admins email everyone registered
     resources :messages, controller: :event_messages, only: %i[index create]
     # For attendees with an account; organizers add them and announce them once
@@ -28,6 +30,8 @@ Rails.application.routes.draw do
     # Reviewers: /events/:event_id/proposals
     resources :reviews, controller: :proposal_reviews, path: 'proposals', only: %i[index show update]
   end
+  # The ticketing site tells us about tickets sold
+  post 'webhooks/ticketing', to: 'ticketing_webhooks#create', as: :ticketing_webhook
   # Events the signed-in member is registered for
   resources :my_registrations, only: %i[index]
   # View or cancel a registration from the confirmation email (no sign-in)

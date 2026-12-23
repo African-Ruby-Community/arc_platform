@@ -18,6 +18,8 @@
       <p class="text-sm arc-text-faint"><%= t('event_registrations.state.full') %></p>
     <% elsif state == :not_yet_open %>
       <p class="text-sm arc-text-faint"><%= t('event_registrations.state.not_yet_open', date: cfp_deadline(event, :registration_opens_at)) %></p>
+    <% elsif state == :tickets_only %>
+      <p class="text-sm arc-text-faint" id="tickets-only"><%= t('event_registrations.state.tickets_only') %></p>
     <% else %>
       <p class="text-sm arc-text-faint"><%= t('event_registrations.state.closed') %></p>
     <% end %>

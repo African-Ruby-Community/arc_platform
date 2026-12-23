@@ -49,6 +49,10 @@ sw:
             <li>Huhitaji akaunti ili kujiandikisha. Ukijisajili bila akaunti, tunatuma barua pepe moja tu kwa anwani uliyotoa, tukikuomba uithibitishe. Hadi itakapothibitishwa, usajili hauhesabiwi, waratibu hawauoni, na hatutumi kitu kingine chochote. Kama haikuwa wewe, puuza barua pepe hiyo au chagua "Haikuwa mimi", na waratibu hawatauona kamwe.</li>
             <li>Ukiwa umeingia, barua pepe ya akaunti yako tayari imethibitishwa, kwa hiyo unasajiliwa moja kwa moja na tunaunganisha usajili huo na akaunti yako.</li>
           </ul>
+          <h3>Unaponunua tiketi</h3>
+          <ul>
+            <li>Tiketi za matukio ya kulipia huuzwa kwenye tovuti yetu ya tiketi, ticketing.rubycommunity.africa. Inatuma kwa tovuti hii jina na barua pepe ya mwenye tiketi, nambari za tiketi na oda, aina ya tiketi, kama imeghairiwa, na kama aliomba kujulishwa kuhusu matukio yajayo. Tunazitumia kumwongeza kwenye usajili wa tukio, na tunazishughulikia kama usajili mwingine wowote.</li>
+          </ul>
           <h3>Unapotumia tovuti</h3>
           <ul>
             <li><strong>Vidakuzi:</strong> vile tu ambavyo tovuti inahitaji. Vinakuweka ukiwa umeingia, vinakukumbuka ukichagua "Nikumbuke", vinalinda fomu dhidi ya kughushiwa, na vinakumbuka kama ulichagua mandhari angavu au meusi. Hatutumii vidakuzi vya matangazo wala vya takwimu.</li>
@@ -84,6 +88,7 @@ sw:
           <p>Tunatumia watoa huduma wachache wanaoaminika kuendesha tovuti. Wanashughulikia data kwa niaba yetu, kwa madhumuni yaliyoelezwa hapa chini tu. Baadhi yao wako nje ya Afrika, kwa hiyo data yako inaweza kuhifadhiwa au kuchakatwa katika nchi nyingine; tunachagua watoa huduma wanaoilinda.</p>
           <ul>
             <li><strong>DigitalOcean</strong>: kuhifadhi tovuti, hifadhidata yake na faili zinazopakiwa kama picha za wazungumzaji.</li>
+            <li><strong>Tovuti yetu ya tiketi</strong>, ticketing.rubycommunity.africa: kuuza tiketi za matukio ya kulipia. Inatuambia nani ana tiketi; hatuitumii taarifa zako.</li>
             <li><strong>Brevo</strong>: kutuma barua pepe zetu (uthibitisho wa akaunti, taarifa kuhusu mapendekezo, usajili wa matukio).</li>
             <li><strong>Cloudflare</strong>: ulinzi wa Turnstile dhidi ya barua taka kwenye fomu za kuingia, kujisajili na usajili wa matukio, na kuwasilisha baadhi ya aikoni za tovuti.</li>
             <li><strong>GitHub</strong>: "Ingia kwa GitHub", ukiitumia, na picha za wasifu tunazoonyesha kutoka GitHub.</li>

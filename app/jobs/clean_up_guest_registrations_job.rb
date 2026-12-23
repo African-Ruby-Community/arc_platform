@@ -14,5 +14,6 @@ class CleanUpGuestRegistrationsJob < ApplicationJob
       Rails.logger.error("Guest registration #{registration.id} not cleaned up: #{e.class}")
       Sentry.capture_exception(e, extra: { registration_id: registration.id }) if Sentry.initialized?
     end
+    TicketingDelivery.old.delete_all
   end
 end

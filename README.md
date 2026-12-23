@@ -211,6 +211,16 @@ systemctl --user status arc-platform-jobs
 
 If Passenger gets environment variables from the Nginx config, the service needs them too: add them with `systemctl --user edit arc-platform-jobs`. Later deploys restart the service.
 
+## Tickets from the ticketing site
+
+Tickets for paid events are sold on [ticketing.rubycommunity.africa](https://github.com/NewtonMutugi/arc-ticketing-system), which tells this site about them at `POST /webhooks/ticketing`. The format is a contract between the two sites: see [#234](https://github.com/African-Ruby-Community/arc_platform/issues/234) before changing it.
+
+- **Secret:** both sites need the same `ARC_TICKETING_WEBHOOK_SECRET` in their environment. Make one with `openssl rand -hex 32` and share it privately, never in an issue, a chat or a commit. Without it, the webhook replies `503`.
+- **Changing the secret** (once a year, when someone who knew it leaves, or if it may have leaked): here, set the new one and move the old one to `ARC_TICKETING_WEBHOOK_SECRET_PREVIOUS`. Then change it on the ticketing site, and remove the previous one here. If it leaked, don't keep the previous one.
+- **Each event:** turn on its registration here, and enter its slug (the last part of its address) on the ticketing site. If the event is marked as paid, only tickets are accepted: the free form isn't offered.
+- **Background jobs** must be running (above).
+- **If a ticket is missing:** search the log for `Ticketing webhook` and the delivery's id. Organization admins can also import the ticketing site's CSV file from the event's registrations page.
+
 ## Troubleshooting
 ### Clearing Asset & Style Caches
 

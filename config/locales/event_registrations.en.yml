@@ -12,6 +12,7 @@ en:
       not_yet_open: "Registration opens %{date}."
       closed: "Registration for this event is closed."
       "off": "This event doesn't take registrations here."
+      tickets_only: "This is a paid event: get your ticket and you'll be registered with it."
     form:
       name: "Name"
       email: "Email"
@@ -96,7 +97,7 @@ en:
   events:
     form:
       registration_section: "Registration"
-      registration_hint: "Let people register on this site. No account needed: they give a name and email, and get a confirmation email. For paid events, keep using the ticketing site."
+      registration_hint: "Let people register on this site. No account needed: they give a name and email, and get a confirmation email. For paid events there's no form: tickets sold on the ticketing site are added here."
       registration_enabled: "Take registrations on this site"
       registration_opens_at: "Opens (optional)"
       registration_closes_at: "Closes (optional)"

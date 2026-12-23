@@ -12,6 +12,7 @@ fr:
       not_yet_open: "Les inscriptions ouvrent le %{date}."
       closed: "Les inscriptions pour cet événement sont closes."
       "off": "Cet événement ne prend pas d'inscriptions ici."
+      tickets_only: "Cet événement est payant : prenez votre billet et vous serez inscrit avec."
     form:
       name: "Nom"
       email: "E-mail"
@@ -96,7 +97,7 @@ fr:
   events:
     form:
       registration_section: "Inscription"
-      registration_hint: "Permettez aux gens de s'inscrire sur ce site. Aucun compte nécessaire : ils donnent un nom et un e-mail et reçoivent un e-mail de confirmation. Pour les événements payants, continuez à utiliser le site de billetterie."
+      registration_hint: "Permettez aux gens de s'inscrire sur ce site. Aucun compte nécessaire : ils donnent un nom et un e-mail et reçoivent un e-mail de confirmation. Pour les événements payants, il n'y a pas de formulaire : les billets vendus sur le site de billetterie sont ajoutés ici."
       registration_enabled: "Prendre les inscriptions sur ce site"
       registration_opens_at: "Ouverture (facultatif)"
       registration_closes_at: "Clôture (facultatif)"
