@@ -2,6 +2,7 @@
 
 class Event < ApplicationRecord
   include EventRegistrationSettings
+  include EventMaterialsSharing
 
   EVENT_TYPES = %w[meetup conference workshop].freeze
   # draft: only its organizers see it; published: public; archived: hidden

@@ -1,0 +1,8 @@
+<% content_for :title, t('event_materials.edit') %>
+<% content_for :robots, 'noindex, nofollow' %>
+
+<div class="max-w-3xl mx-auto px-4 py-12 sm:px-6">
+  <%= link_to t('event_materials.back'), event_materials_path(@event), class: 'text-sm text-red-600 hover:underline' %>
+  <h1 class="text-3xl font-extrabold arc-text-base mt-3 mb-6"><%= t('event_materials.edit') %></h1>
+  <div class="arc-card p-6 !transform-none"><%= render 'form', material: @material, url: event_material_path(@event, @material) %></div>
+</div>

@@ -21,9 +21,18 @@ class EventRegistrationMailer < ApplicationMailer
     mail(to: @registration.email, subject: t('event_registration_mailer.confirmation.subject', event: @event.title))
   end
 
-  # Sent once, after the event, to people without an account
+  # Sent once per event, to registered attendees with an account
+  def materials_available
+    set_registration
+    @materials_url = event_materials_url(@event)
+    mail(to: @registration.contact_email, subject: t('event_registration_mailer.materials_available.subject', event: @event.title))
+  end
+
+  # Sent once, to people without an account: after the event, or when its
+  # materials are shared
   def account_invite
     set_registration
+    @materials = @event.materials.exists?
     @sign_up_url = new_user_registration_url(invite_token: @registration.generate_token_for(:account_invite), locale: I18n.locale)
     @weeks = EventRegistration::GUEST_DETAILS_KEPT_FOR.in_weeks.to_i
     mail(to: @registration.email, subject: t('event_registration_mailer.account_invite.subject', event: @event.title))

@@ -1,6 +1,9 @@
 <p><%= t('event_registration_mailer.confirmation.greeting', name: @registration.name) %></p>
 
 <p><%= t('event_registration_mailer.account_invite.body', event: @event.title) %></p>
+<% if @materials %>
+<p><%= t('event_registration_mailer.account_invite.materials') %></p>
+<% end %>
 
 <p style="margin: 24px 0;">
   <%= link_to t('event_registration_mailer.account_invite.button'), @sign_up_url,

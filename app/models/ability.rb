@@ -44,6 +44,7 @@ class Ability
     can :read, User, id: user.id
 
     talk_proposal_abilities(user)
+    attendee_abilities(user)
 
     if user.organization_admin?
       can :manage, :all # Organization admin can manage everything, chapter admins (:manage_admins) included
@@ -56,13 +57,21 @@ class Ability
     return if administered_chapter_ids.empty?
 
     # International conferences are run by organization admins only
-    can %i[create read update destroy], Event, chapter_id: administered_chapter_ids, international: false
+    can %i[create read update destroy read_materials], Event, chapter_id: administered_chapter_ids, international: false
     # Their chapter's team page: they mark organizers. Only organization admins
     # make chapter admins (:manage_admins).
     can :manage_team, Chapter, id: administered_chapter_ids
   end
 
   private
+
+  # Event materials: attendees whose registration is linked to their account.
+  # They keep them once the event is archived.
+  def attendee_abilities(user)
+    can :read_materials, Event do |event|
+      event.status != 'draft' && event.registrations.active.exists?(user_id: user.id)
+    end
+  end
 
   # Any signed-in user can submit to an open CFP, no chapter needed. Speakers see
   # only their own proposals. They edit while still submitted and the CFP is

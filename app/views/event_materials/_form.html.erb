@@ -1,0 +1,20 @@
+<%= form_with model: material, url: url, class: 'space-y-3', id: 'material-form' do |form| %>
+  <% if material.errors.any? %>
+    <ul class="alert alert-error list-disc list-inside" id="material-errors">
+      <% material.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+    </ul>
+  <% end %>
+  <div>
+    <%= form.label :title, t('event_materials.form.title'), class: 'label' %>
+    <%= form.text_field :title, required: true, maxlength: 120, class: 'input input-bordered w-full', placeholder: t('event_materials.form.title_placeholder') %>
+  </div>
+  <div>
+    <%= form.label :url, t('event_materials.form.url'), class: 'label' %>
+    <%= form.url_field :url, class: 'input input-bordered w-full', placeholder: 'https://' %>
+  </div>
+  <div>
+    <%= form.label :notes, t('event_materials.form.notes'), class: 'label' %>
+    <%= form.text_area :notes, rows: 4, maxlength: 5000, class: 'textarea textarea-bordered w-full', placeholder: t('event_materials.form.notes_placeholder') %>
+  </div>
+  <%= form.submit material.persisted? ? t('event_materials.form.save') : t('event_materials.form.add'), class: 'btn btn-primary btn-sm' %>
+<% end %>

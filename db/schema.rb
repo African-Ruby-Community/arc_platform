@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_110000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -74,6 +74,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_110000) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "event_materials", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.bigint "event_id", null: false
+    t.text "notes"
+    t.string "title", null: false
+    t.datetime "updated_at", null: false
+    t.string "url"
+    t.index ["event_id"], name: "index_event_materials_on_event_id"
+  end
+
   create_table "event_registrations", force: :cascade do |t|
     t.datetime "account_invited_at"
     t.datetime "anonymized_at"
@@ -85,6 +95,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_110000) do
     t.bigint "event_id", null: false
     t.boolean "future_events_opt_in", default: false, null: false
     t.string "locale"
+    t.datetime "materials_announced_at"
     t.string "name"
     t.string "status", default: "pending", null: false
     t.datetime "updated_at", null: false
@@ -109,6 +120,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_110000) do
     t.decimal "latitude", precision: 10, scale: 8
     t.string "location_name"
     t.decimal "longitude", precision: 11, scale: 8
+    t.datetime "materials_announced_at"
     t.string "payment_status", default: "free"
     t.integer "price_cents", default: 0
     t.integer "registration_capacity"
@@ -628,6 +640,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_110000) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "event_materials", "events", on_delete: :cascade
   add_foreign_key "event_registrations", "events"
   add_foreign_key "event_registrations", "users"
   add_foreign_key "events", "chapters"
