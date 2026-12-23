@@ -1,0 +1,41 @@
+en:
+  event_messages:
+    title: "Messages to attendees: %{event}"
+    heading: "Message attendees"
+    hint: "For practical information only, such as a venue change or what to bring. It goes to everyone registered, with or without an account. At most %{max} messages per event."
+    subject: "Subject"
+    subject_placeholder: "E.g. New venue"
+    body: "Message"
+    body_placeholder: "E.g. We've moved to the second floor. Doors open at 5:30 pm."
+    language: "Attendees get the text exactly as you write it: it isn't translated."
+    confirm:
+      one: "Email %{count} attendee? This can't be undone."
+      other: "Email %{count} attendees? This can't be undone."
+    send:
+      one: "Send to %{count} attendee"
+      other: "Send to %{count} attendees"
+    sent: "Your message is on its way to the attendees."
+    previous: "Messages sent"
+    recipients:
+      one: "%{count} attendee"
+      other: "%{count} attendees"
+    queued: "being sent"
+  event_registration_mailer:
+    organizer_message:
+      subject: "%{event}: %{subject}"
+      intro: "The organizers of %{event} have a message for you:"
+      why: "You're getting this because you're registered for this event."
+  activerecord:
+    attributes:
+      event_message:
+        subject: "Subject"
+        body: "Message"
+    errors:
+      models:
+        event_message:
+          attributes:
+            base:
+              not_published: "Publish the event before messaging its attendees."
+              event_over: "This event is over: attendees can't be messaged any more."
+              limit_reached: "The most messages allowed for this event have been sent."
+              nobody_registered: "Nobody is registered yet."

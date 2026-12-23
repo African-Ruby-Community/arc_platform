@@ -20,6 +20,8 @@ Rails.application.routes.draw do
     get 'register', to: 'event_registrations#new', as: :register
     post 'register', to: 'event_registrations#create'
     resources :attendees, controller: :event_attendees, only: %i[index]
+    # Organization admins email everyone registered
+    resources :messages, controller: :event_messages, only: %i[index create]
     # For attendees with an account; organizers add them and announce them once
     resources :materials, controller: :event_materials, only: %i[index create edit update destroy] do
       post :announce, on: :collection

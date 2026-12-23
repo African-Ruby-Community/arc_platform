@@ -25,6 +25,7 @@ class Event < ApplicationRecord
   has_many :speakers, dependent: :destroy
   has_many :ticket_tiers, -> { order(:position, :price_cents) }, dependent: :destroy, inverse_of: :event
   has_many :talk_proposals, dependent: :destroy
+  has_many :messages, -> { order(created_at: :desc) }, class_name: 'EventMessage', dependent: :destroy, inverse_of: :event
   has_one_attached :image
 
   accepts_nested_attributes_for :speakers, allow_destroy: true, reject_if: :all_blank

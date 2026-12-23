@@ -1,0 +1,56 @@
+<% content_for :title, t('event_messages.title', event: @event.title) %>
+<% content_for :robots, 'noindex, nofollow' %>
+<% blocked = EventMessage.blocked_reason(@event) %>
+
+<div class="max-w-3xl mx-auto px-4 py-12 sm:px-6 space-y-6">
+  <div>
+    <%= link_to event_attendees_path(@event), class: 'text-sm text-red-600 hover:underline' do %>
+      <i class="fa-solid fa-arrow-left text-xs"></i> <%= t('event_attendees.title', event: @event.title) %>
+    <% end %>
+    <h1 class="text-3xl font-extrabold arc-text-base mt-3"><%= t('event_messages.heading') %></h1>
+    <p class="text-sm arc-text-faint mt-1"><%= t('event_messages.hint', max: EventMessage::MAX_PER_EVENT) %></p>
+  </div>
+
+  <% if blocked %>
+    <p class="arc-card p-5 arc-text-base !transform-none" id="message-blocked"><%= t("activerecord.errors.models.event_message.attributes.base.#{blocked}") %></p>
+  <% else %>
+    <section class="arc-card p-6 !transform-none">
+      <%= form_with model: @message, url: event_messages_path(@event), class: 'space-y-3', id: 'message-form',
+                    data: { turbo_confirm: t('event_messages.confirm', count: @event.registered_count) } do |form| %>
+        <% if @message.errors.any? %>
+          <ul class="alert alert-error list-disc list-inside" id="message-errors">
+            <% @message.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+          </ul>
+        <% end %>
+        <div>
+          <%= form.label :subject, t('event_messages.subject'), class: 'label' %>
+          <%= form.text_field :subject, required: true, maxlength: 120, class: 'input input-bordered w-full', placeholder: t('event_messages.subject_placeholder') %>
+        </div>
+        <div>
+          <%= form.label :body, t('event_messages.body'), class: 'label' %>
+          <%= form.text_area :body, required: true, rows: 7, maxlength: 2000, class: 'textarea textarea-bordered w-full', placeholder: t('event_messages.body_placeholder') %>
+        </div>
+        <p class="text-xs arc-text-faint"><%= t('event_messages.language') %></p>
+        <%= form.submit t('event_messages.send', count: @event.registered_count), class: 'btn btn-primary btn-sm' %>
+      <% end %>
+    </section>
+  <% end %>
+
+  <% if @event.messages.exists? %>
+    <section>
+      <h2 class="font-bold text-lg arc-text-base mb-3"><%= t('event_messages.previous') %></h2>
+      <ul class="space-y-4" id="messages">
+        <% @event.messages.includes(:sender).each do |message| %>
+          <li class="arc-card p-5 !transform-none" id="<%= dom_id(message) %>">
+            <h3 class="font-bold arc-text-base break-words"><%= message.subject %></h3>
+            <p class="text-xs arc-text-faint">
+              <%= l(message.created_at.in_time_zone(@event.time_zone), format: :short) %><% if message.sender %> · <%= message.sender.name %><% end %>
+              · <%= message.queued_at ? t('event_messages.recipients', count: message.recipients_count) : t('event_messages.queued') %>
+            </p>
+            <div class="text-sm arc-text-muted mt-2 space-y-2 break-words"><%= simple_format(h(message.body)) %></div>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+</div>
