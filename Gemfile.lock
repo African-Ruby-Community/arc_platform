@@ -197,6 +197,7 @@ GEM
       logger
     faraday-net_http (3.4.4)
       net-http (~> 0.5)
+    ffi (1.17.4)
     ffi (1.17.4-x86_64-linux-gnu)
     fugit (1.13.0)
       et-orbi (~> 1.4)
@@ -248,6 +249,7 @@ GEM
     matrix (0.4.3)
     mini_magick (4.13.2)
     mini_mime (1.1.5)
+    mini_portile2 (2.8.9)
     minitest (6.0.6)
       drb (~> 2.0)
       prism (~> 1.5)
@@ -282,6 +284,9 @@ GEM
       logger
       openssl (>= 3.2.0)
     nio4r (2.7.5)
+    nokogiri (1.19.7)
+      mini_portile2 (~> 2.8.2)
+      racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-gnu)
       racc (~> 1.4)
     oauth2 (2.1.0)
@@ -316,6 +321,7 @@ GEM
     parser (3.3.12.0)
       ast (~> 2.4.1)
       racc
+    pg (1.6.3)
     pg (1.6.3-x86_64-linux)
     pp (0.6.4)
       prettyprint
@@ -329,7 +335,7 @@ GEM
     prettyprint (0.2.0)
     prism (1.9.0)
     public_suffix (7.0.5)
-    puma (7.2.4)
+    puma (8.2.0)
       nio4r (~> 2.0)
     raabro (1.5.0)
     racc (1.8.1)
@@ -492,6 +498,7 @@ GEM
     tailwindcss-rails (4.4.0)
       railties (>= 7.0.0)
       tailwindcss-ruby (~> 4.0)
+    tailwindcss-ruby (4.2.1)
     tailwindcss-ruby (4.2.1-x86_64-linux-gnu)
     thor (1.5.0)
     timeout (0.6.1)
@@ -557,7 +564,7 @@ DEPENDENCIES
   pagy (~> 9.4.0)
   pg (~> 1.5)
   premailer-rails (~> 1.12)
-  puma (~> 7.2)
+  puma (~> 8.2)
   rack-attack (>= 6.7)
   rails (~> 8.1.4.1)
   rails_cloudflare_turnstile
