@@ -35,7 +35,7 @@ gem 'rqrcode', '~> 3.1' # and the QR code to set it up
 gem 'pagy', '~> 9.4.0'
 # gem 'kaminari'
 # gem 'kaminari-tailwind'
-gem 'redis', '~> 5.0' # Use Redis adapter to run Action Cable in production
+gem 'redis', '~> 6.1' # Use Redis adapter to run Action Cable in production
 # An ActionMailer adapter to send email using SendGrid's HTTPS Web API (instead of SMTP).
 gem 'rack-attack', '>= 6.7' # Rack middleware for blocking & throttling abusive requests (Rack 3 compatible)
 # gem 'sendgrid-actionmailer', '~> 3.2'
