@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_23_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_23_170000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -597,6 +597,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_140000) do
     t.index ["event_id"], name: "index_ticket_tiers_on_event_id"
   end
 
+  create_table "two_factor_credentials", force: :cascade do |t|
+    t.string "backup_codes", default: [], null: false, array: true
+    t.datetime "blocked_until"
+    t.datetime "created_at", null: false
+    t.datetime "enabled_at"
+    t.integer "failed_attempts", default: 0, null: false
+    t.bigint "last_otp_at"
+    t.string "otp_secret", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_two_factor_credentials_on_user_id", unique: true
+  end
+
   create_table "users", force: :cascade do |t|
     t.text "bio"
     t.datetime "confirmation_sent_at"
@@ -681,6 +694,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_140000) do
   add_foreign_key "talk_proposals", "events"
   add_foreign_key "talk_proposals", "users"
   add_foreign_key "ticket_tiers", "events", on_delete: :cascade
+  add_foreign_key "two_factor_credentials", "users", on_delete: :cascade
   add_foreign_key "users_chapters", "chapters"
   add_foreign_key "users_chapters", "users"
 end

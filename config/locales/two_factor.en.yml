@@ -1,0 +1,52 @@
+en:
+  two_factor:
+    wrong_code: "That code isn't right, or was already used. Try the next one."
+    blocked: "Too many wrong codes. Try again in %{minutes} min."
+    turned_off: "Two-step sign-in is off."
+    sign_out: "Sign out"
+    code: "Code"
+    app_code: "6-digit code"
+    challenge:
+      title: "Two-step sign-in"
+      hint: "Enter the code from your authenticator app, or one of your backup codes."
+      submit: "Continue"
+      lost: "Lost your phone and your backup codes? Ask another organization admin to reset your two-step sign-in."
+      done: "You're signed in. Backup codes left: %{count}."
+    setup:
+      title: "Set up two-step sign-in"
+      mandatory: "Organization admins need two-step sign-in: with your password alone, nobody can get in. It takes about two minutes."
+      why: "With your password alone, nobody can get into your account."
+      app: "Install an authenticator app on your phone, if you don't have one. For example Google Authenticator, 2FAS or Aegis."
+      scan: "In the app, add an account and scan this code."
+      qr: "QR code for your authenticator app"
+      by_hand: "Can't scan it? Type this key instead:"
+      enter: "Enter the 6-digit code the app shows."
+      submit: "Turn on"
+      link: "Set up two-step sign-in"
+    backup:
+      title: "Your backup codes"
+      hint: "Each works once, if you don't have your phone. Save them now, such as in a password manager: we can't show them again."
+      saved: "I've saved them"
+    manage:
+      title: "Two-step sign-in"
+      status: "It's on. Backup codes left: %{count}."
+      new_codes: "Get new backup codes"
+      turn_off: "Turn off"
+      set_up_again: "Set up again, such as on a new phone"
+      link: "Manage two-step sign-in"
+    reset:
+      button: "Reset two-step sign-in"
+      confirm: "Reset two-step sign-in for %{name}? First make sure it's really them asking, for example with a call."
+      done: "Two-step sign-in was reset for %{name}."
+  security_mailer:
+    two_factor_changed:
+      greeting: "Hi %{name},"
+      subject:
+        enabled: "Two-step sign-in is on"
+        disabled: "Two-step sign-in is off"
+        reset: "Your two-step sign-in was reset"
+      body:
+        enabled: "Two-step sign-in was turned on for your Africa Ruby Community account."
+        disabled: "Two-step sign-in was turned off for your Africa Ruby Community account."
+        reset: "An organization admin reset two-step sign-in for your Africa Ruby Community account. You can set it up again when you sign in."
+      not_you: "If this wasn't you, change your password now and write to organisers@rubycommunity.africa."

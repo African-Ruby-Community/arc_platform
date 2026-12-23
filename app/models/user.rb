@@ -46,6 +46,7 @@ class User < ApplicationRecord
          :omniauthable, omniauth_providers: [:github]
   include GithubSignIn
   include GithubProfile
+  include TwoFactorUser
 
   # Associations
   has_many :users_chapters, dependent: :destroy

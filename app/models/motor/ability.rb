@@ -10,6 +10,8 @@ module Motor
       case user.role
       when 'organization_admin'
         can :manage, :all
+        # Their own page (/two_factor) and the reset on members' profiles only
+        cannot :manage, TwoFactorCredential
       end
     end
   end

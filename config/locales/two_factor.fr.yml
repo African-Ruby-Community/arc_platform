@@ -1,0 +1,52 @@
+fr:
+  two_factor:
+    wrong_code: "Ce code n'est pas le bon, ou a déjà été utilisé. Essayez le suivant."
+    blocked: "Trop de codes erronés. Réessayez dans %{minutes} min."
+    turned_off: "La connexion en deux étapes est désactivée."
+    sign_out: "Se déconnecter"
+    code: "Code"
+    app_code: "Code à 6 chiffres"
+    challenge:
+      title: "Connexion en deux étapes"
+      hint: "Saisissez le code de votre application d'authentification, ou l'un de vos codes de secours."
+      submit: "Continuer"
+      lost: "Vous n'avez plus ni votre téléphone ni vos codes de secours ? Demandez à un autre administrateur de l'organisation de réinitialiser votre connexion en deux étapes."
+      done: "Vous êtes connecté. Codes de secours restants : %{count}."
+    setup:
+      title: "Configurer la connexion en deux étapes"
+      mandatory: "Les administrateurs de l'organisation doivent utiliser la connexion en deux étapes : avec votre seul mot de passe, personne ne peut entrer. Cela prend environ deux minutes."
+      why: "Avec votre seul mot de passe, personne ne peut accéder à votre compte."
+      app: "Installez une application d'authentification sur votre téléphone, si vous n'en avez pas. Par exemple Google Authenticator, 2FAS ou Aegis."
+      scan: "Dans l'application, ajoutez un compte et scannez ce code."
+      qr: "Code QR pour votre application d'authentification"
+      by_hand: "Impossible de le scanner ? Saisissez plutôt cette clé :"
+      enter: "Saisissez le code à 6 chiffres affiché par l'application."
+      submit: "Activer"
+      link: "Configurer la connexion en deux étapes"
+    backup:
+      title: "Vos codes de secours"
+      hint: "Chacun fonctionne une fois, si vous n'avez pas votre téléphone. Enregistrez-les maintenant, par exemple dans un gestionnaire de mots de passe : nous ne pourrons plus les afficher."
+      saved: "Je les ai enregistrés"
+    manage:
+      title: "Connexion en deux étapes"
+      status: "Elle est activée. Codes de secours restants : %{count}."
+      new_codes: "Obtenir de nouveaux codes de secours"
+      turn_off: "Désactiver"
+      set_up_again: "Reconfigurer, par exemple sur un nouveau téléphone"
+      link: "Gérer la connexion en deux étapes"
+    reset:
+      button: "Réinitialiser la connexion en deux étapes"
+      confirm: "Réinitialiser la connexion en deux étapes de %{name} ? Assurez-vous d'abord que la demande vient bien de cette personne, par exemple en l'appelant."
+      done: "La connexion en deux étapes de %{name} a été réinitialisée."
+  security_mailer:
+    two_factor_changed:
+      greeting: "Bonjour %{name},"
+      subject:
+        enabled: "La connexion en deux étapes est activée"
+        disabled: "La connexion en deux étapes est désactivée"
+        reset: "Votre connexion en deux étapes a été réinitialisée"
+      body:
+        enabled: "La connexion en deux étapes a été activée pour votre compte Africa Ruby Community."
+        disabled: "La connexion en deux étapes a été désactivée pour votre compte Africa Ruby Community."
+        reset: "Un administrateur de l'organisation a réinitialisé la connexion en deux étapes de votre compte Africa Ruby Community. Vous pourrez la reconfigurer en vous connectant."
+      not_you: "Si ce n'était pas vous, changez votre mot de passe dès maintenant et écrivez à organisers@rubycommunity.africa."

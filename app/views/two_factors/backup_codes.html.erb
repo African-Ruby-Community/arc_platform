@@ -1,0 +1,15 @@
+<% content_for :title, t('two_factor.backup.title') %>
+<% content_for :robots, 'noindex, nofollow' %>
+
+<div class="max-w-xl mx-auto px-4 py-12 sm:px-6 space-y-6">
+  <div>
+    <h1 class="text-3xl font-extrabold arc-text-base"><%= t('two_factor.backup.title') %></h1>
+    <p class="text-sm arc-text-faint mt-1"><%= t('two_factor.backup.hint') %></p>
+  </div>
+  <section class="arc-card p-6 !transform-none">
+    <ul class="grid grid-cols-2 gap-2 font-mono arc-text-base select-all" id="backup-codes">
+      <% @codes.each do |code| %><li><%= code %></li><% end %>
+    </ul>
+  </section>
+  <%= link_to t('two_factor.backup.saved'), @continue_path, class: 'btn btn-primary btn-sm', id: 'backup-codes-saved' %>
+</div>

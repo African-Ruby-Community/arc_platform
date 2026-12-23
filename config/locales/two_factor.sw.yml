@@ -1,0 +1,52 @@
+sw:
+  two_factor:
+    wrong_code: "Msimbo huo si sahihi, au umeshatumika. Jaribu unaofuata."
+    blocked: "Misimbo mingi isiyo sahihi. Jaribu tena baada ya dakika %{minutes}."
+    turned_off: "Kuingia kwa hatua mbili kumezimwa."
+    sign_out: "Toka"
+    code: "Msimbo"
+    app_code: "Msimbo wa tarakimu 6"
+    challenge:
+      title: "Kuingia kwa hatua mbili"
+      hint: "Weka msimbo kutoka kwenye programu yako ya uthibitishaji, au mmoja wa misimbo yako ya akiba."
+      submit: "Endelea"
+      lost: "Umepoteza simu na misimbo yako ya akiba? Mwombe msimamizi mwingine wa shirika aweke upya kuingia kwako kwa hatua mbili."
+      done: "Umeingia. Misimbo ya akiba iliyobaki: %{count}."
+    setup:
+      title: "Weka kuingia kwa hatua mbili"
+      mandatory: "Wasimamizi wa shirika wanahitaji kuingia kwa hatua mbili: kwa nenosiri lako pekee, hakuna anayeweza kuingia. Inachukua takriban dakika mbili."
+      why: "Kwa nenosiri lako pekee, hakuna anayeweza kuingia kwenye akaunti yako."
+      app: "Sakinisha programu ya uthibitishaji kwenye simu yako, kama huna. Kwa mfano Google Authenticator, 2FAS au Aegis."
+      scan: "Kwenye programu, ongeza akaunti na uchanganue msimbo huu."
+      qr: "Msimbo wa QR wa programu yako ya uthibitishaji"
+      by_hand: "Huwezi kuuchanganua? Andika ufunguo huu badala yake:"
+      enter: "Weka msimbo wa tarakimu 6 unaoonyeshwa na programu."
+      submit: "Washa"
+      link: "Weka kuingia kwa hatua mbili"
+    backup:
+      title: "Misimbo yako ya akiba"
+      hint: "Kila mmoja hufanya kazi mara moja, ukiwa huna simu yako. Ihifadhi sasa, kwa mfano kwenye programu ya kuhifadhi manenosiri: hatuwezi kuionyesha tena."
+      saved: "Nimeihifadhi"
+    manage:
+      title: "Kuingia kwa hatua mbili"
+      status: "Kumewashwa. Misimbo ya akiba iliyobaki: %{count}."
+      new_codes: "Pata misimbo mipya ya akiba"
+      turn_off: "Zima"
+      set_up_again: "Weka tena, kwa mfano kwenye simu mpya"
+      link: "Simamia kuingia kwa hatua mbili"
+    reset:
+      button: "Weka upya kuingia kwa hatua mbili"
+      confirm: "Weka upya kuingia kwa hatua mbili kwa %{name}? Kwanza hakikisha ni yeye kweli anayeomba, kwa mfano kwa kumpigia simu."
+      done: "Kuingia kwa hatua mbili kwa %{name} kumewekwa upya."
+  security_mailer:
+    two_factor_changed:
+      greeting: "Habari %{name},"
+      subject:
+        enabled: "Kuingia kwa hatua mbili kumewashwa"
+        disabled: "Kuingia kwa hatua mbili kumezimwa"
+        reset: "Kuingia kwako kwa hatua mbili kumewekwa upya"
+      body:
+        enabled: "Kuingia kwa hatua mbili kumewashwa kwa akaunti yako ya Africa Ruby Community."
+        disabled: "Kuingia kwa hatua mbili kumezimwa kwa akaunti yako ya Africa Ruby Community."
+        reset: "Msimamizi wa shirika ameweka upya kuingia kwa hatua mbili kwa akaunti yako ya Africa Ruby Community. Unaweza kuiweka tena unapoingia."
+      not_you: "Kama haikuwa wewe, badilisha nenosiri lako sasa na uandike kwa organisers@rubycommunity.africa."
