@@ -44,6 +44,19 @@ class EventRegistrationTest < ActiveSupport::TestCase
     assert_equal 1, @event.registered_count
   end
 
+  test "confirming links the registration to the account with the same email, if that account's email is confirmed" do
+    member = create_test_user(email: 'amina@example.com')
+    registration, = EventRegistration.register(@event, attributes)
+    assert_nil registration.user, 'not before the address is confirmed'
+    assert registration.confirm!
+    assert_equal member, registration.reload.user
+
+    create_test_user(email: 'unconfirmed@example.com', phone_number: nil, confirmed_at: nil)
+    registration, = EventRegistration.register(@event, attributes(email: 'unconfirmed@example.com'))
+    assert registration.confirm!
+    assert_nil registration.reload.user
+  end
+
   test "a signed-in member is registered at once: their account's email is already confirmed" do
     user = create_test_user(email: 'member-attendee@example.com')
     registration, outcome = EventRegistration.register(@event, attributes(email: user.email), user: user)

@@ -23,7 +23,10 @@ sw:
       save: "Hifadhi"
     announce:
       heading: "Wajulishe wahudhuriaji"
-      hint: "Hutuma barua pepe moja kwa kila aliyesajiliwa. Wasio na akaunti hupokea mwaliko wao wa kufungua akaunti badala yake. Unaweza kufanya hivi mara moja tu kwa kila tukio, kwa hiyo ongeza kila kitu kwanza."
+      hint: "Hutuma barua pepe moja kwa kila mhudhuriaji aliyesajiliwa mwenye akaunti. Wasio na akaunti hupokea mwaliko wa kufungua akaunti badala yake, isipokuwa kama walishaupokea: tunautuma mara moja tu. Unaweza kufanya hivi mara moja tu kwa kila tukio, kwa hiyo ongeza kila kitu kwanza."
+      not_told:
+        one: "Mhudhuriaji 1 asiye na akaunti alishapokea mwaliko wake, kwa hiyo hatutamtumia barua pepe."
+        other: "Wahudhuriaji %{count} wasio na akaunti walishapokea mwaliko wao, kwa hiyo hatutawatumia barua pepe."
       button: "Watumie barua pepe wahudhuriaji"
       not_yet: "Ongeza kitu kwanza, na uchapishe tukio kama bado ni rasimu."
       done: "Wahudhuriaji walitumiwa barua pepe tarehe %{date}. Utakachoongeza sasa bado kitaonekana kwao kwenye ukurasa huu."

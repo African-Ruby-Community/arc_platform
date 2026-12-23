@@ -13,6 +13,11 @@ module EventMaterialsSharing
     status == 'published' && materials_announced_at.nil? && materials.exists?
   end
 
+  # Guests who already had their one invite, so announcing won't email them
+  def guests_not_told_about_materials
+    registrations.active.guests.already_invited.where.not(email: User.where.not(confirmed_at: nil).select(:email))
+  end
+
   # Once per event. False if it was already done, or there's nothing to share.
   def announce_materials!
     with_lock do

@@ -670,7 +670,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_23_160000) do
     t.index ["chapter_id"], name: "index_users_chapters_organizers", where: "organizer"
     t.index ["user_id", "chapter_id"], name: "index_users_chapters_on_user_id_and_chapter_id", unique: true
     t.index ["user_id", "role"], name: "index_users_chapters_on_user_id_and_role"
-    t.index ["user_id"], name: "index_users_chapters_on_user_id"
     t.index ["user_id"], name: "index_users_chapters_one_main_per_user", unique: true, where: "main_chapter"
   end
 

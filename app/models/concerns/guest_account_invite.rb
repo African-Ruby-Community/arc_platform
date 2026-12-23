@@ -15,6 +15,8 @@ module GuestAccountInvite
     before_create -> { self.locale ||= I18n.locale }
 
     scope :guests, -> { with_details.where(user_id: nil).where.not(confirmed_at: nil) }
+    # Including after another event: see #invite_to_create_account!
+    scope :already_invited, -> { with_details.where(email: unscoped.with_details.where.not(account_invited_at: nil).select(:email)) }
     scope :due_for_invite, lambda {
       guests.active.where(account_invited_at: nil)
             .joins(:event).where(events: { end_datetime: ..INVITED_AFTER_EVENT.ago })
@@ -50,7 +52,12 @@ module GuestAccountInvite
   private
 
   def link_to_existing_account
-    owner = User.where.not(confirmed_at: nil).find_by(email:)
+    owner = existing_account
     owner && update!(user: owner)
+  end
+
+  # Only once the account's email is confirmed, so it's really theirs
+  def existing_account
+    User.where.not(confirmed_at: nil).find_by(email:)
   end
 end

@@ -23,7 +23,10 @@ fr:
       save: "Enregistrer"
     announce:
       heading: "Prévenir les participants"
-      hint: "Envoie un seul e-mail à toutes les personnes inscrites. Celles qui n'ont pas de compte reçoivent à la place leur invitation à en créer un. C'est possible une seule fois par événement : ajoutez d'abord tous les supports."
+      hint: "Envoie un seul e-mail à chaque participant inscrit qui a un compte. Les autres reçoivent à la place leur invitation à en créer un, sauf s'ils l'ont déjà reçue : nous ne l'envoyons qu'une fois. C'est possible une seule fois par événement : ajoutez d'abord tous les supports."
+      not_told:
+        one: "1 participant sans compte a déjà reçu son invitation : nous ne lui écrirons pas."
+        other: "%{count} participants sans compte ont déjà reçu leur invitation : nous ne leur écrirons pas."
       button: "Écrire aux participants"
       not_yet: "Ajoutez d'abord un support, et publiez l'événement s'il est encore en brouillon."
       done: "Les participants ont été prévenus le %{date}. Ce que vous ajoutez maintenant apparaît aussi pour eux sur cette page."
