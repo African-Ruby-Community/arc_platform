@@ -1,5 +1,10 @@
 name: Arc Platform CI Workflow
 on: [push, pull_request]
+
+# The jobs only read the code
+permissions:
+  contents: read
+
 jobs:
   linters:
     name: RuboCop Linter
@@ -13,6 +18,25 @@ jobs:
           bundler-cache: true
 
       - run: bundle exec rubocop
+
+  security:
+    name: Security Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Setup Ruby 3.4.13
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4.13' # Not needed with a .ruby-version file
+          bundler-cache: true
+
+      # Warnings of at least medium confidence fail the build
+      - name: Look for insecure code
+        run: bundle exec brakeman --no-pager --quiet --confidence-level 2
+      # Runs even if the step above fails, so both are reported
+      - name: Look for gems with known vulnerabilities
+        if: always()
+        run: bundle exec bundler-audit check --update
 
   test:
     name: Rails Test

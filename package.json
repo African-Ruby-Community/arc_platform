@@ -9,6 +9,9 @@
     "daisyui": "^5.5.19",
     "esbuild": "^0.28.1"
   },
+  "resolutions": {
+    "postcss-selector-parser": "^6.1.5"
+  },
   "scripts": {
     "build": "esbuild app/javascript/*.* --bundle --sourcemap --outdir=app/assets/builds",
     "build:css": "bundle exec rails tailwindcss:build",

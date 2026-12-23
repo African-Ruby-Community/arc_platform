@@ -17,11 +17,12 @@ gem 'omniauth'
 gem 'omniauth-github'
 gem 'omniauth-rails_csrf_protection'
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem 'image_processing', '~> 1.2'
+gem 'image_processing', '~> 2.3'
 gem 'invisible_captcha' # Spam protection solution [https://github.com/markets/invisible_captcha]
 gem 'jbuilder' # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem 'jsbundling-rails' # Bundle and transpile JavaScript [https://github.com/rails/jsbundling-rails]
 gem 'mini_magick', '~> 4.12'
+gem 'ruby-vips', '~> 2.3' # what makes the variants: image_processing 2 no longer brings it in
 # Motor Admin allows you to deploy a no-code admin panel for your application in less than a minute
 gem 'motor-admin', '>= 0.4.30'
 gem 'pg', '~> 1.5' # Use postgresql as the database for Active Record
@@ -59,6 +60,8 @@ gem 'sentry-ruby'
 # gem "sassc-rails" # Use Sass to process CSS
 
 group :development, :test do
+  gem 'brakeman', require: false # Static security checks, run in CI
+  gem 'bundler-audit', require: false # Known vulnerabilities in gems, run in CI
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem 'debug', '~> 1.10.0', platforms: %i[mri windows]
   gem 'rubocop', '~> 1.79.2', require: false
