@@ -5,9 +5,9 @@
     "@hotwired/stimulus": "^3.2.2",
     "@hotwired/turbo-rails": "^8.0.23",
     "@rails/activestorage": "8.1.401",
-    "@tailwindcss/typography": "^0.5.19",
-    "daisyui": "^5.5.19",
-    "esbuild": "^0.28.1"
+    "@tailwindcss/typography": "^0.5.20",
+    "daisyui": "^5.8.3",
+    "esbuild": "^0.28.2"
   },
   "resolutions": {
     "postcss-selector-parser": "^6.1.5"
