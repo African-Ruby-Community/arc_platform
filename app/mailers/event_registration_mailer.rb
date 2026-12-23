@@ -21,6 +21,14 @@ class EventRegistrationMailer < ApplicationMailer
     mail(to: @registration.email, subject: t('event_registration_mailer.confirmation.subject', event: @event.title))
   end
 
+  # Sent once, after the event, to people without an account
+  def account_invite
+    set_registration
+    @sign_up_url = new_user_registration_url(invite_token: @registration.generate_token_for(:account_invite), locale: I18n.locale)
+    @weeks = EventRegistration::GUEST_DETAILS_KEPT_FOR.in_weeks.to_i
+    mail(to: @registration.email, subject: t('event_registration_mailer.account_invite.subject', event: @event.title))
+  end
+
   private
 
   def set_registration

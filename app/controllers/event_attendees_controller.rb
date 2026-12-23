@@ -14,13 +14,10 @@ class EventAttendeesController < ApplicationController
   def index
     # Registrations never confirmed by the owner of the address aren't shown,
     # nor counted except as waiting: the details may have been typed by someone else
-    @registrations = @event.registrations.visible_to_organizers.includes(:user)
+    @registrations = @event.registrations.visible_to_organizers.with_details.includes(:user)
                            .in_order_of(:status, EventRegistration::STATUSES).order(:created_at)
     respond_to do |format|
-      format.html do
-        @counts = @event.registrations.visible_to_organizers.group(:status).count
-                        .merge('pending' => @event.registrations.pending.count)
-      end
+      format.html { set_counts }
       format.csv do
         send_data attendees_csv, type: 'text/csv; charset=utf-8',
                                  filename: "#{@event.slug}-attendees-#{Date.current.iso8601}.csv"
@@ -32,6 +29,13 @@ class EventAttendeesController < ApplicationController
 
   def set_event
     @event = Event.find_by!(slug: params[:event_id])
+  end
+
+  # Guests whose details were deleted after the event still count
+  def set_counts
+    @counts = @event.registrations.visible_to_organizers.group(:status).count
+                    .merge('pending' => @event.registrations.pending.count)
+    @anonymized_count = @event.registrations.anonymized.count
   end
 
   def attendees_csv

@@ -57,8 +57,20 @@ namespace :deploy do
     end
   end
 
+  desc 'Restart the background jobs service, so it runs the new code'
+  task :restart_jobs do
+    on roles(:app) do
+      if test('systemctl --user is-enabled --quiet arc-platform-jobs')
+        execute :systemctl, '--user', :restart, 'arc-platform-jobs'
+      else
+        warn 'arc-platform-jobs is not set up: background jobs are not running. See "Background jobs" in the README.'
+      end
+    end
+  end
+
   after :finishing, 'deploy:cleanup'
   after :finishing, 'deploy:restart'
+  after :finishing, 'deploy:restart_jobs'
 end
 
 namespace :sentry do

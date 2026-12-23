@@ -122,6 +122,33 @@ module Users
       assert_nil user.github_username
     end
 
+    # --- Invited after an event ---
+
+    def test_invited_guest_signs_up_and_gets_their_registration_once_confirmed
+      event = events(:published_upcoming)
+      event.update!(registration_enabled: true)
+      registration, = EventRegistration.register(event, { name: 'Amina Wanjiru', email: 'amina@example.com', consent: true })
+      registration.confirm!
+
+      get new_user_registration_path(invite_token: registration.generate_token_for(:account_invite))
+      assert_select 'input[name=?][value=?]', 'user[email]', 'amina@example.com'
+      assert_select 'input[name=?][value=?]', 'user[name]', 'Amina Wanjiru'
+
+      sign_up(@user_params.merge(email: 'amina@example.com', name: 'Amina Wanjiru'))
+      user = User.find_by!(email: 'amina@example.com')
+      assert_nil registration.reload.user, 'typing an email proves nothing until it is confirmed'
+
+      user.confirm
+      assert_equal user, registration.reload.user
+    end
+
+    def test_an_invalid_invite_shows_the_empty_form
+      get new_user_registration_path(invite_token: 'forged')
+
+      assert_response :success
+      assert_select 'input[name=?][value]', 'user[name]', count: 0
+    end
+
     # --- GitHub with a private email ---
 
     def test_github_user_with_private_email_can_finish_signing_up

@@ -2,7 +2,8 @@
 <% content_for(:description, t('privacy.page_description')) %>
 <%# Section text lives in config/locales/privacy.*.yml; these links are filled into it %>
 <% links = { email: mail_to('organisers@rubycommunity.africa'),
-             code_of_conduct: link_to(t('privacy.code_of_conduct'), landing_code_of_conduct_path) } %>
+             code_of_conduct: link_to(t('privacy.code_of_conduct'), landing_code_of_conduct_path),
+             guest_weeks: EventRegistration::GUEST_DETAILS_KEPT_FOR.in_weeks.to_i } %>
 <% sections = %w[who_we_are what_we_collect why who_sees_it services events how_long your_rights children security changes contact] %>
 
 <%# ── HERO ── %>

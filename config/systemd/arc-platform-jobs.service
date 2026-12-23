@@ -1,0 +1,15 @@
+# Runs background and scheduled jobs (Solid Queue) in production, as a systemd
+# user service. Setup: "Background jobs" in the README.
+[Unit]
+Description=ARC platform background jobs (Solid Queue)
+
+[Service]
+WorkingDirectory=/var/www/arc_platform/current
+Environment=RAILS_ENV=production
+ExecStart=%h/.asdf/shims/bundle exec bin/jobs
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target
