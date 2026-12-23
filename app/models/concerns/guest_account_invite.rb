@@ -50,7 +50,12 @@ module GuestAccountInvite
   private
 
   def link_to_existing_account
-    owner = User.where.not(confirmed_at: nil).find_by(email:)
+    owner = existing_account
     owner && update!(user: owner)
+  end
+
+  # Only once the account's email is confirmed, so it's really theirs
+  def existing_account
+    User.where.not(confirmed_at: nil).find_by(email:)
   end
 end
