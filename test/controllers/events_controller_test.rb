@@ -200,7 +200,7 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     other_user = User.create!(
       email: 'other@example.com',
       name: 'Other User',
-      password: 'password',
+      password: 'password-1234',
       confirmed_at: Time.current
     )
     sign_in other_user
@@ -234,7 +234,7 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     other_user = User.create!(
       email: 'other2@example.com',
       name: 'Other User 2',
-      password: 'password',
+      password: 'password-1234',
       confirmed_at: Time.current
     )
     sign_in other_user
@@ -276,7 +276,7 @@ class EventsControllerTest < ActionDispatch::IntegrationTest
     other_user = User.create!(
       email: 'other3@example.com',
       name: 'Other User 3',
-      password: 'password',
+      password: 'password-1234',
       confirmed_at: Time.current
     )
     sign_in other_user

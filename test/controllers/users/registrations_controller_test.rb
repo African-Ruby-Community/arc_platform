@@ -9,8 +9,8 @@ module Users
       @user_params = {
         email: 'test@example.com',
         name: 'Test User',
-        password: 'password123',
-        password_confirmation: 'password123'
+        password: 'password-1234',
+        password_confirmation: 'password-1234'
       }
       GithubAccountVerifier.stubs(:exists?).returns(true)
       OmniAuth.config.test_mode = true
@@ -169,14 +169,14 @@ module Users
 
       assert_difference('User.count', 1) do
         sign_up({ email: 'private@example.com', name: 'Private Person',
-                  password: 'password123', password_confirmation: 'password123' }, chapter_id: '')
+                  password: 'password-1234', password_confirmation: 'password-1234' }, chapter_id: '')
       end
 
       user = User.find_by!(email: 'private@example.com')
       assert_equal 'private-person', user.github_username
       assert_equal %w[github 42], [user.provider, user.uid]
       assert_not user.generated_password?
-      assert user.valid_password?('password123')
+      assert user.valid_password?('password-1234')
       assert_not user.confirmed?, 'a typed email still needs confirmation'
       assert_nil session['devise.github_data']
     end
@@ -184,7 +184,7 @@ module Users
     def test_github_user_with_private_email_signs_in_with_github_next_time
       github_callback(email: nil, name: 'Private Person', nickname: 'private-person')
       sign_up({ email: 'private@example.com', name: 'Private Person',
-                password: 'password123', password_confirmation: 'password123' })
+                password: 'password-1234', password_confirmation: 'password-1234' })
       User.find_by!(email: 'private@example.com').confirm
       delete destroy_user_session_path
 
@@ -199,7 +199,7 @@ module Users
     def test_github_sign_in_does_not_confirm_a_typed_email
       github_callback(email: nil, name: 'Private Person', nickname: 'private-person')
       sign_up({ email: 'private@example.com', name: 'Private Person',
-                password: 'password123', password_confirmation: 'password123' })
+                password: 'password-1234', password_confirmation: 'password-1234' })
 
       github_callback(email: nil, name: 'Private Person', nickname: 'private-person')
       assert_not User.find_by!(email: 'private@example.com').confirmed?

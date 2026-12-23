@@ -44,6 +44,9 @@ class Event < ApplicationRecord
   validates :slug, presence: true, uniqueness: true
   validates :chapter, presence: { message: :required }, unless: :international? # "must exist", as belongs_to
   validates :ticket_url, format: { with: %r{\Ahttps?://\S+\z}, allow_blank: true }
+  include ValidatesImage
+
+  validates_image :image
   validate :international_only_for_conferences
   validate :time_zone_is_known
   validate :end_datetime_after_start_datetime

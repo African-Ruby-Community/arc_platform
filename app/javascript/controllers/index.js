@@ -27,3 +27,9 @@ application.register("local-time", LocalTimeController)
 
 import PhotoUploadController from "./photo_upload_controller.js"
 application.register("photo-upload", PhotoUploadController)
+
+import SpeakerFieldsController from "./speaker_fields_controller.js"
+application.register("speaker-fields", SpeakerFieldsController)
+
+import EventMapController from "./event_map_controller.js"
+application.register("event-map", EventMapController)

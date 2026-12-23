@@ -4,6 +4,8 @@ Rails.application.routes.draw do
   authenticate :user do
     mount Motor::Admin => '/admin'
   end
+  # Content security policy reports from browsers
+  resources :csp_reports, only: %i[create]
   resources :projects, only: %i[index show]
   resources :chapters, only: %i[index show] do
     # The chapter's team: organizers and admins, chosen from its members

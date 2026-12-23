@@ -94,7 +94,7 @@
             <div class="border-2 border-dashed border-gray-200 rounded-xl p-6 text-center hover:border-ruby-300 transition-colors cursor-pointer">
               <i class="fa-regular fa-image text-gray-300 text-3xl mb-2"></i>
               <p class="text-gray-400 text-xs mb-3">PNG, JPG, SVG up to 5MB</p>
-              <%= f.file_field :logo, class: "text-sm text-gray-500 file:mr-3 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-ruby-50 file:text-ruby-600 hover:file:bg-ruby-100 transition-all" %>
+              <%= f.file_field :logo, accept: ValidatesImage::IMAGE_CONTENT_TYPES.join(','), class: "text-sm text-gray-500 file:mr-3 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-ruby-50 file:text-ruby-600 hover:file:bg-ruby-100 transition-all" %>
             </div>
           </div>
 

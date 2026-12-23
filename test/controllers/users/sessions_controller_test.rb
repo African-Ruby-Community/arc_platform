@@ -4,6 +4,15 @@ require 'test_helper'
 
 module Users
   class SessionsControllerTest < ActionDispatch::IntegrationTest
+    test 'the right password without passing Turnstile does not sign in' do
+      user = create_test_user(email: 'login@example.com')
+      [false, true].each do |success|
+        with_turnstile(success:) { post user_session_url, params: { user: { email: user.email, password: TEST_PASSWORD } } }
+        get edit_user_registration_url
+        success ? assert_response(:success) : assert_redirected_to(new_user_session_url)
+      end
+    end
+
     def setup
       # Ensure we create a fully valid user (all required fields)
       @user = create_test_user
