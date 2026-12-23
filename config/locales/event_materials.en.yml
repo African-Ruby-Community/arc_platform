@@ -1,0 +1,65 @@
+en:
+  navigation:
+    my_registrations: "My registrations"
+  event_materials:
+    title: "Materials for %{event}"
+    edit: "Edit material"
+    edit_short: "Edit"
+    back: "Back to the materials"
+    heading: "Event materials"
+    audience: "For registered attendees with an account, and the event's organizers."
+    none: "Nothing has been shared yet."
+    attendees_only: "This event has materials for its attendees. Register and sign in with the same email address to see them."
+    add_heading: "Add material"
+    remove: "Remove"
+    remove_confirm: "Remove this from the event's materials?"
+    form:
+      title: "Title"
+      title_placeholder: "E.g. Slides, Recording, Setup instructions"
+      url: "Link (optional)"
+      notes: "Notes (optional)"
+      notes_placeholder: "E.g. what to install before the workshop"
+      add: "Add"
+      save: "Save"
+    announce:
+      heading: "Tell the attendees"
+      hint: "Sends one email to everyone registered. Attendees without an account get their invite to create one instead. You can only do this once per event, so add everything first."
+      button: "Email the attendees"
+      not_yet: "Add something first, and publish the event if it's still a draft."
+      done: "Attendees were emailed on %{date}. Anything you add now still shows up on this page for them."
+      confirm:
+        one: "Email the %{count} registered attendee? You can only do this once."
+        other: "Email the %{count} registered attendees? You can only do this once."
+    flash:
+      added: "Added to the materials."
+      updated: "Material updated."
+      removed: "Removed from the materials."
+      announced: "We're emailing the attendees."
+      not_announced: "No email was sent: attendees were already emailed, or there's nothing to share yet."
+  my_registrations:
+    title: "My registrations"
+    subtitle: "Events you're registered for, and their materials."
+    none: "You're not registered for any events."
+    browse: "Browse events"
+    manage: "View or cancel"
+  event_registration_mailer:
+    account_invite:
+      materials: "The organizers have shared materials for attendees. You can see them once you have an account."
+    materials_available:
+      subject: "Materials for %{event} are available"
+      body: "The organizers of %{event} have shared materials for attendees."
+      button: "See the materials"
+      sign_in: "Sign in with this email address to see them."
+      once: "This is the only email we'll send about this event's materials. Anything added later appears on the same page."
+  activerecord:
+    attributes:
+      event_material:
+        title: "Title"
+        url: "Link"
+        notes: "Notes"
+    errors:
+      models:
+        event_material:
+          attributes:
+            base:
+              link_or_notes: "Add a link, notes, or both"

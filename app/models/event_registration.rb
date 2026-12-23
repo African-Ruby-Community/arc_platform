@@ -106,6 +106,17 @@ class EventRegistration < ApplicationRecord
     update!(status: 'cancelled', cancelled_at: Time.current, future_events_opt_in: false)
   end
 
+  # Queues this attendee's one email about the event's materials
+  def announce_materials!
+    invite_to_create_account! if user_id.nil? # or links them to the account they have
+    with_lock do
+      next if user_id.nil? || !registered? || materials_announced_at
+
+      update!(materials_announced_at: Time.current)
+      SendMaterialsNoticeJob.perform_later(self)
+    end
+  end
+
   # Email links stop working a while after the event
   def link_valid?
     event.end_datetime > LINK_VALID_AFTER_EVENT.ago

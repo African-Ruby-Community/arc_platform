@@ -1,0 +1,65 @@
+sw:
+  navigation:
+    my_registrations: "Usajili wangu"
+  event_materials:
+    title: "Nyenzo za %{event}"
+    edit: "Hariri nyenzo"
+    edit_short: "Hariri"
+    back: "Rudi kwenye nyenzo"
+    heading: "Nyenzo za tukio"
+    audience: "Kwa wahudhuriaji waliosajiliwa wenye akaunti, na waratibu wa tukio."
+    none: "Bado hakuna kilichoshirikiwa."
+    attendees_only: "Tukio hili lina nyenzo kwa wahudhuriaji wake. Jisajili na uingie kwa anwani hiyo hiyo ya barua pepe ili kuziona."
+    add_heading: "Ongeza nyenzo"
+    remove: "Ondoa"
+    remove_confirm: "Uondoe hii kwenye nyenzo za tukio?"
+    form:
+      title: "Kichwa"
+      title_placeholder: "Mfano: Slaidi, Rekodi, Maelekezo ya maandalizi"
+      url: "Kiungo (si lazima)"
+      notes: "Maelezo (si lazima)"
+      notes_placeholder: "Mfano: vitu vya kusakinisha kabla ya warsha"
+      add: "Ongeza"
+      save: "Hifadhi"
+    announce:
+      heading: "Wajulishe wahudhuriaji"
+      hint: "Hutuma barua pepe moja kwa kila aliyesajiliwa. Wasio na akaunti hupokea mwaliko wao wa kufungua akaunti badala yake. Unaweza kufanya hivi mara moja tu kwa kila tukio, kwa hiyo ongeza kila kitu kwanza."
+      button: "Watumie barua pepe wahudhuriaji"
+      not_yet: "Ongeza kitu kwanza, na uchapishe tukio kama bado ni rasimu."
+      done: "Wahudhuriaji walitumiwa barua pepe tarehe %{date}. Utakachoongeza sasa bado kitaonekana kwao kwenye ukurasa huu."
+      confirm:
+        one: "Umtumie barua pepe mhudhuriaji %{count} aliyesajiliwa? Unaweza kufanya hivi mara moja tu."
+        other: "Uwatumie barua pepe wahudhuriaji %{count} waliosajiliwa? Unaweza kufanya hivi mara moja tu."
+    flash:
+      added: "Imeongezwa kwenye nyenzo."
+      updated: "Nyenzo imesasishwa."
+      removed: "Imeondolewa kwenye nyenzo."
+      announced: "Tunawatumia barua pepe wahudhuriaji."
+      not_announced: "Hakuna barua pepe iliyotumwa: wahudhuriaji walishajulishwa, au bado hakuna cha kushiriki."
+  my_registrations:
+    title: "Usajili wangu"
+    subtitle: "Matukio uliyojisajili, na nyenzo zake."
+    none: "Hujajisajili kwa tukio lolote."
+    browse: "Tazama matukio"
+    manage: "Tazama au ghairi"
+  event_registration_mailer:
+    account_invite:
+      materials: "Waratibu wameshiriki nyenzo kwa wahudhuriaji. Utaziona ukishakuwa na akaunti."
+    materials_available:
+      subject: "Nyenzo za %{event} zinapatikana"
+      body: "Waratibu wa %{event} wameshiriki nyenzo kwa wahudhuriaji."
+      button: "Tazama nyenzo"
+      sign_in: "Ingia kwa anwani hii ya barua pepe ili kuziona."
+      once: "Hii ndiyo barua pepe pekee tutakayotuma kuhusu nyenzo za tukio hili. Kitakachoongezwa baadaye kitaonekana kwenye ukurasa huo huo."
+  activerecord:
+    attributes:
+      event_material:
+        title: "Kichwa"
+        url: "Kiungo"
+        notes: "Maelezo"
+    errors:
+      models:
+        event_material:
+          attributes:
+            base:
+              link_or_notes: "Ongeza kiungo, maelezo, au vyote viwili"

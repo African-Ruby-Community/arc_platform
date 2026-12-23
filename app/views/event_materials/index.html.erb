@@ -1,0 +1,66 @@
+<% content_for :title, t('event_materials.title', event: @event.title) %>
+<% content_for :robots, 'noindex, nofollow' %>
+<% organizer = can?(:update, @event) %>
+<% materials = @event.materials.to_a %>
+
+<div class="max-w-3xl mx-auto px-4 py-12 sm:px-6 space-y-6">
+  <div>
+    <%= link_to event_path(@event), class: 'text-sm text-red-600 hover:underline' do %>
+      <i class="fa-solid fa-arrow-left text-xs"></i> <%= @event.title %>
+    <% end %>
+    <h1 class="text-3xl font-extrabold arc-text-base mt-3"><%= t('event_materials.heading') %></h1>
+    <p class="text-sm arc-text-faint mt-1"><%= t('event_materials.audience') %></p>
+  </div>
+
+  <% if materials.any? %>
+    <ul class="space-y-4" id="materials">
+      <% materials.each do |material| %>
+        <li class="arc-card p-5 !transform-none" id="<%= dom_id(material) %>">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <h2 class="font-bold arc-text-base break-words min-w-0">
+              <% if material.url %>
+                <%= link_to material.title, material.url, target: '_blank', rel: 'noopener noreferrer', class: 'text-red-600 hover:underline' %>
+              <% else %>
+                <%= material.title %>
+              <% end %>
+            </h2>
+            <% if organizer %>
+              <div class="flex gap-2">
+                <%= link_to t('event_materials.edit_short'), edit_event_material_path(@event, material), class: 'btn btn-xs btn-outline' %>
+                <%= button_to t('event_materials.remove'), event_material_path(@event, material), method: :delete, class: 'btn btn-xs btn-outline',
+                              form: { data: { turbo_confirm: t('event_materials.remove_confirm') } } %>
+              </div>
+            <% end %>
+          </div>
+          <% if material.notes.present? %>
+            <div class="text-sm arc-text-muted mt-2 space-y-2 break-words"><%= simple_format(h(material.notes)) %></div>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="arc-text-faint" id="no-materials"><%= t('event_materials.none') %></p>
+  <% end %>
+
+  <% if organizer %>
+    <section class="arc-card p-6 !transform-none">
+      <h2 class="font-bold text-lg arc-text-base mb-3"><%= t('event_materials.add_heading') %></h2>
+      <%= render 'form', material: @material, url: event_materials_path(@event) %>
+    </section>
+
+    <section class="arc-card p-6 !transform-none" id="announce">
+      <h2 class="font-bold text-lg arc-text-base mb-2"><%= t('event_materials.announce.heading') %></h2>
+      <% if @event.materials_announced_at %>
+        <p class="text-sm arc-text-faint" id="announced"><%= t('event_materials.announce.done', date: l(@event.materials_announced_at.in_time_zone(@event.time_zone).to_date)) %></p>
+      <% else %>
+        <p class="text-sm arc-text-faint mb-3"><%= t('event_materials.announce.hint') %></p>
+        <% if @event.materials_announceable? %>
+          <%= button_to t('event_materials.announce.button'), announce_event_materials_path(@event), class: 'btn btn-sm btn-primary', id: 'announce-materials',
+                        form: { data: { turbo_confirm: t('event_materials.announce.confirm', count: @event.registered_count) } } %>
+        <% else %>
+          <p class="text-sm arc-text-faint"><%= t('event_materials.announce.not_yet') %></p>
+        <% end %>
+      <% end %>
+    </section>
+  <% end %>
+</div>
