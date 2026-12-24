@@ -10,7 +10,7 @@ jobs:
     name: RuboCop Linter
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Setup Ruby 3.4.13
         uses: ruby/setup-ruby@v1
         with:
@@ -23,7 +23,7 @@ jobs:
     name: Security Checks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Setup Ruby 3.4.13
         uses: ruby/setup-ruby@v1
         with:
@@ -54,7 +54,7 @@ jobs:
           --health-retries 5
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Setup Ruby 3.4.13
         uses: ruby/setup-ruby@v1
         with:
