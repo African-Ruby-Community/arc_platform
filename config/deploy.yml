@@ -4,7 +4,11 @@ image: arc-platform
 
 servers:
   web:
-    - <%= ENV.fetch("DEPLOY_SERVER_IP") %>
+    hosts:
+      - <%= ENV.fetch("DEPLOY_SERVER_IP") %>
+    options: # the app needs no special rights on the server
+      cap-drop: ALL
+      security-opt: no-new-privileges
 
 ssh:
   user: ubuntu
@@ -39,6 +43,7 @@ env:
     # Background jobs run inside the web server. WITHOUT_JOBS=1 is for trying
     # out a copy of production without it emailing people.
     SOLID_QUEUE_IN_PUMA: true
+    DB_POOL: 15
 <% end %>
   secret:
     - RAILS_MASTER_KEY
