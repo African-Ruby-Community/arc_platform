@@ -1,5 +1,5 @@
 ---
 ignore:
-  # css_parser is slow on malformed CSS, and no release fixes it yet. It only
-  # reads our own email stylesheet here. Remove this once a fixed version is out.
+  # Fixed in css_parser 3.7.0, which we're past, but the advisory database still
+  # lists every version as vulnerable. Remove this once it knows about the fix.
   - CVE-2026-152881
