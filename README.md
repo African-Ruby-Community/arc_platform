@@ -25,174 +25,114 @@ The Africa Ruby Community (ARC) Platform is a project aimed at creating a hub fo
 * Stimulus
 * esbuild (JavaScript bundling)
 
-## Application Setup
+## Set up the app on your computer
 
-### Dev Containers
+There are two ways. Pick one:
 
-#### Prerequisites
-- Docker Desktop
-- VS Code with Dev Containers extension
+| | Good for | You install |
+|---|---|---|
+| [A. Dev Container](#a-dev-container) | Getting started with the fewest steps. Needs a computer with 8 GB of memory or more | Docker and VS Code |
+| [B. On your own computer](#b-on-your-own-computer) | Working on the project often, or a computer with less memory | Ruby, Node.js and PostgreSQL |
 
-#### Setup
-1. Open project in VS Code
-2. Click green "><" icon in bottom-left corner
-3. Select "Reopen in Container"
+For both, first [fork this repository](https://github.com/African-Ruby-Community/arc_platform/fork) on GitHub, so you have your own copy to work on.
 
-## First Run
-- Initial build may take several minutes
-- All dependencies will be installed automatically
+### A. Dev Container
 
-## Running Rails
-```bash
-bundle exec rails server -b 0.0.0.0
-```
-Access app at `http://localhost:3000`
+1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and [VS Code](https://code.visualstudio.com/), and start Docker Desktop. On Windows, Docker Desktop also asks you to install WSL.
+2. In VS Code, install the [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension.
+3. Press `F1`, choose **Dev Containers: Clone Repository in Container Volume**, and paste your fork's address.
+4. Wait. The first time downloads a lot, and it installs everything and adds sample data on its own.
+5. Open a terminal in VS Code, run `bin/dev`, and go to [Check that it works](#check-that-it-works).
 
-- To follow along, watch this youtube tutorial on how to set up the application step by step on WSL.
+### B. On your own computer
 
-[![Application Setup](https://img.youtube.com/vi/-mz76HidnGA/0.jpg)](https://www.youtube.com/watch?v=-mz76HidnGA)
+#### 1. Open a terminal
 
-- [Old README](./README.md): `rvm` and `rvenv` users
+- **Windows:** open PowerShell and run `wsl --install`, then restart. Open **Ubuntu** from the Start menu and use it for every step below. Keep the project inside Ubuntu (`~/`), not under `/mnt/c`, where it's very slow.
+- **Mac or Ubuntu:** open the Terminal app.
 
-## Step 1: Install Prerequisites
+#### 2. Install the tools the app needs
 
-### Installing ASDF
-
-
-[ASDF](https://asdf-vm.com/) is a tool capable of managing all runtimes locally. Follow the instructions for installation, especially for Windows WSL users.
-
-Install dependencies for compiling Ruby:
-
-* macOS: Install Homebrew
- 
-```sh
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-
-* Ubuntu/ Windows WSL
+**Windows (WSL) or Ubuntu:**
 
 ```sh
 sudo apt-get update
-sudo apt-get install git-core zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev software-properties-common libffi-dev
+sudo apt-get install -y build-essential git curl libssl-dev libyaml-dev zlib1g-dev libffi-dev libreadline-dev libpq-dev libvips postgresql
+sudo service postgresql start
+sudo -u postgres createuser --superuser $USER
+
+curl https://mise.run | sh
+echo 'eval "$(~/.local/bin/mise activate bash)"' >> ~/.bashrc
+source ~/.bashrc
 ```
 
-2. Installing ASDF version manager
+**Mac**, after installing [Homebrew](https://brew.sh):
 
 ```sh
-cd
-git clone https://github.com/excid3/asdf.git ~/.asdf
-echo '. "$HOME/.asdf/asdf.sh"' >> ~/.zshrc
-echo '. "$HOME/.asdf/completions/asdf.bash"' >> ~/.zshrc
-echo 'legacy_version_file = yes' >> ~/.asdfrc
-exec $SHELL
+brew install openssl@3 libyaml libpq vips postgresql@17 mise
+brew services start postgresql@17
+echo 'export PATH="$(brew --prefix postgresql@17)/bin:$PATH"' >> ~/.zshrc
+echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
+source ~/.zshrc
 ```
 
-#### Installing Ruby via ASDF
-Install ASDF plugins.
+[mise](https://mise.jdx.dev) installs the Ruby and Node.js versions the project asks for in `.tool-versions`. If you already use asdf, that works too.
+
+#### 3. Get the code
 
 ```sh
-asdf plugin add ruby
-asdf plugin add nodejs
+cd ~
+git clone https://github.com/<your GitHub username>/arc_platform.git
+cd arc_platform
 ```
 
-Install Ruby and set the default version by running the following commands:
+#### 4. Set it up
 
 ```sh
-asdf install ruby 3.4.13
-
-# Set the default Ruby version
-asdf global ruby 3.4.13
-
-# Update to the latest Rubygems version
-gem update --system
+mise install          # Ruby and Node.js. Can take 10 minutes or more
+npm install -g yarn
+bin/setup --skip-server
 ```
 
-Install foreman gem
+`bin/setup` installs the libraries, builds the styles, creates the database and adds sample data. You can run it again at any time, for example after getting new changes.
 
-```shell
-gem install foreman
-```
-
-Confirm the default Ruby version matches the version you just installed.
+#### 5. Start it
 
 ```sh
-which ruby
-#=> /Users/username/.asdf/shims/ruby
-ruby -v
-#=> 3.4.13
+bin/dev
 ```
 
-#### Installing Node.js and Yarn
+Keep this terminal open: it's the running app. Stop it with `Ctrl` + `C`.
 
-Node.js is required for JavaScript bundling with **esbuild**. Tailwind CSS is managed separately by **`tailwindcss-rails`**.
+### Check that it works
 
-```sh
-asdf install nodejs 22.23.2
-asdf global nodejs 22.23.2
+1. Open <http://localhost:3000>. You should see the home page.
+2. Sign in as a member: `john.doe@example.com`, password `password-for-dev`.
+3. To see the admin side, sign in as `admin@example.com` with the same password. Organization admins must use two-step sign-in, so have an authenticator app ready.
 
-which node
-#=> /Users/username/.asdf/shims/node
+These accounts only exist on your computer.
 
-node -v
-#=> 22.23.2
-```
+### Make your first change
 
-To switch to a different Ruby or Node version for this project:
+1. [Pick an issue](#finding-issues-to-work-on) and leave a comment saying you're working on it.
+2. Create a branch: `git switch -c short-name-of-the-change`
+3. Make the change. Reload the page to see it.
+4. Run the tests and the style check: `bin/rails test` and `bin/rubocop`
+5. Commit it, then push it with `git push -u origin HEAD`
+6. Open the link that Git prints, and create a pull request to our `main` branch. Someone will review it.
 
-```sh
-asdf local ruby <ruby version>      # e.g. 3.4.13
-asdf local nodejs <nodejs version>  # e.g. 22.23.2
-```
+### If something goes wrong
 
+| You see | Do this |
+|---|---|
+| `connection to server on socket ... failed` | PostgreSQL isn't running: `sudo service postgresql start` (Mac: `brew services start postgresql@17`) |
+| `role "..." does not exist` | `sudo -u postgres createuser --superuser $USER` |
+| `Your Ruby version is ..., but your Gemfile specified ...` | `mise install`, then close the terminal and open a new one |
+| `The asset "tailwind.css" is not present`, or a page without styles | Start the app with `bin/dev`, not `rails server` |
+| `Migrations are pending` | `bin/rails db:migrate` |
+| `Address already in use` | The app is already running in another terminal. Stop it there, or use another port: `PORT=3001 bin/dev` |
 
-### Step 2: Create a Fork & Branch
-
-1. Create a fork of this repository from the main branch.
-2. Select an issue to work on from the main repository.
-3. Create a branch named after the selected issue from the main branch.
-
-*Note: Keep your fork in sync with the main repository, and make all changes on this branch.*
-
-### Step 3: Clone & Install Dependencies
-
-```sh
-$ git clone <link to your forked repo>
-$ cd <path to your cloned repo>
-$ bundle install
-```
-
-### Step 4: Setup the Database
-
-```sh
-$ rails db:create
-$ rails db:migrate
-```
-
-### Step 5: Install Yarn Dependencies
-
-```sh
-$ yarn install
-```
-
-This installs JavaScript dependencies. Tailwind CSS is compiled by `tailwindcss-rails` and is started automatically by `./bin/dev` in development.
-
-### Step 6: Start Server
-
-```sh
-$ ./bin/dev
-```
-
-> Clear cache: `rails assets:clobber` the yarn build
-
-### Step 7: Creating a Pull Request
-
-1. Make changes locally on your branch.
-2. Push your changes to your branch on GitHub.
-3. Create a pull request to the main branch of the main repository.
-
-### Step 8: Merging
-
-Once your changes are reviewed, they will be merged into the main branch.
+Still stuck? [Open an issue](https://github.com/African-Ruby-Community/arc_platform/issues/new) with the command you ran and the whole error message.
 
 ## Background jobs
 
@@ -220,16 +160,6 @@ kamal deploy
 - **Logs:** `kamal logs`
 
 Postgres is installed on the server itself, not in a container.
-
-## Troubleshooting
-### Clearing Asset & Style Caches
-
-
-```sh
-rails assets:clobber
-yarn build
-bundle exec rails tailwindcss:build
-```
 
 ## Two-step sign-in
 
