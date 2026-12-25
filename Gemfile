@@ -32,7 +32,7 @@ gem 'rails', '~> 8.1.4.1' # Bundle edge Rails instead: gem "rails", github: "rai
 gem 'rotp', '~> 6.3' # Codes for two-step sign-in
 gem 'rqrcode', '~> 3.1' # and the QR code to set it up
 # Pagination
-gem 'pagy', '~> 9.4.0'
+gem 'pagy', '~> 43.8.12'
 # gem 'kaminari'
 # gem 'kaminari-tailwind'
 # An ActionMailer adapter to send email using SendGrid's HTTPS Web API (instead of SMTP).
