@@ -17,7 +17,8 @@ default: &default
   encoding: unicode
   # For details on connection pooling, see Rails configuration guide
   # https://guides.rubyonrails.org/configuring.html#database-pooling
-  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  # DB_POOL is higher in production, where background jobs share the web server's process
+  pool: <%= ENV.fetch("DB_POOL") { ENV.fetch("RAILS_MAX_THREADS", 5) } %>
   <% if ENV["DATABASE_HOST"] %>
   host: <%= ENV["DATABASE_HOST"] %>
   username: <%=  ENV["DATABASE_USERNAME"] %>

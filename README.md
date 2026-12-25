@@ -198,18 +198,28 @@ Once your changes are reviewed, they will be merged into the main branch.
 
 Production runs background jobs with [Solid Queue](https://github.com/rails/solid_queue), stored in the app's own database. Scheduled jobs are listed in `config/recurring.yml`. In development, jobs run inside the Rails process, and nothing is scheduled.
 
-Jobs only run while `bin/jobs` is running. **Without it, guests aren't invited to create an account and their details aren't deleted after events, and withdrawn or rejected speakers' photos aren't deleted either.** The site runs on Passenger, so `bin/jobs` needs its own service. Set it up once on the server, as the deploy user, right after the first deploy that includes it:
+With Kamal, jobs run inside the web server (`SOLID_QUEUE_IN_PUMA` in `config/deploy.yml`), so there's nothing to set up. **Without them, guests aren't invited to create an account and their details aren't deleted after events, and withdrawn or rejected speakers' photos aren't deleted either.**
+
+## Deploying
+
+The site is deployed with [Kamal](https://kamal-deploy.org), set up in `config/deploy.yml`. You need Docker, SSH access to the server, and:
+
+- Kamal: `gem install kamal`. It isn't in the Gemfile, because it needs an older `net-ssh` than Capistrano does.
+- `config/credentials/production.key` and `config/credentials/production_database.key` (the database password). Neither is in git: ask a maintainer.
+- The server's address: `export DEPLOY_SERVER_IP=...`
+
+Kamal deploys what's committed on the branch you're on:
 
 ```sh
-mkdir -p ~/.config/systemd/user
-cp /var/www/arc_platform/current/config/systemd/arc-platform-jobs.service ~/.config/systemd/user/
-sudo loginctl enable-linger "$USER" # keep it running after logout and reboots
-systemctl --user daemon-reload
-systemctl --user enable --now arc-platform-jobs
-systemctl --user status arc-platform-jobs
+git switch main && git pull
+kamal deploy
 ```
 
-If Passenger gets environment variables from the Nginx config, the service needs them too: add them with `systemctl --user edit arc-platform-jobs`. Later deploys restart the service.
+- **Go back to the previous version:** `kamal app containers` lists them, then `kamal rollback <version>`. This doesn't undo database migrations.
+- **Rails console:** `kamal console`
+- **Logs:** `kamal logs`
+
+Postgres is installed on the server itself, not in a container.
 
 ## Troubleshooting
 ### Clearing Asset & Style Caches

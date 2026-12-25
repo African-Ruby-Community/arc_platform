@@ -5,14 +5,6 @@ volumes:
   db_data:
   shared_data:
 services:
-  arc_redis:
-    image: redis:7.2-alpine
-    command: ["redis-server"]
-    networks:
-      - development
-      - test
-    volumes:
-      - shared_data:/var/shared/redis
   db:
     image: postgres:16-alpine
     container_name: arc_db
@@ -48,4 +40,3 @@ services:
       RAILS_ENV: development
     depends_on:
       - db
-      - arc_redis
