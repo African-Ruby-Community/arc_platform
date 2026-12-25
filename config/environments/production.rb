@@ -22,7 +22,8 @@ Rails.application.configure do
   # config.asset_host = "http://assets.example.com"
 
   # Store uploaded files on DigitalOcean Spaces (S3-compatible) as configured in config/storage.yml.
-  config.active_storage.service = :digitalocean
+  # Building the production image has no credentials for it (see ProdDockerfile)
+  config.active_storage.service = ENV['SECRET_KEY_BASE_DUMMY'].present? ? :local : :digitalocean
 
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
   config.assume_ssl = true

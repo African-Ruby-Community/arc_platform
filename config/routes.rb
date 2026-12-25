@@ -1,6 +1,14 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  # Kamal only switches to a new version once this answers
+  get 'up', to: 'rails/health#show', as: :rails_health_check
+
+  # Our other addresses lead to the main one
+  constraints(host: /\A(www\.rubycommunity\.africa|(www\.)?nairuby\.org)\z/) do
+    match '(*path)', via: :all, to: redirect { |_params, request| "https://rubycommunity.africa#{request.fullpath}" }
+  end
+
   authenticate :user do
     # Not until two-step sign-in is done: see TwoFactorGate
     constraints(->(request) { TwoFactorSession.new(request.env['warden']).passed? }) do
