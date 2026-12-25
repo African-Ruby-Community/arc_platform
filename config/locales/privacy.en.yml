@@ -51,7 +51,7 @@ en:
           </ul>
           <h3>When you buy a ticket</h3>
           <ul>
-            <li>Tickets for paid events are sold on our ticketing site, ticketing.rubycommunity.africa. It sends this website the ticket holder's name and email, the ticket and order numbers, the type of ticket, whether it was cancelled, and whether they asked to hear about future events. We use them to add the ticket holder to the event's registrations, and treat them like any other registration.</li>
+            <li>Tickets for paid events are sold on our ticketing site, tickets.rubyconf.africa. It sends this website the ticket holder's name and email, the ticket and order numbers, the type of ticket, whether it was cancelled, and whether they asked to hear about future events. We use them to add the ticket holder to the event's registrations, and treat them like any other registration.</li>
           </ul>
           <h3>When you use the site</h3>
           <ul>
@@ -60,7 +60,7 @@ en:
             <li><strong>Two-step sign-in</strong>, if you turn it on: the key of your authenticator app, encrypted, and your backup codes in a form we can't read back.</li>
             <li><strong>Error reports:</strong> when something breaks, a technical report of the error. We set this up so it doesn't include your name, email or IP address.</li>
           </ul>
-          <p><strong>Payments</strong> for paid events happen on our separate ticketing site, ticketing.rubycommunity.africa. This website never sees or stores card or payment details.</p>
+          <p><strong>Payments</strong> for paid events happen on our separate ticketing site, tickets.rubyconf.africa. This website never sees or stores card or payment details.</p>
       why:
         title: "Why we use it"
         body_html: |
@@ -89,7 +89,7 @@ en:
           <p>We use a few trusted providers to run the site. They handle data on our behalf, only for the purpose below. Some of them are based outside Africa, so your data may be stored or processed in other countries; we choose providers that protect it.</p>
           <ul>
             <li><strong>DigitalOcean</strong>: hosting the website, its database and uploaded files such as speaker photos.</li>
-            <li><strong>Our ticketing site</strong>, ticketing.rubycommunity.africa: selling tickets for paid events. It sends us who holds a ticket; we don't send it your details.</li>
+            <li><strong>Our ticketing site</strong>, tickets.rubyconf.africa: selling tickets for paid events. It sends us who holds a ticket; we don't send it your details.</li>
             <li><strong>Brevo</strong>: sending our emails (account confirmations, proposal updates, event registrations).</li>
             <li><strong>Cloudflare</strong>: Turnstile spam protection on sign-in, sign-up and registration forms, and delivering some of the site's icons.</li>
             <li><strong>GitHub</strong>: "Sign in with GitHub", if you use it, and the profile photos we show from GitHub.</li>

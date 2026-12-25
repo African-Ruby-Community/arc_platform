@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# A ticket sold on ticketing.rubycommunity.africa, attached to its holder's
+# A ticket sold on tickets.rubyconf.africa, attached to its holder's
 # registration. Created and changed by TicketingUpdate and TicketImport only.
 class EventTicket < ApplicationRecord
   belongs_to :event

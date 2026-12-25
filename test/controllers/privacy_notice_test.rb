@@ -41,7 +41,7 @@ class PrivacyNoticeTest < ActionDispatch::IntegrationTest
   test 'it covers the ticketing site, in every language' do
     { en: 'Our ticketing site', fr: 'Notre site de billetterie', sw: 'Tovuti yetu ya tiketi' }.each do |locale, name|
       get landing_privacy_url(locale:)
-      assert_select 'section#what-we-collect', text: /ticketing\.rubycommunity\.africa/
+      assert_select 'section#what-we-collect', text: /tickets\.rubyconf\.africa/
       assert_select 'section#services', text: /#{name}/
     end
   end

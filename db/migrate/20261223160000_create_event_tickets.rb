@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Tickets sold on ticketing.rubycommunity.africa (issue #234). One person can
+# Tickets sold on tickets.rubyconf.africa (issue #234). One person can
 # hold several for the same event. No payment details, ever.
 class CreateEventTickets < ActiveRecord::Migration[8.1]
   def change

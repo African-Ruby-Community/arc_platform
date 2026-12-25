@@ -223,13 +223,13 @@ Postgres is installed on the server itself, not in a container.
 
 ## Tickets from the ticketing site
 
-Tickets for paid events are sold on [ticketing.rubycommunity.africa](https://github.com/NewtonMutugi/arc-ticketing-system), which tells this site about them at `POST /webhooks/ticketing`. The format is a contract between the two sites: see [#234](https://github.com/African-Ruby-Community/arc_platform/issues/234) before changing it.
+Tickets for paid events are sold on [tickets.rubyconf.africa](https://github.com/NewtonMutugi/arc-ticketing-system), which tells this site about them at `POST /webhooks/ticketing`. The format is a contract between the two sites: see [#234](https://github.com/African-Ruby-Community/arc_platform/issues/234) before changing it.
 
-- **Secret:** both sites need the same `ARC_TICKETING_WEBHOOK_SECRET` in their environment. Make one with `openssl rand -hex 32` and share it privately, never in an issue, a chat or a commit. Without it, the webhook replies `503`.
-- **Changing the secret** (once a year, when someone who knew it leaves, or if it may have leaked): here, set the new one and move the old one to `ARC_TICKETING_WEBHOOK_SECRET_PREVIOUS`. Then change it on the ticketing site, and remove the previous one here. If it leaked, don't keep the previous one.
+- **Secret:** both sites need the same one. Make it with `openssl rand -hex 32 > config/credentials/ticketing_webhook.key` (not in git), share it privately, never in an issue, a chat or a commit, and deploy. The ticketing site keeps it as `ARC_TICKETING_WEBHOOK_SECRET`. Without it, the webhook replies `503`. Whoever deploys needs this file: deploying without it turns the webhook off.
+- **Changing the secret** (once a year, when someone who knew it leaves, or if it may have leaked): here, rename the file to `ticketing_webhook_previous.key`, make a new one and deploy: both work now. Then change it on the ticketing site, delete the previous one here and deploy again. If it leaked, don't keep the previous one.
 - **Each event:** turn on its registration here, and enter its slug (the last part of its address) on the ticketing site. If the event is marked as paid, only tickets are accepted: the free form isn't offered.
-- **Background jobs** must be running (above).
-- **If a ticket is missing:** search the log for `Ticketing webhook` and the delivery's id. Organization admins can also import the ticketing site's CSV file from the event's registrations page.
+- **Refunds:** a refunded ticket cancels its holder's registration, unless they have another ticket or had already registered here for free.
+- **If a ticket is missing:** search the log for `Ticketing webhook` and the delivery's id. Organization admins can also import the ticketing site's CSV file from the event's registrations page. A ticket that fails 8 times is given up on, and deleted after a week.
 
 ## Troubleshooting
 ### Clearing Asset & Style Caches
