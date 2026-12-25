@@ -1,0 +1,36 @@
+fr:
+  ticket_email_reminder:
+    member: "Payez avec l'adresse e-mail de votre compte (%{email}) et utilisez-la pour votre propre billet, afin qu'il soit associé à votre compte ici."
+    guest: "Vous avez un compte ici ? Payez avec son adresse e-mail et utilisez-la pour votre propre billet, afin qu'il soit associé à votre compte."
+  event_attendees:
+    source: "Origine"
+    sources:
+      website: "Ce site"
+      ticketing: "Billet"
+    ticketing_tested: "Relié au site de billetterie : dernier test reçu le %{time}."
+  ticket_imports:
+    title: "Importer des billets : %{event}"
+    heading: "Importer des billets"
+    hint: "Utile seulement si le site de billetterie ne peut pas les envoyer lui-même. Sur le site de billetterie, ouvrez les participants de l'événement et choisissez « Export as CSV »."
+    file: "Fichier CSV des participants"
+    rules: "Seuls les billets manquants sont ajoutés. Rien n'est modifié ni annulé : vous pouvez réimporter le même fichier. Annulez les billets remboursés sur le site de billetterie."
+    submit: "Importer"
+    done:
+      one: "%{count} billet ajouté."
+      other: "%{count} billets ajoutés."
+    changed_orders:
+      one: "La commande %{orders} n'a pas été importée : ses billets ici diffèrent du fichier, par exemple parce que leur titulaire a changé. Comparez-la avec le site de billetterie."
+      other: "%{count} commandes n'ont pas été importées, car leurs billets ici diffèrent du fichier, par exemple parce que leur titulaire a changé. Comparez-les avec le site de billetterie : %{orders}."
+  activemodel:
+    errors:
+      models:
+        ticket_import:
+          attributes:
+            base:
+              registration_off: "Activez d'abord les inscriptions pour cet événement."
+              too_late: "L'événement est trop ancien : les informations des participants sont déjà en cours de suppression."
+              no_file: "Choisissez un fichier."
+              too_large: "Le fichier est trop volumineux : 1 Mo et 2000 billets au maximum."
+              invalid_rows: "Rien n'a été importé. Lignes où il manque un nom, un e-mail ou un numéro de commande : %{lines}."
+              empty: "Le fichier ne contient aucun billet."
+              wrong_columns: "Ce n'est pas le fichier CSV du site de billetterie. Il doit contenir les colonnes %{columns}."

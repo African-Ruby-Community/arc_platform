@@ -21,7 +21,8 @@ class Rack::Attack
   # Throttle all requests by IP (60 requests per minute)
   # Key: "rack::attack:#{Time.now.to_i/:period}:req/ip:#{req.ip}"
   throttle('req/ip', limit: 300, period: 5.minutes) do |req|
-    req.ip
+    # The ticketing site's webhook has its own limit, in its controller
+    req.ip unless req.path == '/webhooks/ticketing'
   end
 
   ### Prevent Brute-Force Login Attacks ###

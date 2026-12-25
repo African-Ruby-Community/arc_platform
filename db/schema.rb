@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_180000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -113,11 +113,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_180000) do
     t.string "status", default: "pending", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id"
+    t.boolean "free_registration", default: false, null: false
     t.index ["event_id", "email"], name: "index_event_registrations_on_event_id_and_email", unique: true
     t.index ["event_id", "status"], name: "index_event_registrations_on_event_id_and_status"
     t.index ["event_id"], name: "index_event_registrations_on_event_id"
     t.index ["user_id"], name: "index_event_registrations_on_user_id"
     t.check_constraint "anonymized_at IS NOT NULL OR name IS NOT NULL AND email IS NOT NULL", name: "event_registrations_details_unless_anonymized"
+  end
+
+  create_table "event_tickets", force: :cascade do |t|
+    t.datetime "cancelled_at"
+    t.datetime "created_at", null: false
+    t.bigint "event_id", null: false
+    t.bigint "event_registration_id"
+    t.datetime "occurred_at"
+    t.string "ticketing_order_id"
+    t.string "ticketing_ticket_id"
+    t.string "tier"
+    t.datetime "updated_at", null: false
+    t.index ["event_id", "ticketing_ticket_id"], name: "index_event_tickets_on_event_id_and_ticketing_ticket_id", unique: true
+    t.index ["event_registration_id"], name: "index_event_tickets_on_event_registration_id"
   end
 
   create_table "events", force: :cascade do |t|
@@ -145,6 +160,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_180000) do
     t.datetime "start_datetime", null: false
     t.string "status", default: "draft", null: false
     t.string "ticket_url"
+    t.datetime "ticketing_tested_at"
     t.string "timezone", default: "Africa/Nairobi"
     t.string "title", null: false
     t.datetime "updated_at", null: false
@@ -606,6 +622,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_180000) do
     t.index ["event_id"], name: "index_ticket_tiers_on_event_id"
   end
 
+  create_table "ticketing_deliveries", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.uuid "delivery_id", null: false
+    t.index ["created_at"], name: "index_ticketing_deliveries_on_created_at"
+    t.index ["delivery_id"], name: "index_ticketing_deliveries_on_delivery_id", unique: true
+  end
+
   create_table "two_factor_credentials", force: :cascade do |t|
     t.string "backup_codes", default: [], null: false, array: true
     t.datetime "blocked_until"
@@ -680,6 +703,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_180000) do
   add_foreign_key "event_messages", "users", column: "sender_id", on_delete: :nullify
   add_foreign_key "event_registrations", "events"
   add_foreign_key "event_registrations", "users"
+  add_foreign_key "event_tickets", "event_registrations"
+  add_foreign_key "event_tickets", "events"
   add_foreign_key "events", "chapters"
   add_foreign_key "motor_alert_locks", "motor_alerts", column: "alert_id"
   add_foreign_key "motor_alerts", "motor_queries", column: "query_id"

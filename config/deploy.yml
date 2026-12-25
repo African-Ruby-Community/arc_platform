@@ -51,6 +51,8 @@ env:
   secret:
     - RAILS_MASTER_KEY
     - ARC_PLATFORM_DATABASE_PASSWORD
+    - ARC_TICKETING_WEBHOOK_SECRET
+    - ARC_TICKETING_WEBHOOK_SECRET_PREVIOUS
 
 # Postgres is installed on the server itself, and reached through its socket
 volumes:

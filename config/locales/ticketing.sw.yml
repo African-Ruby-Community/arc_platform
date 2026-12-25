@@ -1,0 +1,36 @@
+sw:
+  ticket_email_reminder:
+    member: "Lipa kwa barua pepe ya akaunti yako (%{email}) na uitumie kwa tiketi yako mwenyewe, ili tiketi iunganishwe na akaunti yako hapa."
+    guest: "Una akaunti hapa? Lipa kwa barua pepe yake na uitumie kwa tiketi yako mwenyewe, ili tiketi iunganishwe na akaunti yako."
+  event_attendees:
+    source: "Kutoka"
+    sources:
+      website: "Tovuti hii"
+      ticketing: "Tiketi"
+    ticketing_tested: "Imeunganishwa na tovuti ya tiketi: jaribio la mwisho lilipokelewa %{time}."
+  ticket_imports:
+    title: "Ingiza tiketi: %{event}"
+    heading: "Ingiza tiketi"
+    hint: "Inahitajika tu ikiwa tovuti ya tiketi haiwezi kuzituma yenyewe. Kwenye tovuti ya tiketi, fungua wahudhuriaji wa tukio na uchague \"Export as CSV\"."
+    file: "Faili ya CSV ya wahudhuriaji"
+    rules: "Tiketi zinazokosekana tu ndizo huongezwa. Hakuna kinachobadilishwa wala kughairiwa, kwa hiyo unaweza kuingiza faili ileile tena. Ghairi tiketi zilizorejeshewa pesa kwenye tovuti ya tiketi."
+    submit: "Ingiza"
+    done:
+      one: "Tiketi %{count} imeongezwa."
+      other: "Tiketi %{count} zimeongezwa."
+    changed_orders:
+      one: "Oda %{orders} haikuingizwa: tiketi zake hapa ni tofauti na faili, kwa mfano kwa sababu mwenye tiketi amebadilika. Ilinganishe na tovuti ya tiketi."
+      other: "Oda %{count} hazikuingizwa, kwa sababu tiketi zake hapa ni tofauti na faili, kwa mfano kwa sababu mwenye tiketi amebadilika. Zilinganishe na tovuti ya tiketi: %{orders}."
+  activemodel:
+    errors:
+      models:
+        ticket_import:
+          attributes:
+            base:
+              registration_off: "Washa kwanza usajili wa tukio hili."
+              too_late: "Muda mrefu umepita tangu tukio: taarifa za wahudhuriaji tayari zinafutwa."
+              no_file: "Chagua faili."
+              too_large: "Faili ni kubwa mno: isizidi MB 1 na tiketi 2000."
+              invalid_rows: "Hakuna kilichoingizwa. Mistari inayokosa jina, barua pepe au nambari ya oda: %{lines}."
+              empty: "Faili haina tiketi."
+              wrong_columns: "Hii si faili ya CSV ya tovuti ya tiketi. Inahitaji safu wima %{columns}."

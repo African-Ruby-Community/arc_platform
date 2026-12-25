@@ -38,6 +38,14 @@ class PrivacyNoticeTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'it covers the ticketing site, in every language' do
+    { en: 'Our ticketing site', fr: 'Notre site de billetterie', sw: 'Tovuti yetu ya tiketi' }.each do |locale, name|
+      get landing_privacy_url(locale:)
+      assert_select 'section#what-we-collect', text: /tickets\.rubyconf\.africa/
+      assert_select 'section#services', text: /#{name}/
+    end
+  end
+
   test 'it is linked from the footer, the sitemap, sign-up and event registration' do
     get root_url
     assert_select '#footer-privacy[href=?]', landing_privacy_path

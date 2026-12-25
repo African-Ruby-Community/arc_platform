@@ -31,6 +31,10 @@
         <% end %>
       </span>
     </div>
+    <% if state == :tickets_only && @event.ticket_url.present? %>
+      <%= link_to t('events.show.get_tickets'), @event.ticket_url, target: '_blank', rel: 'noopener', class: 'arc-btn-ruby mt-4', id: 'get-tickets' %>
+      <%= render 'events/ticket_email_reminder', event: @event %>
+    <% end %>
   <% else %>
     <% if (spots = @event.spots_left) %>
       <p class="text-sm font-semibold text-ruby-600 mt-6" id="spots-left"><%= t('event_registrations.spots_left', count: spots) %></p>

@@ -1,0 +1,36 @@
+en:
+  ticket_email_reminder:
+    member: "Pay with your account email (%{email}) and use it for your own ticket, so the ticket is linked to your account here."
+    guest: "Have an account here? Pay with its email and use it for your own ticket, so the ticket is linked to your account."
+  event_attendees:
+    source: "From"
+    sources:
+      website: "This site"
+      ticketing: "Ticket"
+    ticketing_tested: "Connected to the ticketing site: last test received %{time}."
+  ticket_imports:
+    title: "Import tickets: %{event}"
+    heading: "Import tickets"
+    hint: "Only needed if the ticketing site can't send them by itself. On the ticketing site, open the event's attendees and choose Export as CSV."
+    file: "Attendees CSV file"
+    rules: "Only missing tickets are added. Nothing is changed or cancelled, so you can import the same file again. Cancel refunded tickets on the ticketing site."
+    submit: "Import"
+    done:
+      one: "%{count} ticket added."
+      other: "%{count} tickets added."
+    changed_orders:
+      one: "Order %{orders} was left out: its tickets here differ from the file, for example because their holder changed. Compare it with the ticketing site."
+      other: "%{count} orders were left out, because their tickets here differ from the file, for example because their holder changed. Compare them with the ticketing site: %{orders}."
+  activemodel:
+    errors:
+      models:
+        ticket_import:
+          attributes:
+            base:
+              registration_off: "Turn on registration for this event first."
+              too_late: "It's too long after the event: attendees' details are already being deleted."
+              no_file: "Choose a file."
+              too_large: "The file is too large: at most 1 MB and 2000 tickets."
+              invalid_rows: "Nothing was imported. Lines with a missing name, email or order number: %{lines}."
+              empty: "The file has no tickets."
+              wrong_columns: "This is not the CSV file of the ticketing site. It needs the columns %{columns}."

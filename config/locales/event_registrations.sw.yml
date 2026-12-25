@@ -12,6 +12,7 @@ sw:
       not_yet_open: "Usajili unafunguliwa %{date}."
       closed: "Usajili wa tukio hili umefungwa."
       "off": "Tukio hili halichukui usajili hapa."
+      tickets_only: "Tukio hili ni la kulipia: pata tiketi yako nawe utasajiliwa kwa hiyo."
     form:
       name: "Jina"
       email: "Barua pepe"
@@ -96,7 +97,7 @@ sw:
   events:
     form:
       registration_section: "Usajili"
-      registration_hint: "Ruhusu watu kujisajili kwenye tovuti hii. Hawahitaji akaunti: wanatoa jina na barua pepe, na kupokea barua pepe ya uthibitisho. Kwa matukio ya kulipia, endelea kutumia tovuti ya tiketi."
+      registration_hint: "Ruhusu watu kujisajili kwenye tovuti hii. Hawahitaji akaunti: wanatoa jina na barua pepe, na kupokea barua pepe ya uthibitisho. Kwa matukio ya kulipia hakuna fomu: tiketi zinazouzwa kwenye tovuti ya tiketi huongezwa hapa."
       registration_enabled: "Chukua usajili kwenye tovuti hii"
       registration_opens_at: "Unafunguliwa (si lazima)"
       registration_closes_at: "Unafungwa (si lazima)"

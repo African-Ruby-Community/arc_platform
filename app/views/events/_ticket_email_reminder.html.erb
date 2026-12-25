@@ -1,0 +1,6 @@
+<%# Tickets are matched to accounts by email. Only when the event takes registrations here: otherwise its tickets don't reach this site %>
+<% if event.registration_enabled? %>
+  <p class="text-xs arc-text-faint mt-2" id="ticket-email-reminder">
+    <%= user_signed_in? ? t('ticket_email_reminder.member', email: current_user.email) : t('ticket_email_reminder.guest') %>
+  </p>
+<% end %>

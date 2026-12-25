@@ -49,6 +49,10 @@ fr:
             <li>Vous n'avez pas besoin de compte pour vous inscrire. Si vous vous inscrivez sans compte, nous envoyons un seul e-mail à l'adresse indiquée pour vous demander de la confirmer. Tant qu'elle n'est pas confirmée, l'inscription ne compte pas, les organisateurs ne la voient pas et nous n'envoyons rien d'autre. Si ce n'était pas vous, ignorez l'e-mail ou choisissez « Ce n'était pas moi », et les organisateurs ne la verront jamais.</li>
             <li>Si vous êtes connecté, l'e-mail de votre compte est déjà confirmé : vous êtes inscrit directement et nous rattachons l'inscription à votre compte.</li>
           </ul>
+          <h3>Quand vous achetez un billet</h3>
+          <ul>
+            <li>Les billets des événements payants sont vendus sur notre site de billetterie, tickets.rubyconf.africa. Il transmet à ce site le nom et l'e-mail du détenteur du billet, les numéros de billet et de commande, le type de billet, son annulation éventuelle, et s'il a demandé à être informé des prochains événements. Nous les utilisons pour l'ajouter aux inscriptions de l'événement, et les traitons comme toute autre inscription.</li>
+          </ul>
           <h3>Quand vous utilisez le site</h3>
           <ul>
             <li><strong>Cookies :</strong> uniquement ceux dont le site a besoin. Ils vous gardent connecté, se souviennent de vous si vous cochez « Se souvenir de moi », protègent les formulaires contre la falsification et retiennent si vous avez choisi le thème clair ou sombre. Nous n'utilisons aucun cookie publicitaire ou de mesure d'audience.</li>
@@ -56,7 +60,7 @@ fr:
             <li><strong>Connexion en deux étapes</strong>, si vous l'activez : la clé de votre application d'authentification, chiffrée, et vos codes de secours sous une forme que nous ne pouvons pas relire.</li>
             <li><strong>Rapports d'erreur :</strong> quand quelque chose ne fonctionne pas, un rapport technique de l'erreur. Nous l'avons configuré pour qu'il ne contienne ni votre nom, ni votre e-mail, ni votre adresse IP.</li>
           </ul>
-          <p>Les <strong>paiements</strong> des événements payants se font sur notre site de billetterie distinct, ticketing.rubycommunity.africa. Ce site ne voit ni ne conserve jamais de carte ou de données de paiement.</p>
+          <p>Les <strong>paiements</strong> des événements payants se font sur notre site de billetterie distinct, tickets.rubyconf.africa. Ce site ne voit ni ne conserve jamais de carte ou de données de paiement.</p>
       why:
         title: "Pourquoi nous les utilisons"
         body_html: |
@@ -85,6 +89,7 @@ fr:
           <p>Nous faisons appel à quelques prestataires de confiance pour faire fonctionner le site. Ils traitent les données pour notre compte, uniquement dans le but indiqué ci-dessous. Certains sont établis hors d'Afrique : vos données peuvent donc être conservées ou traitées dans d'autres pays ; nous choisissons des prestataires qui les protègent.</p>
           <ul>
             <li><strong>DigitalOcean</strong> : hébergement du site, de sa base de données et des fichiers envoyés, comme les photos des intervenants.</li>
+            <li><strong>Notre site de billetterie</strong>, tickets.rubyconf.africa : vente des billets des événements payants. Il nous indique qui détient un billet ; nous ne lui envoyons pas vos informations.</li>
             <li><strong>Brevo</strong> : envoi de nos e-mails (confirmations de compte, suivi des propositions, inscriptions aux événements).</li>
             <li><strong>Cloudflare</strong> : protection anti-spam Turnstile sur les formulaires de connexion, de création de compte et d'inscription, et diffusion de certaines icônes du site.</li>
             <li><strong>GitHub</strong> : « Se connecter avec GitHub », si vous l'utilisez, et les photos de profil que nous affichons depuis GitHub.</li>

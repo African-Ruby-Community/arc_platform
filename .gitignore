@@ -37,6 +37,8 @@
 
 /config/credentials/production.key
 /config/credentials/production_database.key
+/config/credentials/ticketing_webhook.key
+/config/credentials/ticketing_webhook_previous.key
 
 coverage/
 

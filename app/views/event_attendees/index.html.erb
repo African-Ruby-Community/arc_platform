@@ -23,6 +23,11 @@
           <i class="fa-regular fa-envelope text-xs"></i> <%= t('event_messages.heading') %>
         <% end %>
       <% end %>
+      <% if can?(:import_tickets, @event) %>
+        <%= link_to new_event_ticket_import_path(@event), class: 'btn btn-sm btn-outline', id: 'import-tickets' do %>
+          <i class="fa-solid fa-upload text-xs"></i> <%= t('ticket_imports.heading') %>
+        <% end %>
+      <% end %>
       <%= link_to event_attendees_path(@event, format: :csv), class: 'btn btn-sm btn-primary', id: 'download-csv' do %>
         <i class="fa-solid fa-download text-xs"></i> <%= t('event_attendees.download_csv') %>
       <% end %>
@@ -30,6 +35,10 @@
   </div>
 
   <p class="text-sm arc-text-faint mb-6"><%= t('event_attendees.privacy') %></p>
+
+  <% if @event.ticketing_tested_at %>
+    <p class="text-sm arc-text-faint mb-6" id="ticketing-tested"><i class="fa-solid fa-circle-check text-green-700"></i> <%= t('event_attendees.ticketing_tested', time: l(@event.ticketing_tested_at.in_time_zone(@event.time_zone), format: :short)) %></p>
+  <% end %>
 
   <% if @anonymized_count.positive? %>
     <p class="text-sm arc-text-faint mb-6" id="anonymized-count"><%= t('event_attendees.anonymized', count: @anonymized_count, weeks: EventRegistration::GUEST_DETAILS_KEPT_FOR.in_weeks.to_i) %></p>
@@ -45,6 +54,7 @@
             <th><%= t('event_attendees.registered_at') %></th>
             <th><%= t('event_attendees.status') %></th>
             <th><%= t('event_attendees.opt_in') %></th>
+            <th><%= t('event_attendees.source') %></th>
           </tr>
         </thead>
         <tbody>
@@ -55,6 +65,7 @@
               <td class="whitespace-nowrap"><%= l(registration.created_at.in_time_zone(@event.time_zone), format: :short) %></td>
               <td><%= t("event_attendees.statuses.#{registration.status}") %></td>
               <td><%= registration.future_events_opt_in? ? t('event_attendees.yes') : '–' %></td>
+              <td class="ticket-source"><%= t("event_attendees.sources.#{registration.source}") %><% if registration.ticket_tiers.any? %>: <%= registration.ticket_tiers.join(', ') %><% end %></td>
             </tr>
           <% end %>
         </tbody>

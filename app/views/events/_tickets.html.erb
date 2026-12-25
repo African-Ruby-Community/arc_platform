@@ -21,6 +21,7 @@
       <%= link_to t('events.show.get_tickets'), event.ticket_url, target: '_blank', rel: 'noopener',
                   class: 'arc-btn-ruby w-full justify-center', id: 'get-tickets' %>
       <p class="text-xs text-gray-400"><%= t('events.show.tickets_external') %></p>
+      <%= render 'events/ticket_email_reminder', event: %>
     <% end %>
   </div>
 <% end %>

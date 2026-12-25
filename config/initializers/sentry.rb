@@ -78,6 +78,8 @@ if sentry_dsn && !sentry_dsn.empty? && sentry_enabled
     
     # Enhanced error context and filtering
     config.before_send = lambda do |event, hint|
+      ErrorReportPrivacy.clean(event)
+
       # Skip letter opener and development tools
       return nil if event.request&.url&.match?(/letter_opener|web-console|__better_errors/)
       

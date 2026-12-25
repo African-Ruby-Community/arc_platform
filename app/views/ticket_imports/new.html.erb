@@ -1,0 +1,28 @@
+<% content_for :title, t('ticket_imports.title', event: @event.title) %>
+<% content_for :robots, 'noindex, nofollow' %>
+
+<div class="max-w-3xl mx-auto px-4 py-12 sm:px-6 space-y-6">
+  <div>
+    <%= link_to event_attendees_path(@event), class: 'text-sm text-red-600 hover:underline' do %>
+      <i class="fa-solid fa-arrow-left text-xs"></i> <%= t('event_attendees.title', event: @event.title) %>
+    <% end %>
+    <h1 class="text-3xl font-extrabold arc-text-base mt-3"><%= t('ticket_imports.heading') %></h1>
+    <p class="text-sm arc-text-faint mt-1"><%= t('ticket_imports.hint') %></p>
+  </div>
+
+  <section class="arc-card p-6 !transform-none">
+    <%= form_with model: @import, scope: :ticket_import, url: event_ticket_import_path(@event), method: :post, multipart: true, class: 'space-y-4', id: 'ticket-import-form' do |form| %>
+      <% if @import.errors.any? %>
+        <ul class="alert alert-error list-disc list-inside" id="ticket-import-errors">
+          <% @import.errors.full_messages.each do |message| %><li><%= message %></li><% end %>
+        </ul>
+      <% end %>
+      <div>
+        <%= form.label :file, t('ticket_imports.file'), class: 'label' %>
+        <%= form.file_field :file, required: true, accept: '.csv,text/csv', class: 'file-input file-input-bordered w-full' %>
+      </div>
+      <p class="text-xs arc-text-faint"><%= t('ticket_imports.rules') %></p>
+      <%= form.submit t('ticket_imports.submit'), class: 'btn btn-primary btn-sm' %>
+    <% end %>
+  </section>
+</div>
