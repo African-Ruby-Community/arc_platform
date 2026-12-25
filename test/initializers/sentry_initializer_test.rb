@@ -79,4 +79,23 @@ class SentryInitializerTest < ActiveSupport::TestCase
       assert_equal 0.3, Sentry.configuration.profiles_sample_rate
     end
   end
+
+  class FailingJob < ApplicationJob
+    def perform(details)
+      raise ActiveRecord::RecordNotUnique, "Key (event_id, email)=(1, #{details['email']}) already exists."
+    end
+  end
+
+  test "error reports don't hold the details of the people a failed job was about" do
+    person = users(:member)
+    with_credentials({ sentry: { dsn: 'https://public@example.com/1' } }) do
+      reload_sentry_initializer
+      assert_raises(ActiveRecord::RecordNotUnique) { FailingJob.perform_now(person.slice(:name, :email)) }
+
+      report = Sentry.get_current_client.transport.events.find { |event| event.is_a?(Sentry::ErrorEvent) }.to_h.to_json
+      [person.name, person.email].each { |detail| assert_not_includes report, detail }
+      assert_match 'SentryInitializerTest::FailingJob', report
+      assert_match 'Key (event_id, email)=(1, [EMAIL]) already exists.', report
+    end
+  end
 end

@@ -108,6 +108,19 @@ class CleanUpGuestRegistrationsJobTest < ActiveJob::TestCase
     assert guest.reload.anonymized?
   end
 
+  test 'failed jobs are deleted after a week, with the details they hold' do
+    old, recent, waiting = Array.new(3) do
+      SolidQueue::Job.create!(queue_name: 'default', class_name: 'ApplyTicketingUpdateJob', arguments: { arguments: ['amina@example.com'] })
+    end
+    SolidQueue::FailedExecution.create!(job: old, created_at: 8.days.ago)
+    SolidQueue::FailedExecution.create!(job: recent, created_at: 6.days.ago)
+
+    CleanUpGuestRegistrationsJob.perform_now
+
+    assert_equal [recent, waiting].map(&:id).sort, SolidQueue::Job.where(id: [old, recent, waiting]).ids.sort
+    assert_equal [recent.id], SolidQueue::FailedExecution.pluck(:job_id)
+  end
+
   test 'it is scheduled daily in production' do
     task = ActiveSupport::ConfigurationFile.parse(Rails.root.join('config/recurring.yml')).dig('production', 'clean_up_guest_registrations')
 
