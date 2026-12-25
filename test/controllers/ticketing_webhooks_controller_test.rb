@@ -242,4 +242,43 @@ class TicketingWebhooksControllerTest < ActionDispatch::IntegrationTest
     ApplyTicketingUpdateJob.unstub(:perform_later)
     assert_equal 202, deliver(delivery: id)
   end
+
+  test 'a free registration made before the ticket is kept when the ticket is refunded or given away' do
+    own, = EventRegistration.register(@event, { name: 'Amina Wanjiru', email: 'amina@example.com', consent: true })
+    own.confirm!
+    deliver
+    deliver(payload(id: '4822', occurred_at: '2026-12-01T09:31:00Z'))
+    deliver(payload(type: 'ticket.cancelled', occurred_at: '2026-12-01T10:00:00Z'))
+    assert_equal 'ticketing', registration.source
+    deliver(payload(type: 'ticket.updated', id: '4822', email: 'brian@example.com', occurred_at: '2026-12-01T10:00:00Z'))
+
+    assert registration.registered?
+    assert_equal ['website', []], [registration.source, registration.ticket_tiers]
+    assert registration('brian@example.com').registered?
+  end
+
+  test 'a free registration that was cancelled, or never confirmed, does not outlive the ticket' do
+    own, = EventRegistration.register(@event, { name: 'Amina Wanjiru', email: 'amina@example.com', consent: true })
+    own.confirm!
+    own.cancel!
+    EventRegistration.register(@event, { name: 'Brian', email: 'brian@example.com', consent: true })
+    deliver
+    deliver(payload(id: '4822', email: 'brian@example.com'))
+    deliver(payload(type: 'ticket.cancelled', occurred_at: '2026-12-01T10:00:00Z'))
+    deliver(payload(type: 'ticket.cancelled', id: '4822', email: 'brian@example.com', occurred_at: '2026-12-01T10:00:00Z'))
+
+    assert registration.cancelled?
+    assert registration('brian@example.com').cancelled?
+  end
+
+  test 'someone who cancels here while holding a ticket stays cancelled after a refund' do
+    own, = EventRegistration.register(@event, { name: 'Amina Wanjiru', email: 'amina@example.com', consent: true })
+    own.confirm!
+    deliver
+    registration.cancel!
+    deliver(payload(type: 'ticket.updated', occurred_at: '2026-12-01T09:40:00Z'))
+    deliver(payload(type: 'ticket.cancelled', occurred_at: '2026-12-01T10:00:00Z'))
+
+    assert registration.cancelled?
+  end
 end

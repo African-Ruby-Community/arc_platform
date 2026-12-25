@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_180000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_25_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -113,6 +113,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_180000) do
     t.string "status", default: "pending", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id"
+    t.boolean "free_registration", default: false, null: false
     t.index ["event_id", "email"], name: "index_event_registrations_on_event_id_and_email", unique: true
     t.index ["event_id", "status"], name: "index_event_registrations_on_event_id_and_status"
     t.index ["event_id"], name: "index_event_registrations_on_event_id"

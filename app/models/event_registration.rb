@@ -107,7 +107,7 @@ class EventRegistration < ApplicationRecord
 
   # Also stops the news about future events asked for with it
   def cancel!
-    update!(status: 'cancelled', cancelled_at: Time.current, future_events_opt_in: false)
+    update!(status: 'cancelled', cancelled_at: Time.current, future_events_opt_in: false, free_registration: false)
   end
 
   # Members get event emails at their account's address, even if it has changed
