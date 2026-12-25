@@ -6,6 +6,8 @@ module Users
     before_action :verify_turnstile, only: :create
     # Signing in and out. The check would also sign them in, before Turnstile.
     skip_before_action :require_two_factor
+    # Has to run before Devise looks at the password, so it's prepended
+    prepend_before_action :accept_only_forms, only: :create
 
     def new
       self.resource = resource_class.new
@@ -14,6 +16,12 @@ module Users
     end
 
     private
+
+    # The per-email limit in rack_attack.rb only sees what a form sends. Rails
+    # also reads JSON, which would get around it, and we don't use it here.
+    def accept_only_forms
+      head :unsupported_media_type unless request.form_data?
+    end
 
     def verify_turnstile
       token = params['cf-turnstile-response']
