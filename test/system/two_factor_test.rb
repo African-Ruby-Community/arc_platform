@@ -25,7 +25,8 @@ class TwoFactorSystemTest < ApplicationSystemTestCase
     visit two_factor_url
     fill_in 'code', with: '000000'
     find('#turn-off-two-factor').click
-    assert_selector '#two-factor-status'
+    # Only on the answer: the page before it has the same form and status
+    assert_selector '#flash_messages .alert-error', text: I18n.t('two_factor.wrong_code')
     assert admin.reload.two_factor_enabled?
   end
 end
