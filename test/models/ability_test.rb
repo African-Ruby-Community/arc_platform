@@ -156,7 +156,7 @@ class AbilityTest < ActiveSupport::TestCase
     assert guest.cannot?(:read, public_member)
     assert guest.cannot?(:read, private_member)
 
-    other = User.create!(name: 'Other Member', email: 'other-member@example.com', password: 'password123')
+    other = User.create!(name: 'Other Member', email: 'other-member@example.com', password: 'password-1234')
     signed_in = Ability.new(other)
     assert signed_in.can?(:read, public_member)
     assert signed_in.cannot?(:read, private_member)

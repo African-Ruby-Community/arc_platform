@@ -1,0 +1,62 @@
+# Deploys the site with Kamal: https://kamal-deploy.org. See "Deploying" in the README.
+service: arc-platform
+image: arc-platform
+
+servers:
+  web:
+    hosts:
+      - <%= ENV.fetch("DEPLOY_SERVER_IP") %>
+    options: # the app needs no special rights on the server
+      cap-drop: ALL
+      security-opt: no-new-privileges
+
+ssh:
+  user: ubuntu
+
+# Reconnect after a long build: networks drop connections that sit idle
+sshkit:
+  pool_idle_timeout: 60
+
+# nairuby.org is redirected in config/routes.rb. A host listed here needs a DNS
+# record that points to the server, or it can't get a certificate.
+proxy:
+  ssl: true
+  hosts:
+    - rubycommunity.africa
+    - nairuby.org
+  app_port: 3000
+  run:
+    # Older versions let slow connections take the site down (GHSA-g8jf-9mcc-x4f2).
+    # The shop shares this proxy, so keep the version the same in both projects.
+    version: v0.10.5
+
+# Kamal runs this on the computer that deploys, and the server fetches the
+# image from it over SSH. No registry account needed.
+registry:
+  server: localhost:5555
+
+builder:
+  arch: amd64
+  dockerfile: ProdDockerfile
+
+env:
+  clear:
+    DATABASE_HOST: /run/postgresql
+<% unless ENV["WITHOUT_JOBS"] %>
+    # Background jobs run inside the web server. WITHOUT_JOBS=1 is for trying
+    # out a copy of production without it emailing people.
+    SOLID_QUEUE_IN_PUMA: true
+    DB_POOL: 15
+<% end %>
+  secret:
+    - RAILS_MASTER_KEY
+    - ARC_PLATFORM_DATABASE_PASSWORD
+
+# Postgres is installed on the server itself, and reached through its socket
+volumes:
+  - /run/postgresql:/run/postgresql
+
+aliases:
+  console: app exec --interactive --reuse "bin/rails console"
+  shell: app exec --interactive --reuse "bash"
+  logs: app logs --follow

@@ -26,8 +26,8 @@ class LearningMaterial < ApplicationRecord
 
   validates :title, presence: true
   validates :level, inclusion: { in: levels.keys }
-  validates :link, presence: true, format: URI::DEFAULT_PARSER.make_regexp(%w[http https])
-  validates :thumbnail, allow_blank: true, format: URI::DEFAULT_PARSER.make_regexp(%w[http https])
+  validates :link, presence: true
+  validates :link, :thumbnail, http_url: true, allow_blank: true
 
   scope :featured, -> { where(featured: true) }
   scope :by_level, ->(lvl) { lvl.present? ? where(level: levels[lvl]) : all }

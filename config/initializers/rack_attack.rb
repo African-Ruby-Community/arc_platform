@@ -6,8 +6,16 @@ class Rack::Attack
   Rack::Attack.enabled = !Rails.env.test?
 
   ### Configure Cache ###
-  # Use Redis as the cache store for rack-attack
-  Rack::Attack.cache.store = ActiveSupport::Cache::RedisCacheStore.new
+  # Counted in memory: the site is one Puma process, and a deploy only resets the
+  # counts. With more processes or servers, each would count on its own, so use a
+  # shared store then.
+  Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new(size: 16.megabytes)
+
+  # Whether this submits a form to the path. Rails also answers /path.html, so
+  # that counts too.
+  def self.submits_to?(req, path)
+    req.post? && req.path.match?(%r{\A#{Regexp.escape(path)}(\.[^/]*)?\z})
+  end
 
   ### Throttle Spammy Clients ###
   # Throttle all requests by IP (60 requests per minute)
@@ -21,7 +29,7 @@ class Rack::Attack
   # Throttle POST requests to /users/sign_in by IP address
   # Key: "rack::attack:#{Time.now.to_i/:period}:logins/ip:#{req.ip}"
   throttle('logins/ip', limit: 5, period: 20.seconds) do |req|
-    if req.path == '/users/sign_in' && req.post?
+    if submits_to?(req, '/users/sign_in')
       req.ip
     end
   end
@@ -29,9 +37,12 @@ class Rack::Attack
   # Throttle POST requests to /users/sign_in by email param
   # Key: "rack::attack:#{Time.now.to_i/:period}:logins/email:#{normalized_email}"
   throttle('logins/email', limit: 5, period: 20.seconds) do |req|
-    if req.path == '/users/sign_in' && req.post?
-      # Normalize the email, using the same logic as your authentication
-      req.params['user'].to_s.downcase.gsub(/\s+/, '') if req.params['user']
+    if submits_to?(req, '/users/sign_in')
+      # Only the email, never the password. As a digest, so it's short and the
+      # address isn't kept.
+      user = req.params['user']
+      email = user['email'].to_s.downcase.gsub(/\s+/, '') if user.is_a?(Hash)
+      Digest::SHA256.hexdigest(email) if email.present?
     end
   end
 
@@ -40,7 +51,7 @@ class Rack::Attack
   # conferences everyone signs up from the venue Wi-Fi behind one public IP, and
   # Turnstile already stops bots.
   throttle('registrations/ip', limit: 20, period: 1.hour) do |req|
-    if req.path == '/users' && req.post?
+    if submits_to?(req, '/users')
       req.ip
     end
   end
@@ -48,7 +59,7 @@ class Rack::Attack
   ### Prevent Password Reset Spam ###
   # Throttle POST requests to /users/password by IP
   throttle('password_resets/ip', limit: 5, period: 20.minutes) do |req|
-    if req.path == '/users/password' && req.post?
+    if submits_to?(req, '/users/password')
       req.ip
     end
   end
@@ -56,7 +67,7 @@ class Rack::Attack
   ### Talk proposal spam ###
   # Per signed-in user (Warden runs before Rack::Attack), falling back to IP
   throttle('talk_proposals/user', limit: 10, period: 1.hour) do |req|
-    if req.post? && req.path.match?(%r{\A/events/[^/]+/talk_proposals\z})
+    if req.post? && req.path.match?(%r{\A/events/[^/]+/talk_proposals(\.[^/]*)?\z})
       user_id = req.env['warden']&.user(:user)&.id
       user_id ? "user:#{user_id}" : req.ip
     end

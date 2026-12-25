@@ -37,3 +37,11 @@
 /app/assets/builds/*
 !/app/assets/builds/.keep
 /public/assets
+
+# Only for deploying, not needed in the image
+/.github/
+/.kamal/
+/config/deploy*
+/Dockerfile
+/ProdDockerfile
+/fly.toml

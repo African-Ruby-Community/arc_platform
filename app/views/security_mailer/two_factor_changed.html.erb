@@ -1,0 +1,5 @@
+<p><%= t('security_mailer.two_factor_changed.greeting', name: @user.name) %></p>
+
+<p><%= t("security_mailer.two_factor_changed.body.#{@change}") %></p>
+
+<p><%= t('security_mailer.two_factor_changed.not_you') %></p>

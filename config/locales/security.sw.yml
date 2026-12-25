@@ -1,0 +1,6 @@
+sw:
+  errors:
+    messages:
+      invalid_url: "lazima iwe anwani ya wavuti inayoanza na http:// au https://"
+  passwords:
+    hint: "Angalau herufi 12. Maneno machache yasiyohusiana yanafaa."

@@ -57,6 +57,7 @@ fr:
           <ul>
             <li><strong>Cookies :</strong> uniquement ceux dont le site a besoin. Ils vous gardent connecté, se souviennent de vous si vous cochez « Se souvenir de moi », protègent les formulaires contre la falsification et retiennent si vous avez choisi le thème clair ou sombre. Nous n'utilisons aucun cookie publicitaire ou de mesure d'audience.</li>
             <li><strong>Données de sécurité :</strong> les tentatives de connexion échouées (pour bloquer un compte après un trop grand nombre), et les journaux ordinaires de notre serveur, qui contiennent des adresses IP.</li>
+            <li><strong>Connexion en deux étapes</strong>, si vous l'activez : la clé de votre application d'authentification, chiffrée, et vos codes de secours sous une forme que nous ne pouvons pas relire.</li>
             <li><strong>Rapports d'erreur :</strong> quand quelque chose ne fonctionne pas, un rapport technique de l'erreur. Nous l'avons configuré pour qu'il ne contienne ni votre nom, ni votre e-mail, ni votre adresse IP.</li>
           </ul>
           <p>Les <strong>paiements</strong> des événements payants se font sur notre site de billetterie distinct, ticketing.rubycommunity.africa. Ce site ne voit ni ne conserve jamais de carte ou de données de paiement.</p>

@@ -1,9 +1,23 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
-  authenticate :user do
-    mount Motor::Admin => '/admin'
+  # Kamal only switches to a new version once this answers
+  get 'up', to: 'rails/health#show', as: :rails_health_check
+
+  # Our other addresses lead to the main one
+  constraints(host: /\A(www\.rubycommunity\.africa|(www\.)?nairuby\.org)\z/) do
+    match '(*path)', via: :all, to: redirect { |_params, request| "https://rubycommunity.africa#{request.fullpath}" }
   end
+
+  authenticate :user do
+    # Not until two-step sign-in is done: see TwoFactorGate
+    constraints(->(request) { TwoFactorSession.new(request.env['warden']).passed? }) do
+      mount Motor::Admin => '/admin'
+    end
+    get '/admin(/*path)', to: redirect('/two_factor_challenge', status: 302)
+  end
+  # Content security policy reports from browsers
+  resources :csp_reports, only: %i[create]
   resources :projects, only: %i[index show]
   resources :chapters, only: %i[index show] do
     # The chapter's team: organizers and admins, chosen from its members
@@ -45,8 +59,16 @@ Rails.application.routes.draw do
   # Reviewers: every event with proposals to review
   get 'proposals', to: 'review_inbox#index', as: :review_inbox
 
+  # Two-step sign-in: set it up, and the code asked when signing in
+  resource :two_factor, only: %i[show new create destroy] do
+    post :backup_codes
+  end
+  resource :two_factor_challenge, only: %i[show create]
+
   # Member profiles: signed-in users only, public or private by member choice
-  resources :members, only: %i[show], param: :slug
+  resources :members, only: %i[show], param: :slug do
+    resource :two_factor_reset, only: %i[create]
+  end
 
   # "My talks": the speaker's own proposals
   resources :talk_proposals, only: %i[index show edit update] do

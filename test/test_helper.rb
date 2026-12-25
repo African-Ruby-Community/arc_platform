@@ -21,8 +21,28 @@ module ActiveSupport
     # Include Devise test helpers
     include Devise::Test::IntegrationHelpers
 
+    # Signs in past two-step sign-in, set up if the user must have it. With
+    # two_factor: false, they still have to enter a code.
+    def sign_in(user, two_factor: true, **)
+      super(user, **)
+      return unless two_factor
+
+      enable_two_factor(user) if user.two_factor_mandatory? && !user.two_factor_enabled?
+      Warden.on_next_request { |warden| TwoFactorSession.new(warden).pass! } if user.two_factor_enabled?
+    end
+
+    def enable_two_factor(user)
+      TwoFactorCredential.for_setup(user).update!(enabled_at: Time.current)
+      user.two_factor_credential
+    end
+
+    # The code the user's app shows now
+    def otp_for(user)
+      ROTP::TOTP.new(user.reload.two_factor_credential.otp_secret).now
+    end
+
     # Shared test password
-    TEST_PASSWORD = 'password123'
+    TEST_PASSWORD = 'password-1234'
 
     # --- Common test helpers ---
 

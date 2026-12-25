@@ -22,6 +22,9 @@
     </div>
     <% if own_profile %>
       <%= link_to t('members.show.edit'), edit_user_registration_path, class: 'btn btn-outline btn-sm' %>
+    <% elsif @member.two_factor_enabled? && can?(:reset_two_factor, @member) %>
+      <%= button_to t('two_factor.reset.button'), member_two_factor_reset_path(@member.profile_slug), class: 'btn btn-outline btn-sm', id: 'reset-two-factor',
+                    form: { data: { turbo_confirm: t('two_factor.reset.confirm', name: @member.name) } } %>
     <% end %>
   </div>
 
