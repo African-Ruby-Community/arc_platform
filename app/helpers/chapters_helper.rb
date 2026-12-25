@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable Metrics/ModuleLength
+# rubocop:disable-next Metrics/ModuleLength
 module ChaptersHelper
   ACTIVITIES = [
     { image: 'activities_local_meetups.png', title_key: 'activities.meetups' },
@@ -189,4 +189,3 @@ module ChaptersHelper
 
   # rubocop:enable Metrics/MethodLength
 end
-# rubocop:enable Metrics/ModuleLength

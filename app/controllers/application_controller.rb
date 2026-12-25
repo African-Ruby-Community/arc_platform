@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class ApplicationController < ActionController::Base
-  include Pagy::Backend
+  include Pagy::Method
   include LocaleSwitcher
 
   before_action :authenticate_user! # All users should be authenticated in all controllers by default

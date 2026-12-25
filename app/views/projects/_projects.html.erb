@@ -62,8 +62,8 @@
   <% end %>
 </div>
 
-<% if pagy.pages > 1 %>
+<% if pagy.last > 1 %>
   <div class="mt-8 flex justify-center">
-    <%== pagy_nav(pagy) %>
+    <%== pagy.series_nav %>
   </div>
 <% end %>
