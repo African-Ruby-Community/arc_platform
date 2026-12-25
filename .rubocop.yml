@@ -82,3 +82,6 @@ Rails/LexicallyScopedActionFilter:
     - 'app/controllers/users/sessions_controller.rb'
     - 'app/controllers/users/registrations_controller.rb'
 
+# Also asks for expect on optional filters, which answers 400 when they're missing
+Rails/StrongParametersExpect:
+  Enabled: false

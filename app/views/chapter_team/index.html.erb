@@ -72,7 +72,7 @@
         </li>
       <% end %>
     </ul>
-    <div class="mt-6"><%== pagy_nav(@pagy) if @pagy.pages > 1 %></div>
+    <div class="mt-6"><%== @pagy.series_nav if @pagy.last > 1 %></div>
   <% else %>
     <p class="arc-text-faint"><%= @query.present? ? t('chapter_team.no_matches', query: @query) : t('chapter_team.no_members') %></p>
   <% end %>

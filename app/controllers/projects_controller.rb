@@ -32,7 +32,7 @@ class ProjectsController < ApplicationController
   def load_projects
     projects_scope = Project.includes(:chapter).not_featured
     projects_scope = projects_scope.search(params[:query]) if params[:query].present?
-    @pagy, @projects = pagy(projects_scope.order(created_at: :desc), items: 9)
+    @pagy, @projects = pagy(projects_scope.order(created_at: :desc), limit: 9)
   end
 
   def render_turbo_frame
