@@ -17,13 +17,15 @@ ssh:
 sshkit:
   pool_idle_timeout: 60
 
-# nairuby.org is redirected in config/routes.rb. A host listed here needs a DNS
-# record that points to the server, or it can't get a certificate.
+# All but the first are redirected to it in config/routes.rb. A host listed here
+# needs a DNS record that points to the server, or it can't get a certificate.
 proxy:
   ssl: true
   hosts:
     - rubycommunity.africa
+    - www.rubycommunity.africa
     - nairuby.org
+    - www.nairuby.org
   app_port: 3000
   run:
     # Older versions let slow connections take the site down (GHSA-g8jf-9mcc-x4f2).
