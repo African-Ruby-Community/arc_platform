@@ -75,12 +75,14 @@ class TicketingUpdate
       event.tickets.new(ticketing_ticket_id: ticket_id)
   end
 
+  # The holder may have changed since the import: an order's last ticket without
+  # an id must be this one, as an import adds all of an order's tickets.
   def imported_ticket(event)
-    return if order_id.blank? || email.blank?
+    return if order_id.blank?
 
-    event.tickets.where(ticketing_ticket_id: nil, ticketing_order_id: order_id).joins(:registration)
-         .where(event_registrations: { email: EventRegistration.normalize_value_for(:email, email) })
-         .order(:id).min_by { |ticket| ticket.tier == tier ? 0 : 1 }
+    imported = event.tickets.where(ticketing_ticket_id: nil, ticketing_order_id: order_id).includes(:registration).order(:id).to_a
+    same_holder = imported.select { |ticket| ticket.registration&.email == EventRegistration.normalize_value_for(:email, email.to_s) }
+    same_holder.min_by { |ticket| ticket.tier == tier ? 0 : 1 } || (imported.first if imported.one?)
   end
 
   # On a tie, a cancellation stands. Once guests' details are due to be

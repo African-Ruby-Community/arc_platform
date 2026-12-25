@@ -15,6 +15,9 @@ sw:
     done:
       one: "Tiketi %{count} imeongezwa."
       other: "Tiketi %{count} zimeongezwa."
+    changed_orders:
+      one: "Oda %{orders} haikuingizwa: tiketi zake hapa ni tofauti na faili, kwa mfano kwa sababu mwenye tiketi amebadilika. Ilinganishe na tovuti ya tiketi."
+      other: "Oda %{count} hazikuingizwa, kwa sababu tiketi zake hapa ni tofauti na faili, kwa mfano kwa sababu mwenye tiketi amebadilika. Zilinganishe na tovuti ya tiketi: %{orders}."
   activemodel:
     errors:
       models:

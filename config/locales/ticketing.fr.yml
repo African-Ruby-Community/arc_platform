@@ -15,6 +15,9 @@ fr:
     done:
       one: "%{count} billet ajouté."
       other: "%{count} billets ajoutés."
+    changed_orders:
+      one: "La commande %{orders} n'a pas été importée : ses billets ici diffèrent du fichier, par exemple parce que leur titulaire a changé. Comparez-la avec le site de billetterie."
+      other: "%{count} commandes n'ont pas été importées, car leurs billets ici diffèrent du fichier, par exemple parce que leur titulaire a changé. Comparez-les avec le site de billetterie : %{orders}."
   activemodel:
     errors:
       models:

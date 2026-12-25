@@ -12,12 +12,18 @@ class TicketImportsController < ApplicationController
 
   def create
     @import = TicketImport.new(event: @event, file: params.dig(:ticket_import, :file))
-    return redirect_to(event_attendees_path(@event), notice: t('ticket_imports.done', count: @import.added)) if @import.save
+    return redirect_to(event_attendees_path(@event), notice: result) if @import.save
 
     render :new, status: :unprocessable_content
   end
 
   private
+
+  def result
+    orders = @import.changed_orders
+    [t('ticket_imports.done', count: @import.added),
+     (t('ticket_imports.changed_orders', count: orders.size, orders: orders.first(10).join(', ')) if orders.any?)].compact.join(' ')
+  end
 
   def set_event
     @event = Event.find_by!(slug: params[:event_id])

@@ -17,8 +17,8 @@ class TicketImportsControllerTest < ActionDispatch::IntegrationTest
     post event_ticket_import_url(@event), params: { ticket_import: { file: Rack::Test::UploadedFile.new(file.path, 'text/csv') } }
   end
 
-  def update(id, email: 'amina@example.com', type: 'updated', opt_in: false)
-    TicketingUpdate.new(type:, ticket_id: id, order_id: 'ARC-1', tier: 'Early bird', name: 'Amina Wanjiru', email:,
+  def update(id, email: 'amina@example.com', type: 'updated', opt_in: false, tier: 'Early bird')
+    TicketingUpdate.new(type:, ticket_id: id, order_id: 'ARC-1', tier:, name: 'Amina Wanjiru', email:,
                         occurred_at: Time.current, event_communication: true, future_events_opt_in: opt_in).apply_to(@event)
   end
 
@@ -50,6 +50,41 @@ class TicketImportsControllerTest < ActionDispatch::IntegrationTest
     update('4821', type: 'cancelled')
     import('Amina,Wanjiru,amina@example.com,Early bird,#ARC-1')
     assert ticket.registration.reload.cancelled?
+    assert_equal 1, @event.tickets.count
+  end
+
+  test "an old file doesn't bring back a ticket's previous holder or kind" do
+    sign_in users(:organization_admin)
+    file = ['Amina,Wanjiru,amina@example.com,Early bird,#ARC-1', 'Brian,O,brian@example.com,VIP,#ARC-2']
+    import(*file)
+    update('4821')
+    update('4821', email: 'chidi@example.com')
+
+    assert_no_difference('EventTicket.count') { import(*file) }
+    assert_equal %w[brian@example.com chidi@example.com], @event.registrations.active.pluck(:email).sort
+    follow_redirect!
+    assert_match 'ARC-1', css_select('.alert').text
+    assert_no_match 'ARC-2', css_select('.alert').text
+
+    update('4821', email: 'chidi@example.com', tier: 'VIP')
+    assert_no_difference('EventTicket.count') { import('Chidi,O,chidi@example.com,Early bird,#ARC-1') }
+  end
+
+  test "an order's missing tickets are added when its other tickets haven't changed" do
+    sign_in users(:organization_admin)
+    update('4821')
+
+    assert_difference('EventTicket.count', 1) do
+      import('Amina,Wanjiru,amina@example.com,Early bird,#ARC-1', 'Brian,O,brian@example.com,Early bird,#ARC-1')
+    end
+  end
+
+  test 'the webhook recognizes an imported ticket whose holder changed before it was connected' do
+    sign_in users(:organization_admin)
+    import('Amina,Wanjiru,amina@example.com,Early bird,#ARC-1')
+    update('4821', email: 'chidi@example.com')
+
+    assert_equal ['chidi@example.com'], @event.registrations.active.pluck(:email)
     assert_equal 1, @event.tickets.count
   end
 

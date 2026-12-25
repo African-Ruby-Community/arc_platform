@@ -15,6 +15,9 @@ en:
     done:
       one: "%{count} ticket added."
       other: "%{count} tickets added."
+    changed_orders:
+      one: "Order %{orders} was left out: its tickets here differ from the file, for example because their holder changed. Compare it with the ticketing site."
+      other: "%{count} orders were left out, because their tickets here differ from the file, for example because their holder changed. Compare them with the ticketing site: %{orders}."
   activemodel:
     errors:
       models:
