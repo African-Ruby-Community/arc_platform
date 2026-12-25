@@ -59,6 +59,21 @@ class RackAttackTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'signing in with JSON is refused before the password is checked' do
+    user = create_test_user(email: 'member@example.com')
+
+    ['wrong', user.password].each do |password|
+      with_turnstile(success: true) do
+        post '/users/sign_in', params: { user: { email: user.email, password: password }, 'cf-turnstile-response': 'token' },
+                               as: :json
+      end
+
+      assert_response :unsupported_media_type
+      assert_empty response.body
+    end
+    assert_nil controller.current_user
+  end
+
   test 'neither the password nor the email is kept in the counters' do
     keys = []
     store = Rack::Attack.cache.store
