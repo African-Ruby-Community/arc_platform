@@ -1,11 +1,15 @@
+# Live updates go through the database, so there's no Redis to run
+default: &default
+  adapter: solid_cable
+  polling_interval: 1.second
+  message_retention: 10.minutes # they're no use once shown
+  reconnect_attempts: [1, 5, 15, 30, 60] # seconds, if the database is restarted
+
 development:
-  adapter: redis
-  url: redis://localhost:6379/1
+  <<: *default
 
 test:
   adapter: test
 
 production:
-  adapter: redis
-  url: <%= ENV.fetch("REDIS_URL") { "redis://localhost:6379/1" } %>
-  channel_prefix: arc_platform_production
+  <<: *default

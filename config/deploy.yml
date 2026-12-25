@@ -38,7 +38,6 @@ builder:
 env:
   clear:
     DATABASE_HOST: /run/postgresql
-    REDIS_URL: redis://arc-platform-redis:6379/1
 <% unless ENV["WITHOUT_JOBS"] %>
     # Background jobs run inside the web server. WITHOUT_JOBS=1 is for trying
     # out a copy of production without it emailing people.
@@ -52,13 +51,6 @@ env:
 # Postgres is installed on the server itself, and reached through its socket
 volumes:
   - /run/postgresql:/run/postgresql
-
-# Rate limits and live updates. Nothing in it needs keeping.
-accessories:
-  redis:
-    image: redis:7.2-alpine
-    host: <%= ENV.fetch("DEPLOY_SERVER_IP") %>
-    cmd: redis-server --save "" --appendonly no --maxmemory 64mb --maxmemory-policy volatile-lru
 
 aliases:
   console: app exec --interactive --reuse "bin/rails console"
