@@ -6,6 +6,14 @@ require 'json'
 class TurnstileVerifier
   VERIFY_URI = URI('https://challenges.cloudflare.com/turnstile/v0/siteverify').freeze
   MAX_RETRIES = 3
+  # Cloudflare's public test keys, which always pass. New contributors don't have
+  # ours, and couldn't sign in on their computer without them.
+  TEST_KEYS = { site_key: '1x00000000000000000000AA', secret_key: '1x0000000000000000000000000000000AA' }.freeze
+
+  def self.key(name)
+    key = Rails.application.credentials.dig(:cloudflare_turnstile, name).presence
+    key || (TEST_KEYS.fetch(name) if Rails.env.local?)
+  end
 
   attr_reader :token, :ip
 
@@ -70,14 +78,14 @@ class TurnstileVerifier
   end
 
   def secret_key
-    key = Rails.application.credentials.dig(:cloudflare_turnstile, :secret_key)
+    key = self.class.key(:secret_key)
     raise 'Turnstile secret key is not configured' if key.blank?
 
     key
   end
 
   def site_key
-    Rails.application.credentials.dig(:cloudflare_turnstile, :site_key)
+    self.class.key(:site_key)
   end
 
   def dev_or_test_env?

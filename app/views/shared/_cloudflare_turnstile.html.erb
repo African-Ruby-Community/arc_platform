@@ -1,6 +1,6 @@
 <div data-controller="turnstile"
      class="mt-4"
-     data-turnstile-sitekey-value="<%= Rails.application.credentials.dig(:cloudflare_turnstile, :site_key) %>"
+     data-turnstile-sitekey-value="<%= TurnstileVerifier.key(:site_key) %>"
      data-turnstile-size-value="flexible"
      data-turnstile-theme-value="light"
      data-turnstile-load-failed-message-value="<%= t('turnstile.client.load_failed') %>"

@@ -1,2 +1,10 @@
-#!/usr/bin/env ruby
-exec "./bin/rails", "server", *ARGV
+#!/usr/bin/env sh
+
+# Runs the server and rebuilds the JavaScript and CSS as you edit (Procfile.dev)
+if gem list --no-installed --exact --silent foreman; then
+  echo "Installing foreman..."
+  gem install foreman
+fi
+
+export PORT="${PORT:-3000}"
+exec foreman start -f Procfile.dev "$@"
