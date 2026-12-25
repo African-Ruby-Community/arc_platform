@@ -25,6 +25,10 @@ proxy:
     - rubycommunity.africa
     - nairuby.org
   app_port: 3000
+  run:
+    # Older versions let slow connections take the site down (GHSA-g8jf-9mcc-x4f2).
+    # The shop shares this proxy, so keep the version the same in both projects.
+    version: v0.10.5
 
 # Kamal runs this on the computer that deploys, and the server fetches the
 # image from it over SSH. No registry account needed.

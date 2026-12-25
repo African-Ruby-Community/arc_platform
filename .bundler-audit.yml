@@ -1,0 +1,5 @@
+---
+ignore:
+  # Fixed in css_parser 3.7.0, which we're past, but the advisory database still
+  # lists every version as vulnerable. Remove this once it knows about the fix.
+  - CVE-2026-152881
