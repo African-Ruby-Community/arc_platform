@@ -6,9 +6,9 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 ruby '3.4.13'
 
 gem 'active_storage_validations', '~> 1.0' # Active Storage gems for validating attachments https://github.com/igorkasyanchuk/active_storage_validations
-gem 'aws-sdk-s3', '~> 1.208', require: false # Official AWS Ruby gem for Amazon S3
+gem 'aws-sdk-s3', '~> 1.249', require: false # Official AWS Ruby gem for Amazon S3
 gem 'bootsnap', require: false # Reduces boot times through caching; required in config/boot.rb
-gem 'cancancan', '~> 3.4' # Authorization library which restricts what resources a given user is allowed to access
+gem 'cancancan', '~> 3.7' # Authorization library which restricts what resources a given user is allowed to access
 gem 'devise' # Devise 4.0 works with Rails 4.1 onwards.
 gem 'geocoder', '~> 1.8' # Complete geocoding solution for Ruby
 gem 'tailwindcss-rails' # Use Tailwind via Rails asset pipeline
@@ -25,7 +25,7 @@ gem 'mini_magick', '~> 4.12'
 gem 'ruby-vips', '~> 2.3' # what makes the variants: image_processing 2 no longer brings it in
 # Motor Admin allows you to deploy a no-code admin panel for your application in less than a minute
 gem 'motor-admin', '>= 0.4.30'
-gem 'pg', '~> 1.5' # Use postgresql as the database for Active Record
+gem 'pg', '~> 1.7' # Use postgresql as the database for Active Record
 gem 'premailer-rails', '~> 1.12' # This gem is a drop in solution for styling HTML emails with CSS
 gem 'puma', '~> 7.2' # Use the Puma web server [https://github.com/puma/puma]
 gem 'rails', '~> 8.1.4.1' # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
@@ -64,10 +64,10 @@ group :development, :test do
   gem 'brakeman', require: false # Static security checks, run in CI
   gem 'bundler-audit', require: false # Known vulnerabilities in gems, run in CI
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
-  gem 'debug', '~> 1.10.0', platforms: %i[mri windows]
-  gem 'rubocop', '~> 1.79.2', require: false
-  gem 'rubocop-performance', '~> 1.25.0', require: false
-  gem 'rubocop-rails', '~> 2.30.3', require: false
+  gem 'debug', '~> 1.13.3', platforms: %i[mri windows]
+  gem 'rubocop', '~> 1.93.0', require: false
+  gem 'rubocop-performance', '~> 1.27.0', require: false
+  gem 'rubocop-rails', '~> 2.38.0', require: false
 end
 
 group :development do
