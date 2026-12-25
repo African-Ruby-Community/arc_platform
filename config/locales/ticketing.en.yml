@@ -1,4 +1,7 @@
 en:
+  ticket_email_reminder:
+    member: "Pay with your account email (%{email}) and use it for your own ticket, so the ticket is linked to your account here."
+    guest: "Have an account here? Pay with its email and use it for your own ticket, so the ticket is linked to your account."
   event_attendees:
     source: "From"
     sources:

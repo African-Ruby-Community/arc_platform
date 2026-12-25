@@ -1,4 +1,7 @@
 sw:
+  ticket_email_reminder:
+    member: "Lipa kwa barua pepe ya akaunti yako (%{email}) na uitumie kwa tiketi yako mwenyewe, ili tiketi iunganishwe na akaunti yako hapa."
+    guest: "Una akaunti hapa? Lipa kwa barua pepe yake na uitumie kwa tiketi yako mwenyewe, ili tiketi iunganishwe na akaunti yako."
   event_attendees:
     source: "Kutoka"
     sources:

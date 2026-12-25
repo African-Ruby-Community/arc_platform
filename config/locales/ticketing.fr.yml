@@ -1,4 +1,7 @@
 fr:
+  ticket_email_reminder:
+    member: "Payez avec l'adresse e-mail de votre compte (%{email}) et utilisez-la pour votre propre billet, afin qu'il soit associé à votre compte ici."
+    guest: "Vous avez un compte ici ? Payez avec son adresse e-mail et utilisez-la pour votre propre billet, afin qu'il soit associé à votre compte."
   event_attendees:
     source: "Origine"
     sources:

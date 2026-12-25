@@ -281,4 +281,25 @@ class TicketingWebhooksControllerTest < ActionDispatch::IntegrationTest
 
     assert registration.cancelled?
   end
+
+  test 'people are told to pay with their account email, where they get tickets' do
+    @event.update!(payment_status: 'paid', price_cents: 1000, ticket_url: 'https://ticketing.example/event')
+    get event_url(@event)
+    assert_select '#ticket-email-reminder', text: /Have an account here\?/
+    get event_register_url(@event)
+    assert_select '#ticket-email-reminder', text: /Have an account here\?/
+
+    sign_in users(:member)
+    { en: 'Pay with your account email', fr: 'Payez avec', sw: 'Lipa kwa barua pepe' }.each do |locale, text|
+      get event_url(@event, locale:)
+      assert_select '#ticket-email-reminder', text: /#{text}.*#{Regexp.escape(users(:member).email)}/
+    end
+  end
+
+  test "the reminder isn't shown when the event's tickets don't reach this site" do
+    @event.update!(registration_enabled: false, ticket_url: 'https://ticketing.example/event')
+    get event_url(@event)
+    assert_select '#get-tickets'
+    assert_select '#ticket-email-reminder', count: 0
+  end
 end
