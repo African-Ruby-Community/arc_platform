@@ -64,7 +64,7 @@ group :development, :test do
   gem 'brakeman', require: false # Static security checks, run in CI
   gem 'bundler-audit', require: false # Known vulnerabilities in gems, run in CI
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
-  gem 'debug', '~> 1.10.0', platforms: %i[mri windows]
+  gem 'debug', '~> 1.11.2', platforms: %i[mri windows]
   gem 'rubocop', '~> 1.79.2', require: false
   gem 'rubocop-performance', '~> 1.25.0', require: false
   gem 'rubocop-rails', '~> 2.30.3', require: false
